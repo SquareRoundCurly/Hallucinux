@@ -10,6 +10,8 @@ adder and a bounded recurrent transformer-style stack CPU. The model executes gu
 instructions through softmax attention and fixed affine/ReLU circuits, with no training.
 Program specialization now moves a fixed guest program into the attention weights,
 so the saved model accepts only machine state and runtime input data.
+The Wasm experiment implements a restricted real Wasm frontend and an i32 neural
+backend with direct functions, structured control flow and byte stdout.
 
 ## Run the first experiments
 
@@ -62,6 +64,34 @@ integer interpreter. It measures 557,440 active transitions per model and report
 checkpoint size, coefficients, and explicitly labeled batched CPU throughput.
 See the [construction and evidence](docs/experiments/003-program-specialization.md).
 
+## Run real Wasm with functions and stdout
+
+```bash
+./scripts/uv run --locked neural-vm compile-wasm examples/wasm/stdout.wasm \
+  --checkpoint artifacts/wasm/stdout.pt
+./scripts/uv run --locked neural-vm run-wasm \
+  --checkpoint artifacts/wasm/stdout.pt --args 6 7 --stdout
+./scripts/uv run --locked neural-vm verify-wasm \
+  --artifacts artifacts/wasm --report artifacts/wasm-verification.json
+```
+
+The saved model computes `6 * 7`, converts the result to two decimal digits in guest
+functions, prints `r=42`, and returns `42`. This example formats products in `0..99`.
+Omit `--stdout` to see the JSON report and return value; use `--report PATH` to save
+that report. The same checkpoint accepts different arguments without recompilation.
+
+The frontend reads actual `.wasm` binaries and implements its own validation and
+lowering. The supported profile includes i32 add/subtract/multiply, comparisons,
+bitwise operators, locals, branches/loops, and nonrecursive direct calls. Calls are
+inlined. `env.putchar(i32) -> ()` emits a byte computed by the model; the host only
+transports it. Limits are 16 operand words, 32 local words and 1,024 lowered
+instructions. Unsupported features are rejected explicitly.
+
+Readable `.wat` fixtures accompany the binaries. Wasmtime is a development-only
+assembler and independent oracle; it is not used by the neural compiler or runner.
+Rebuild examples with `./scripts/uv run --locked python scripts/assemble_wasm_examples.py`.
+See the [Wasm profile, architecture and evidence](docs/experiments/004-wasm-functions-stdout.md).
+
 ## Local setup
 
 The initial environment targets Python 3.14, with 3.14.4 pinned in `.python-version`.
@@ -106,18 +136,21 @@ presence or health of a GPU. The initial CPU build is sufficient for setup.
 
 The Python package lives under `src/neural_vm/`, local tooling under `scripts/`,
 and research plans under `docs/`. PyTorch and NumPy are runtime dependencies;
-pytest and Ruff are development tools. `execution.py` runs the model;
+pytest, Ruff and Wasmtime are development tools. `execution.py` runs the byte model;
 `verification.py` independently compares results and records evidence.
 `specialization.py` compiles and restores program-specific models;
 `specialization_verification.py` checks the saved-model experiment.
+The `wasm_*` modules implement the binary frontend, bounded i32 backend, saved-model
+runner and independent verification without changing the earlier byte experiments.
 
 ## Goals and research notes
 
 - [Project setup](docs/goals/001-project-setup.md)
 - [Weight-encoded CPU milestone](docs/goals/002-weight-encoded-cpu.md)
 - [Program specialization milestone](docs/goals/003-program-specialization.md)
+- [Real Wasm arithmetic, functions and stdout](docs/goals/004-wasm-functions-stdout.md)
 - [Initial idea and research context](docs/initial%20idea.md)
 
-A restricted genuine wasm32 target is the proposed next milestone. LLVM, a C/WASM
-frontend, a custom C++ runner, accelerated attention, Linux, and pretrained-model
-integration are deferred until the smaller experiments justify them.
+Linear memory, broader compiler output, WASI, recursive/dynamic calls, a custom
+C++ runner, accelerated attention, Linux and pretrained-model integration remain
+future work. The current stdout ABI is intentionally smaller than WASI.

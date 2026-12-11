@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from neural_vm.doctor import check_environment
@@ -31,6 +32,27 @@ def main() -> int:
     )
     verification.add_argument("--checkpoint", type=Path, default=Path("artifacts/sum.pt"))
     verification.add_argument("--report", type=Path)
+    wasm_compile = subcommands.add_parser(
+        "compile-wasm", help="Compile a supported .wasm export into weights"
+    )
+    wasm_compile.add_argument("module", type=Path)
+    wasm_compile.add_argument("--export", default="main")
+    wasm_compile.add_argument("--checkpoint", type=Path, required=True)
+    wasm_run = subcommands.add_parser(
+        "run-wasm", help="Run a saved Wasm model with runtime parameters"
+    )
+    wasm_run.add_argument("--checkpoint", type=Path, required=True)
+    wasm_run.add_argument("--args", nargs="*", type=lambda value: int(value, 0), default=[])
+    wasm_run.add_argument("--max-steps", type=int, default=10_000)
+    wasm_run.add_argument(
+        "--stdout", action="store_true", help="Write raw guest stdout instead of JSON"
+    )
+    wasm_run.add_argument("--report", type=Path, help="Save the execution report as JSON")
+    wasm_verify = subcommands.add_parser(
+        "verify-wasm", help="Compare Wasm fixtures with both independent oracles"
+    )
+    wasm_verify.add_argument("--artifacts", type=Path, default=Path("artifacts/wasm"))
+    wasm_verify.add_argument("--report", type=Path)
     args = parser.parse_args()
 
     try:
@@ -71,17 +93,55 @@ def main() -> int:
             report = run_specialized(
                 load_specialized(args.checkpoint), initial=initial, max_steps=args.max_steps
             )
-        else:
+        elif args.command == "verify-specialization":
             from neural_vm.specialization_verification import verify_specialization
 
             report = verify_specialization(args.checkpoint)
-        if args.command in ("verify-cpu", "verify-specialization") and args.report:
+        elif args.command == "compile-wasm":
+            from neural_vm.wasm_compiler import compile_wasm
+            from neural_vm.wasm_neural import compile_model, save_model
+
+            lowered = compile_wasm(args.module.read_bytes(), args.export)
+            model = compile_model(lowered)
+            save_model(model, args.checkpoint)
+            report = {
+                "status": "passed",
+                "module": str(args.module),
+                "export": args.export,
+                "checkpoint": str(args.checkpoint),
+                "checkpoint_bytes": args.checkpoint.stat().st_size,
+                "lowered_instructions": len(lowered.instructions),
+                "parameters": lowered.parameter_count,
+                "results": lowered.result_count,
+                "model": model.statistics(),
+            }
+        elif args.command == "run-wasm":
+            from neural_vm.wasm_execution import run_wasm
+            from neural_vm.wasm_neural import load_model
+
+            report = run_wasm(load_model(args.checkpoint), args.args, args.max_steps)
+        else:
+            from neural_vm.wasm_verification import verify_wasm
+
+            report = verify_wasm(args.artifacts)
+        if (
+            args.command in ("verify-cpu", "verify-specialization", "verify-wasm", "run-wasm")
+            and args.report
+        ):
             args.report.parent.mkdir(parents=True, exist_ok=True)
             args.report.write_text(json.dumps(report, indent=2) + "\n")
     except (ImportError, OSError, RuntimeError, AssertionError, ValueError, TypeError) as error:
-        print(json.dumps({"status": "failed", "error": str(error)}, indent=2))
+        stream = sys.stderr if args.command == "run-wasm" and args.stdout else sys.stdout
+        print(json.dumps({"status": "failed", "error": str(error)}, indent=2), file=stream)
         return 1
 
+    if args.command == "run-wasm" and args.stdout:
+        sys.stdout.buffer.write(bytes(report["stdout_bytes"]))
+        if report["status"] != "halted":
+            print(
+                json.dumps({"status": report["status"], "error": report["error"]}), file=sys.stderr
+            )
+        return 0 if report["status"] == "halted" else 1
     print(json.dumps(report, indent=2))
     return 0 if report["status"] in ("passed", "halted") else 1
 
