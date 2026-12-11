@@ -5,8 +5,39 @@ The longer-term goal is a stateful Linux workspace grafted into a small language
 
 We implement the VM, reference interpreter, network, and weight construction ourselves
 using PyTorch. Research projects such as Percepta are reading material, not implementation
-dependencies. The first checkpoint is an analytically constructed 8-bit adder, followed
-by a bounded WASM-like stack CPU. Neither is implemented yet.
+dependencies. The first milestone now implements an analytically constructed 8-bit
+adder and a bounded recurrent transformer-style stack CPU. The model executes guest
+instructions through softmax attention and fixed affine/ReLU circuits, with no training.
+
+## Run the first experiments
+
+```bash
+./scripts/uv run --locked neural-vm verify-adder
+./scripts/uv run --locked neural-vm run-sum --n 10
+./scripts/uv run --locked neural-vm verify-cpu --report artifacts/cpu.json
+./scripts/uv run --locked pytest
+```
+
+For an optional exhaustive audit of the CPU's separately compiled `ADD` and `SUB`
+circuits (about one minute in the recorded run):
+
+```bash
+./scripts/uv run --locked python scripts/verify_cpu_arithmetic.py
+```
+
+`run-sum` outputs `55` after computing `1 + ... + 10` through neural execution.
+`verify-adder` checks all 65,536 operand pairs, including overflow carry.
+`verify-cpu` constructs one model, checks seven summation inputs and 100 seeded
+programs against an independent interpreter, then compares every state bit during
+10,000 active instructions of a memory-mutating loop. It writes optional JSON evidence
+and reports failures with a nonzero exit code. Smaller exploratory runs can use
+`--programs` and `--steps`; the report distinguishes them from the milestone targets.
+
+The CPU has 8-bit values, a 16-byte stack, 16 bytes of mutable memory, and up to 256
+program tokens. It uses a fixed-size recurrent state, not an appended execution-token
+history. It is not a pretrained language model, a complete WASM implementation, or Linux.
+See the [adder derivation](docs/experiments/001-adder.md) and
+[CPU specification and evidence](docs/experiments/002-neural-cpu.md).
 
 ## Local setup
 
@@ -44,16 +75,16 @@ presence or health of a GPU. The initial CPU build is sufficient for setup.
 - Construct weights analytically. Training and lower-precision execution are later experiments.
 - Use ordinary attention and handwritten bytecode for the first CPU.
 - Check outputs and internal state against an independently implemented reference.
-- Add meaningful `pytest` tests with the arithmetic circuit, starting with all 65,536
-  pairs of 8-bit operands. There is no model test suite yet.
+- Keep exhaustive arithmetic and differential CPU tests under `tests/`. The ordinary
+  runtime does not call the reference interpreter; only verification uses the oracle.
 - Store generated models, traces, and benchmark reports under the ignored `artifacts/`
   directory. Keep small explanatory results in the documentation.
 - Format commits as `emoji commit_msg` according to [AGENTS.md](AGENTS.md).
 
 The Python package lives under `src/neural_vm/`, local tooling under `scripts/`,
 and research plans under `docs/`. PyTorch and NumPy are runtime dependencies;
-pytest and Ruff are development tools. Add model tests under `tests/` when the
-first circuit is implemented.
+pytest and Ruff are development tools. `execution.py` runs the model;
+`verification.py` independently compares results and records evidence.
 
 ## Goals and research notes
 

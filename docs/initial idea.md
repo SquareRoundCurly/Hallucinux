@@ -1,7 +1,7 @@
 # Initial idea: a virtual workspace inside a small language model
 
 - **Created:** 2026-12-11
-- **Status:** Research concept and initial experiment plan; environment setup is complete, with no CPU implementation or benchmarks yet.
+- **Status:** Research concept and roadmap; environment setup and the initial bounded neural CPU are implemented and verified. Linux and LLM integration remain future work.
 - **Project:** `neural-vm`
 
 ## Decision update: build it ourselves
@@ -10,7 +10,7 @@ The subsequent discussion established that learning through implementation is a 
 
 The first CPU milestone is divided into smaller checkpoints: an exhaustively tested 8-bit adder, one instruction executed by a transformer, a bounded running stack CPU, and differential/long-run validation. Ordinary attention, CPU FP64 execution, and handwritten bytecode keep the initial scope bounded. C/WASM compilation and an optimized C++ runner are deferred.
 
-The actionable plans are [Goal 001: project setup](goals/001-project-setup.md) and [Goal 002: weight-encoded CPU](goals/002-weight-encoded-cpu.md). The research findings below preserve the context that motivated this approach.
+The actionable plans are [Goal 001: project setup](goals/001-project-setup.md) and [Goal 002: weight-encoded CPU](goals/002-weight-encoded-cpu.md). The first implementation and measurements are described in [Experiment 001: adder](experiments/001-adder.md) and [Experiment 002: recurrent neural CPU](experiments/002-neural-cpu.md). The research findings below preserve the context that motivated this approach.
 
 ## 1. Goal
 
@@ -161,4 +161,4 @@ This is the first implementation target.
 
 ## 8. Immediate next action
 
-With the reproducible Python/PyTorch setup complete in [Goal 001](goals/001-project-setup.md), construct and exhaustively verify the 8-bit adder in [Goal 002](goals/002-weight-encoded-cpu.md). Progress toward the running WASM-like CPU through separately documented and verified checkpoints.
+Review and run the implemented adder and recurrent CPU experiments in [Goal 002](goals/002-weight-encoded-cpu.md). The next proposed research milestone is specializing a small program into weights, as described in Stage 2, before growing toward a Unix-like workspace. Linux and pretrained-model grafting remain later stages.

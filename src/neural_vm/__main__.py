@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from pathlib import Path
 
 from neural_vm.doctor import check_environment
 
@@ -10,16 +11,40 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Weight-encoded virtual CPU experiments")
     subcommands = parser.add_subparsers(dest="command", required=True)
     subcommands.add_parser("doctor", help="Check the local CPU/PyTorch environment")
-    parser.parse_args()
+    subcommands.add_parser("verify-adder", help="Exhaustively check the fixed 8-bit adder")
+    cpu = subcommands.add_parser("verify-cpu", help="Build weights and verify CPU execution")
+    cpu.add_argument("--programs", type=int, default=100)
+    cpu.add_argument("--steps", type=int, default=10_000)
+    cpu.add_argument("--report", type=Path)
+    example = subcommands.add_parser("run-sum", help="Compute 1 + ... + N through neural execution")
+    example.add_argument("--n", type=int, default=10)
+    args = parser.parse_args()
 
     try:
-        report = check_environment()
-    except (ImportError, OSError, RuntimeError, AssertionError) as error:
+        if args.command == "doctor":
+            report = check_environment()
+        elif args.command == "verify-adder":
+            from neural_vm.adder import verify_adder
+
+            report = verify_adder()
+        elif args.command == "verify-cpu":
+            from neural_vm.verification import verify_cpu
+
+            report = verify_cpu(args.programs, args.steps)
+        else:
+            from neural_vm.execution import run_neural
+            from neural_vm.programs import sum_program
+
+            report = run_neural(sum_program(args.n))
+        if args.command == "verify-cpu" and args.report:
+            args.report.parent.mkdir(parents=True, exist_ok=True)
+            args.report.write_text(json.dumps(report, indent=2) + "\n")
+    except (ImportError, OSError, RuntimeError, AssertionError, ValueError, TypeError) as error:
         print(json.dumps({"status": "failed", "error": str(error)}, indent=2))
         return 1
 
     print(json.dumps(report, indent=2))
-    return 0
+    return 0 if report["status"] in ("passed", "halted") else 1
 
 
 if __name__ == "__main__":
