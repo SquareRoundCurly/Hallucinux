@@ -1,0 +1,23 @@
+#!/bin/sh
+# Keep bootstrap tools, caches, and downloaded Python versions inside this project.
+set -eu
+
+project_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+export UV_CACHE_DIR="${UV_CACHE_DIR:-$project_root/.cache/uv}"
+export UV_PYTHON_INSTALL_DIR="${UV_PYTHON_INSTALL_DIR:-$project_root/.tools/python}"
+export UV_PYTHON_BIN_DIR="${UV_PYTHON_BIN_DIR:-$project_root/.tools/bin}"
+
+if command -v uv >/dev/null 2>&1; then
+    uv_binary=$(command -v uv)
+else
+    uv_binary="$project_root/.tools/uv/bin/uv"
+    if [ ! -x "$uv_binary" ]; then
+        python3 -m pip install \
+            --target "$project_root/.tools/uv" \
+            --no-cache-dir \
+            --disable-pip-version-check \
+            'uv==0.13.14'
+    fi
+fi
+
+exec "$uv_binary" --directory "$project_root" "$@"

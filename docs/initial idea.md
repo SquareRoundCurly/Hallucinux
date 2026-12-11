@@ -1,8 +1,16 @@
 # Initial idea: a virtual workspace inside a small language model
 
 - **Created:** 2026-12-11
-- **Status:** Research concept and initial experiment plan; no implementation or benchmarks yet.
+- **Status:** Research concept and initial experiment plan; environment setup is complete, with no CPU implementation or benchmarks yet.
 - **Project:** `neural-vm`
+
+## Decision update: build it ourselves
+
+The subsequent discussion established that learning through implementation is a primary goal. We will use Python and PyTorch but build our own VM specification, reference interpreter, transformer, and analytic weight construction. Percepta's work remains research background; its code will not be a dependency or copied implementation.
+
+The first CPU milestone is divided into smaller checkpoints: an exhaustively tested 8-bit adder, one instruction executed by a transformer, a bounded running stack CPU, and differential/long-run validation. Ordinary attention, CPU FP64 execution, and handwritten bytecode keep the initial scope bounded. C/WASM compilation and an optimized C++ runner are deferred.
+
+The actionable plans are [Goal 001: project setup](goals/001-project-setup.md) and [Goal 002: weight-encoded CPU](goals/002-weight-encoded-cpu.md). The research findings below preserve the context that motivated this approach.
 
 ## 1. Goal
 
@@ -23,7 +31,7 @@ The central question is whether this can become a usable computational workspace
 
 ### What the available evidence establishes
 
-[Percepta's open-source transformer-vm](https://github.com/Percepta-Core/transformer-vm) provides an actionable starting point:
+[Percepta's open-source transformer-vm](https://github.com/Percepta-Core/transformer-vm) provides evidence and background for the approach:
 
 - It constructs interpreter weights analytically rather than learning them through gradient descent.
 - It runs supported WebAssembly programs using a transformer and provides a CPU inference implementation.
@@ -74,7 +82,7 @@ The initial read-only inspection found:
 
 The failed `nvidia-smi` call in the isolated execution session does not establish a broken laptop driver. NVIDIA driver modules were present, but GPU devices were not exposed to the session.
 
-**Initial budget target: EUR 0 in cloud compute and no new hardware.** Start with CPU reproduction and use the laptop GPU for suitable experiments once access is available. A roughly 1–20 million parameter model with short traces is a proposed starting range for learned execution, not a measured capacity or throughput guarantee. Engineering time and execution-trace growth may matter more than weight storage.
+**Initial budget target: EUR 0 in cloud compute and no new hardware.** Start with our own CPU-based arithmetic and execution experiments, and use the laptop GPU for suitable experiments once access is available. A roughly 1–20 million parameter model with short traces is a proposed starting range for learned execution, not a measured capacity or throughput guarantee. Engineering time and execution-trace growth may matter more than weight storage.
 
 ## 5. Staged experiment plan
 
@@ -82,7 +90,8 @@ The failed `nvidia-smi` call in the isolated execution session does not establis
 
 This is the first implementation target.
 
-- Reproduce a small supported Percepta example and establish a reference execution trace.
+- Begin with our own analytically constructed 8-bit adder and exhaustively verify all 65,536 input pairs, including the overflow carry.
+- Build an independent conventional interpreter and use it to establish expected execution traces.
 - Define a deliberately limited instruction set: integer constants and arithmetic, stack/local access, memory loads and stores, branching, output, and halt.
 - Encode the instruction semantics in transformer weights and execute programs through model inference.
 - Compare the generated transitions and output against a conventional interpreter.
@@ -142,7 +151,7 @@ This is the first implementation target.
 ## 7. Open questions
 
 - Which smallest instruction subset is sufficient for the first useful programs?
-- How much of Percepta's implementation can be reused directly, and where will extensions be needed?
+- Which published constructions best explain the arithmetic, memory lookup, and control mechanisms we need to implement ourselves?
 - How can long-lived mutable workspace state be retained or compacted without changing execution semantics?
 - What numerical precision and decoding constraints are needed for reliable long runs?
 - Should Linux support use an emulated instruction set or another execution target?
@@ -152,4 +161,4 @@ This is the first implementation target.
 
 ## 8. Immediate next action
 
-Set up a reproducible local CPU baseline for a small WASM-like transformer VM, run a simple arithmetic/control-flow program, and record correctness, speed, and memory use. Keep the first implementation bounded so its results can guide the next stage.
+With the reproducible Python/PyTorch setup complete in [Goal 001](goals/001-project-setup.md), construct and exhaustively verify the 8-bit adder in [Goal 002](goals/002-weight-encoded-cpu.md). Progress toward the running WASM-like CPU through separately documented and verified checkpoints.
