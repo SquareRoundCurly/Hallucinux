@@ -11,6 +11,11 @@ class WasmError(ValueError):
     """Malformed, unsupported, or resource-exceeding WebAssembly input."""
 
 
+class WasmInstantiationError(ValueError):
+    """A valid supported module cannot initialize its declared linear memory."""
+
+
+MEMORY_BYTES = 65_536
 MAX_MODULE_BYTES = 1 << 20
 MAX_ITEMS = 1024
 MAX_NESTING = 64
@@ -113,6 +118,9 @@ class Module:
     functions: tuple[Function, ...]
     exports: dict[str, int]
     calls: dict[int, set[int]] = field(default_factory=dict)
+    has_memory: bool = False
+    memory_exports: dict[str, int] = field(default_factory=dict)
+    data_segments: tuple[tuple[int, bytes], ...] = ()
 
     def signature(self, index: int) -> FunctionType:
         if not 0 <= index < len(self.imports) + len(self.functions):
@@ -145,6 +153,18 @@ NO_IMMEDIATE = {
     0x73,
 }
 INDEX_IMMEDIATE = {0x0C, 0x0D, 0x10, 0x20, 0x21, 0x22}
+# Natural byte-alignment exponents, used to validate the memarg annotation.
+MEMORY_ACCESS_ALIGNMENT = {
+    0x28: 2,  # i32.load
+    0x2C: 0,  # i32.load8_s
+    0x2D: 0,  # i32.load8_u
+    0x2E: 1,  # i32.load16_s
+    0x2F: 1,  # i32.load16_u
+    0x36: 2,  # i32.store
+    0x3A: 0,  # i32.store8
+    0x3B: 1,  # i32.store16
+}
+MEMORY_QUERIES = {0x3F, 0x40}
 
 
 def _expression(reader: Reader, budget: list[int], depth: int = 0, allow_else: bool = False):
@@ -177,6 +197,15 @@ def _expression(reader: Reader, budget: list[int], depth: int = 0, allow_else: b
             nodes.append(Node(opcode))
         elif opcode in INDEX_IMMEDIATE:
             nodes.append(Node(opcode, reader.u32()))
+        elif opcode in MEMORY_ACCESS_ALIGNMENT:
+            alignment, offset = reader.u32(), reader.u32()
+            if alignment > MEMORY_ACCESS_ALIGNMENT[opcode]:
+                raise WasmError("Memory alignment exceeds the natural access width")
+            nodes.append(Node(opcode, offset))
+        elif opcode in MEMORY_QUERIES:
+            if reader.u32() != 0:
+                raise WasmError("Only memory index zero is supported")
+            nodes.append(Node(opcode))
         elif opcode == 0x41:
             nodes.append(Node(opcode, reader.i32() & 0xFFFFFFFF))
         else:
@@ -207,6 +236,9 @@ def parse_module(data: bytes) -> Module:
     function_types = []
     bodies = []
     exports = {}
+    memory_exports = {}
+    has_memory = False
+    data_segments = []
     last_section = 0
     node_budget = [0]
     while not reader.finished():
@@ -215,7 +247,7 @@ def parse_module(data: bytes) -> Module:
         if section_id == 0:
             section.name()  # A custom section still requires a valid name.
             continue
-        if section_id not in (1, 2, 3, 7, 10):
+        if section_id not in (1, 2, 3, 5, 7, 10, 11):
             raise WasmError(f"Unsupported Wasm section {section_id}")
         if section_id <= last_section:
             raise WasmError("Wasm sections are duplicated or out of order")
@@ -235,15 +267,29 @@ def parse_module(data: bytes) -> Module:
                 imports.append(section.u32())
         elif section_id == 3:
             function_types = [section.u32() for _ in range(section.count())]
+        elif section_id == 5:
+            count = section.count()
+            if count > 1:
+                raise WasmError("Memory section supports at most one defined memory")
+            if count:
+                # The profile has one complete, fixed-size, unshared wasm32 page.
+                if section.byte() != 1:
+                    raise WasmError("Memory section requires explicit unshared wasm32 limits (1 1)")
+                if section.u32() != 1 or section.u32() != 1:
+                    raise WasmError("Memory section requires exactly one page with maximum one")
+                has_memory = True
         elif section_id == 7:
             for _ in range(section.count()):
                 name, kind, index = section.name(), section.byte(), section.u32()
-                if name in exports:
+                if name in exports or name in memory_exports:
                     raise WasmError(f"Duplicate export name {name!r}")
-                if kind != 0:
-                    raise WasmError("Only function exports are supported")
-                exports[name] = index
-        else:
+                if kind == 0:
+                    exports[name] = index
+                elif kind == 2:
+                    memory_exports[name] = index
+                else:
+                    raise WasmError("Only function and memory exports are supported")
+        elif section_id == 10:
             for _ in range(section.count()):
                 body = Reader(section.take(section.u32()))
                 locals_count = 0
@@ -257,6 +303,23 @@ def parse_module(data: bytes) -> Module:
                 nodes, _ = _expression(body, node_budget)
                 body.require_end("function body")
                 bodies.append((locals_count, nodes))
+        else:
+            for _ in range(section.count()):
+                flags = section.u32()
+                if flags not in (0, 2):
+                    raise WasmError("Only active data segments for memory zero are supported")
+                memory_index = section.u32() if flags == 2 else 0
+                if not has_memory or memory_index != 0:
+                    raise WasmError("Data segment references an absent or unsupported memory")
+                if section.byte() != 0x41:
+                    raise WasmError("Data offsets must be constant i32 expressions")
+                offset = section.i32() & 0xFFFFFFFF
+                if section.byte() != 0x0B:
+                    raise WasmError("Data offsets must contain exactly one i32 constant")
+                # Byte vectors may contain the entire page; the module-size cap
+                # bounds their total representation rather than MAX_ITEMS.
+                payload = section.take(section.u32())
+                data_segments.append((offset, payload))
         section.require_end(f"section {section_id}")
     if len(function_types) != len(bodies):
         raise WasmError("Function and code section lengths differ")
@@ -268,6 +331,9 @@ def parse_module(data: bytes) -> Module:
             for type_index, (locals_count, nodes) in zip(function_types, bodies, strict=True)
         ),
         exports,
+        has_memory=has_memory,
+        memory_exports=memory_exports,
+        data_segments=tuple(data_segments),
     )
     for index in range(len(imports) + len(bodies)):
         module.signature(index)
@@ -275,4 +341,23 @@ def parse_module(data: bytes) -> Module:
         raise WasmError("env.putchar must have type (i32) -> ()")
     for index in exports.values():
         module.signature(index)
+    if memory_exports and (not has_memory or any(index != 0 for index in memory_exports.values())):
+        raise WasmError("Memory export references an absent or unsupported memory")
     return module
+
+
+def initialize_memory(module: Module) -> bytes | None:
+    """Construct the declared initial image after the module has been validated.
+
+    This is instantiation, not instruction execution. Ordered active segments
+    overwrite earlier bytes. An empty segment is valid exactly at the page end.
+    """
+    if not module.has_memory:
+        return None
+    memory = bytearray(MEMORY_BYTES)
+    for offset, payload in module.data_segments:
+        end = offset + len(payload)
+        if end > MEMORY_BYTES:
+            raise WasmInstantiationError("Active data segment is out of memory bounds")
+        memory[offset:end] = payload
+    return bytes(memory)

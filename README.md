@@ -12,6 +12,7 @@ Program specialization now moves a fixed guest program into the attention weight
 so the saved model accepts only machine state and runtime input data.
 The Wasm experiment implements a restricted real Wasm frontend and an i32 neural
 backend with direct functions, structured control flow and byte stdout.
+It now supports one full 64 KiB linear-memory page for arrays, buffers and strings.
 
 ## Run the first experiments
 
@@ -92,6 +93,29 @@ assembler and independent oracle; it is not used by the neural compiler or runne
 Rebuild examples with `./scripts/uv run --locked python scripts/assemble_wasm_examples.py`.
 See the [Wasm profile, architecture and evidence](docs/experiments/004-wasm-functions-stdout.md).
 
+## Use arrays, buffers and strings
+
+```bash
+./scripts/uv run --locked neural-vm compile-wasm examples/wasm/memory_string.wasm \
+  --checkpoint artifacts/memory/string.pt
+./scripts/uv run --locked neural-vm run-wasm \
+  --checkpoint artifacts/memory/string.pt --args 0 72 --stdout
+./scripts/uv run --locked neural-vm verify-memory \
+  --artifacts artifacts/memory --report artifacts/memory-verification.json
+```
+
+The guest changes a string in memory and prints `Hello` followed by a newline.
+Other examples sum and modify i32 arrays and copy overlapping buffers. The same
+checkpoint accepts different runtime data with repeatable `--memory-input OFFSET:PATH`
+arguments. `--memory-output PATH` saves the entire final page, including effects
+preserved before a trap. Each invocation starts from the saved initial image.
+
+Memory modules declare `(memory 1 1)`. Neural circuitry performs full-width and
+narrow loads/stores, signed extension, address calculation and bounds checks.
+Active data segments initialize the page; a trapped store cannot partially write it.
+`memory.size` and fixed-maximum `memory.grow` are supported. See the
+[memory contract, implementation and evidence](docs/experiments/005-wasm-linear-memory.md).
+
 ## Local setup
 
 The initial environment targets Python 3.14, with 3.14.4 pinned in `.python-version`.
@@ -149,8 +173,10 @@ runner and independent verification without changing the earlier byte experiment
 - [Weight-encoded CPU milestone](docs/goals/002-weight-encoded-cpu.md)
 - [Program specialization milestone](docs/goals/003-program-specialization.md)
 - [Real Wasm arithmetic, functions and stdout](docs/goals/004-wasm-functions-stdout.md)
+- [Wasm linear memory, arrays and strings](docs/goals/005-wasm-linear-memory.md)
 - [Initial idea and research context](docs/initial%20idea.md)
 
-Linear memory, broader compiler output, WASI, recursive/dynamic calls, a custom
-C++ runner, accelerated attention, Linux and pretrained-model integration remain
-future work. The current stdout ABI is intentionally smaller than WASI.
+Broader compiler output, globals, successful memory growth, persistent workspace
+sessions, WASI, recursive/dynamic calls, a custom C++ runner, accelerated attention,
+Linux and pretrained-model integration remain later work. The current stdout ABI
+is intentionally smaller than WASI.

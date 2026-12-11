@@ -24,3 +24,5 @@ Build the VM, reference interpreter, network, and analytic weight construction o
 Track setup in [Goal 001](docs/goals/001-project-setup.md), the staged weight-encoded CPU milestone in [Goal 002](docs/goals/002-weight-encoded-cpu.md), and program specialization in [Goal 003](docs/goals/003-program-specialization.md). Update evidence and status when work is actually verified; distinguish environment checks, arithmetic circuits, transformer CPU results, and program specialization.
 
 [Goal 004](docs/goals/004-wasm-functions-stdout.md) extends execution to a restricted real Wasm profile with i32 arithmetic, functions and stdout. Wasmtime is a development-only assembler and independent oracle; it must never execute instructions on the neural runtime path. Preserve the earlier byte-CPU experiments separately.
+
+[Goal 005](docs/goals/005-wasm-linear-memory.md) tracks bounded Wasm linear memory, arrays and strings. Preserve actual full-page memory semantics within its declared profile, and keep neural guest memory operations separate from host initialization and output transport.

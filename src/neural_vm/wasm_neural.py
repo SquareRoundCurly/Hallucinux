@@ -15,6 +15,7 @@ from torch.nn import functional as F
 from neural_vm.circuit import Circuit, CompiledCircuit, weight_statistics
 from neural_vm.wasm_types import (
     LOCAL_CAPACITY,
+    MEMORY_BYTES,
     PC_BITS,
     PROGRAM_CAPACITY,
     SP_BITS,
@@ -37,7 +38,7 @@ OUTPUT_VALID = OUTPUT.stop
 STATE_WIDTH = OUTPUT_VALID + 1
 OPCODE_COUNT = len(Op)
 FETCH_WIDTH = OPCODE_COUNT + WORD_BITS
-CHECKPOINT_FORMAT = "neural-vm-wasm-i32-v1"
+CHECKPOINT_FORMAT = "neural-vm-wasm-i32-v2"
 
 
 def _not(g, a):
@@ -106,9 +107,9 @@ def _multiply(g, left, right):
     return rows[0]
 
 
-def build_transition() -> CompiledCircuit:
+def build_transition(has_memory: bool = False) -> CompiledCircuit:
     """Construct the full instruction semantics once, before model execution."""
-    g = Circuit(STATE_WIDTH + FETCH_WIDTH)
+    g = Circuit(STATE_WIDTH + FETCH_WIDTH + (33 if has_memory else 0))
     pc = list(range(PC.start, PC.stop))
     sp = list(range(SP.start, SP.stop))
     stack = [
@@ -128,15 +129,40 @@ def build_transition() -> CompiledCircuit:
     local_addresses = [g.equal(immediate[:5], i) for i in range(LOCAL_CAPACITY)]
     loaded = g.mux(local_addresses, locals_)
     binary_codes = (Op.ADD, Op.SUB, Op.MUL, Op.EQ, Op.NE, Op.LT_U, Op.LT_S, Op.AND, Op.OR, Op.XOR)
-    unary_codes = (Op.EQZ, Op.LOCAL_SET, Op.LOCAL_TEE, Op.DROP, Op.JZ, Op.OUT)
-    binary = g.or_(*[op[i] for i in binary_codes])
+    load_codes = (Op.LOAD, Op.LOAD8_S, Op.LOAD8_U, Op.LOAD16_S, Op.LOAD16_U)
+    store_codes = (Op.STORE, Op.STORE8, Op.STORE16)
+    unary_codes = (
+        Op.EQZ,
+        Op.LOCAL_SET,
+        Op.LOCAL_TEE,
+        Op.DROP,
+        Op.JZ,
+        Op.OUT,
+        Op.MEMORY_GROW,
+        *load_codes,
+    )
+    binary = g.or_(*[op[i] for i in (*binary_codes, *store_codes)])
     unary = g.or_(*[op[i] for i in unary_codes])
     underflow = g.or_(g.and_(unary, depths[0]), g.and_(binary, g.or_(depths[0], depths[1])))
-    overflow = g.and_(g.or_(op[Op.CONST], op[Op.LOCAL_GET]), depths[STACK_CAPACITY])
+    overflow = g.and_(
+        g.or_(op[Op.CONST], op[Op.LOCAL_GET], op[Op.MEMORY_SIZE]), depths[STACK_CAPACITY]
+    )
     invalid_local = g.and_(
         g.or_(op[Op.LOCAL_GET], op[Op.LOCAL_SET], op[Op.LOCAL_TEE]), g.or_(*immediate[5:])
     )
-    fault_conditions = [op[Op.INVALID], underflow, overflow, invalid_local, op[Op.TRAP]]
+    memory_fault = (
+        STATE_WIDTH + FETCH_WIDTH + 32
+        if has_memory
+        else g.or_(*[op[i] for i in (*load_codes, *store_codes, Op.MEMORY_SIZE, Op.MEMORY_GROW)])
+    )
+    fault_conditions = [
+        op[Op.INVALID],
+        underflow,
+        overflow,
+        invalid_local,
+        op[Op.TRAP],
+        memory_fault,
+    ]
     faults = []
     fault = g.zero
     for condition in fault_conditions:
@@ -151,9 +177,10 @@ def build_transition() -> CompiledCircuit:
         g.select(executing, g.select(jump, imm, inc), old)
         for old, inc, imm in zip(pc, incremented_pc, immediate[:PC_BITS], strict=True)
     ]
-    grow = g.or_(ops[Op.CONST], ops[Op.LOCAL_GET])
+    grow = g.or_(ops[Op.CONST], ops[Op.LOCAL_GET], ops[Op.MEMORY_SIZE])
     shrink = g.or_(*[ops[i] for i in (*binary_codes, Op.LOCAL_SET, Op.DROP, Op.JZ, Op.OUT)])
-    delta = [g.total([grow, shrink])] + [shrink] * (SP_BITS - 1)
+    shrink_two = g.or_(*[ops[i] for i in store_codes])
+    delta = [g.total([grow, shrink])] + [g.or_(shrink, shrink_two)] * (SP_BITS - 1)
     next_sp, _ = _add(g, sp, delta)
 
     added, _ = _add(g, second, top)
@@ -180,9 +207,21 @@ def build_transition() -> CompiledCircuit:
         xor,
     ]
     binary_value = g.mux([ops[i] for i in binary_codes], binary_values)
-    pushed = [
-        g.select(ops[Op.CONST], imm, local) for imm, local in zip(immediate, loaded, strict=True)
-    ]
+    pushed = g.mux(
+        [ops[Op.CONST], ops[Op.LOCAL_GET], ops[Op.MEMORY_SIZE]],
+        [immediate, loaded, g.constant(1, WORD_BITS)],
+    )
+    memory_word = (
+        list(range(STATE_WIDTH + FETCH_WIDTH, STATE_WIDTH + FETCH_WIDTH + 32))
+        if has_memory
+        else [g.zero] * 32
+    )
+    load_active = g.or_(*[ops[i] for i in load_codes])
+    unary_active = g.or_(ops[Op.EQZ], load_active, ops[Op.MEMORY_GROW])
+    unary_value = g.mux(
+        [ops[Op.EQZ], load_active, ops[Op.MEMORY_GROW]],
+        [bool_word(top_zero), memory_word, [g.one] + [g.not_(top_zero)] * 31],
+    )
     next_stack = []
     binary_active = g.or_(*[ops[i] for i in binary_codes])
     for index, row in enumerate(stack):
@@ -190,8 +229,11 @@ def build_transition() -> CompiledCircuit:
         binary_here = (
             g.and_(binary_active, depths[index + 2]) if index < STACK_CAPACITY - 1 else g.zero
         )
-        unary_here = g.and_(ops[Op.EQZ], depths[index + 1])
-        clear_here = g.and_(shrink, depths[index + 1])
+        unary_here = g.and_(unary_active, depths[index + 1])
+        clear_here = g.or_(
+            g.and_(g.or_(shrink, shrink_two), depths[index + 1]),
+            g.and_(shrink_two, depths[index + 2]) if index < STACK_CAPACITY - 1 else g.zero,
+        )
         preserve = g.not_(g.or_(push_here, binary_here, unary_here, clear_here))
         for bit, old in enumerate(row):
             next_stack.append(
@@ -200,7 +242,7 @@ def build_transition() -> CompiledCircuit:
                         g.and_(preserve, old),
                         g.and_(push_here, pushed[bit]),
                         g.and_(binary_here, binary_value[bit]),
-                        g.and_(unary_here, top_zero if bit == 0 else g.zero),
+                        g.and_(unary_here, unary_value[bit]),
                     ]
                 )
             )
@@ -235,10 +277,12 @@ def build_transition() -> CompiledCircuit:
 class ProgramAttention(nn.Module):
     def __init__(self, address_weight, address_bias, program_weight):
         super().__init__()
+        if not isinstance(program_weight, torch.Tensor) or program_weight.ndim != 2:
+            raise ValueError("Instruction projection must be a matrix")
         for tensor, shape in (
             (address_weight, (PROGRAM_CAPACITY, PC_BITS)),
             (address_bias, (PROGRAM_CAPACITY,)),
-            (program_weight, (FETCH_WIDTH, PROGRAM_CAPACITY)),
+            (program_weight, (program_weight.shape[0], PROGRAM_CAPACITY)),
         ):
             if not isinstance(tensor, torch.Tensor) or tuple(tensor.shape) != shape:
                 raise ValueError("Invalid i32 attention dimensions")
@@ -249,6 +293,8 @@ class ProgramAttention(nn.Module):
                 or not bool(torch.isfinite(tensor).all())
             ):
                 raise ValueError("Attention weights must be finite dense CPU FP64 tensors")
+        if program_weight.shape[0] not in (22 + WORD_BITS, FETCH_WIDTH):
+            raise ValueError("Unsupported attention instruction width")
         self.address_weight = nn.Parameter(address_weight, requires_grad=False)
         self.address_bias = nn.Parameter(address_bias, requires_grad=False)
         self.program_weight = nn.Parameter(program_weight, requires_grad=False)
@@ -259,10 +305,23 @@ class ProgramAttention(nn.Module):
 
 
 class WasmCPU(nn.Module):
-    def __init__(self, fetch, transition, parameter_count, result_count, local_count, export_name):
+    def __init__(
+        self,
+        fetch,
+        transition,
+        parameter_count,
+        result_count,
+        local_count,
+        export_name,
+        memory_module=None,
+        initializer=None,
+    ):
         super().__init__()
         if (
-            transition.input_width != STATE_WIDTH + FETCH_WIDTH
+            transition.input_width
+            != STATE_WIDTH
+            + fetch.program_weight.shape[0]
+            + (33 if memory_module is not None else 0)
             or transition.readout.shape[0] != STATE_WIDTH
         ):
             raise ValueError("Invalid i32 transition dimensions")
@@ -284,14 +343,46 @@ class WasmCPU(nn.Module):
         self.result_count = result_count
         self.local_count = local_count
         self.export_name = export_name
+        self.memory_module = memory_module
+        if memory_module is not None and fetch.program_weight.shape[0] != FETCH_WIDTH:
+            raise ValueError("Memory models require the current instruction projection width")
+        if (memory_module is None) != (initializer is None):
+            raise ValueError("Memory module and initializer must occur together")
+        if initializer is not None:
+            if (
+                not isinstance(initializer, torch.Tensor)
+                or initializer.shape != (MEMORY_BYTES, 8)
+                or initializer.dtype != torch.float64
+                or initializer.device.type != "cpu"
+                or not bool(torch.all((initializer == 0) | (initializer == 1)))
+            ):
+                raise ValueError("Memory initializer must be a binary CPU FP64 page")
+            self.initializer = nn.Parameter(initializer, requires_grad=False)
+        else:
+            self.register_parameter("initializer", None)
+
+    @property
+    def memory_image(self):
+        return None if self.initializer is None else decode_memory(self.initializer.unsqueeze(0))
 
     def forward(self, state):
+        if self.memory_module is not None:
+            core, memory = state
+            fetched = self.fetch(core)
+            loaded, fault, next_memory = self.memory_module(core, fetched, memory)
+            next_core = self.transition(torch.cat((core, fetched, loaded, fault), dim=-1))
+            return next_core, next_memory
         return self.transition(torch.cat((state, self.fetch(state)), dim=-1))
 
     def statistics(self):
         return {
             **weight_statistics(self),
             "state_bits": STATE_WIDTH,
+            "memory_bytes": MEMORY_BYTES if self.memory_module is not None else 0,
+            "memory_state_bits": MEMORY_BYTES * 8 if self.memory_module is not None else 0,
+            "initializer_coefficients": self.initializer.numel()
+            if self.initializer is not None
+            else 0,
             "word_bits": WORD_BITS,
             "program_tokens": 0,
             "program_capacity": PROGRAM_CAPACITY,
@@ -320,13 +411,22 @@ def compile_model(program: LoweredProgram) -> WasmCPU:
         values[OPCODE_COUNT:, address] = torch.tensor(
             _bits(instruction.immediate, WORD_BITS), dtype=torch.float64
         )
+    memory_module = None
+    initializer = None
+    if program.memory_image is not None:
+        from neural_vm.wasm_memory import NeuralMemory
+
+        memory_module = NeuralMemory()
+        initializer = encode_memory(program.memory_image)[0]
     return WasmCPU(
         ProgramAttention(64 * signed, -32 * signed.sum(dim=-1), values),
-        build_transition(),
+        build_transition(program.memory_image is not None),
         program.parameter_count,
         program.result_count,
         program.local_count,
         program.export_name,
+        memory_module,
+        initializer,
     ).eval()
 
 
@@ -367,6 +467,36 @@ def decode_state(tensor: torch.Tensor) -> MachineState:
     )
 
 
+def encode_memory(memory: bytes) -> torch.Tensor:
+    """Boundary-only byte-to-bit encoding; never used to repair live memory."""
+    if not isinstance(memory, bytes) or len(memory) != MEMORY_BYTES:
+        raise ValueError("Expected a complete 65536-byte memory page")
+    values = torch.tensor(list(memory), dtype=torch.int64)
+    return ((values[:, None] >> torch.arange(8)) & 1).to(torch.float64).unsqueeze(0)
+
+
+def decode_memory(memory: torch.Tensor) -> bytes:
+    """Boundary-only exact byte readout."""
+    if memory.shape != (1, MEMORY_BYTES, 8) or not bool(torch.all((memory == 0) | (memory == 1))):
+        raise ValueError("Expected an exactly binary full memory page")
+    values = (memory[0].to(torch.int64) * (1 << torch.arange(8))).sum(dim=-1)
+    return values.to(torch.uint8).numpy().tobytes()
+
+
+def encode_full_state(state: MachineState):
+    core = encode_state(state)
+    return core if state.memory is None else (core, encode_memory(state.memory))
+
+
+def decode_full_state(state) -> MachineState:
+    if isinstance(state, tuple):
+        core, memory = state
+        result = decode_state(core)
+        result.memory = decode_memory(memory)
+        return result
+    return decode_state(state)
+
+
 def save_model(model: WasmCPU, path: str | PathLike[str]) -> None:
     payload = {
         "format": CHECKPOINT_FORMAT,
@@ -388,6 +518,9 @@ def save_model(model: WasmCPU, path: str | PathLike[str]) -> None:
             "readout": model.transition.readout.detach(),
         },
     }
+    if model.memory_module is not None:
+        payload["memory"] = model.memory_module.tensor_payload()
+        payload["initializer"] = model.initializer.detach()
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     torch.save(payload, path)
@@ -400,12 +533,16 @@ def _fields(value, names, context):
 
 
 def load_model(path: str | PathLike[str]) -> WasmCPU:
+    raw = torch.load(path, map_location="cpu", weights_only=True)
+    has_memory = isinstance(raw, dict) and "memory" in raw
     payload = _fields(
-        torch.load(path, map_location="cpu", weights_only=True),
-        ("format", "metadata", "fetch", "transition"),
+        raw,
+        ("format", "metadata", "fetch", "transition", "memory", "initializer")
+        if has_memory
+        else ("format", "metadata", "fetch", "transition"),
         "Wasm checkpoint",
     )
-    if payload["format"] != CHECKPOINT_FORMAT:
+    if payload["format"] not in (CHECKPOINT_FORMAT, "neural-vm-wasm-i32-v1"):
         raise ValueError("Unsupported Wasm checkpoint format")
     metadata = _fields(
         payload["metadata"],
@@ -424,8 +561,15 @@ def load_model(path: str | PathLike[str]) -> WasmCPU:
     for layer in transition["layers"]:
         layer = _fields(layer, ("incoming", "bias", "outgoing"), "Wasm layer")
         layers.append((layer["incoming"], layer["bias"], layer["outgoing"]))
+    memory_module = None
+    if has_memory:
+        from neural_vm.wasm_memory import NeuralMemory
+
+        memory_module = NeuralMemory.from_payload(payload["memory"])
     return WasmCPU(
         ProgramAttention(**fetch),
         CompiledCircuit.from_tensors(transition["input_width"], layers, transition["readout"]),
         **metadata,
+        memory_module=memory_module,
+        initializer=payload.get("initializer"),
     ).eval()

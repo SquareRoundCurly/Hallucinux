@@ -9,10 +9,13 @@ from dataclasses import dataclass, field
 from neural_vm.wasm_binary import (
     MAX_NESTING,
     MAX_NODES,
+    MEMORY_ACCESS_ALIGNMENT,
+    MEMORY_QUERIES,
     Function,
     Module,
     Node,
     WasmError,
+    initialize_memory,
     parse_module,
 )
 from neural_vm.wasm_types import (
@@ -36,6 +39,14 @@ BINARY_OPS = {
     0x72: Op.OR,
     0x73: Op.XOR,
 }
+LOAD_OPS = {
+    0x28: Op.LOAD,
+    0x2C: Op.LOAD8_S,
+    0x2D: Op.LOAD8_U,
+    0x2E: Op.LOAD16_S,
+    0x2F: Op.LOAD16_U,
+}
+STORE_OPS = {0x36: Op.STORE, 0x3A: Op.STORE8, 0x3B: Op.STORE16}
 
 
 @dataclass
@@ -147,6 +158,16 @@ class Validator:
             elif op in BINARY_OPS:
                 self.pop(2)
                 self.push()
+            elif op in MEMORY_ACCESS_ALIGNMENT or op in MEMORY_QUERIES:
+                if not self.module.has_memory:
+                    raise WasmError("Memory instruction requires a declared memory")
+                if op in STORE_OPS:
+                    self.pop(2)
+                elif op == 0x3F:
+                    self.push()
+                else:
+                    self.pop()
+                    self.push()
             else:
                 raise WasmError(f"Unsupported Wasm opcode 0x{op:02x}")
             node.height_after = self.height
@@ -339,6 +360,14 @@ class Lowerer:
                 self.emit(Op.CONST, node.immediate)
             elif op in BINARY_OPS:
                 self.emit(BINARY_OPS[op])
+            elif op in LOAD_OPS:
+                self.emit(LOAD_OPS[op], node.immediate)
+            elif op in STORE_OPS:
+                self.emit(STORE_OPS[op], node.immediate)
+            elif op == 0x3F:
+                self.emit(Op.MEMORY_SIZE)
+            elif op == 0x40:
+                self.emit(Op.MEMORY_GROW)
             elif op == 0x45:
                 self.emit(Op.EQZ)
             elif op == 0x1A:
@@ -363,6 +392,7 @@ class Lowerer:
             signature.results,
             self.local_count + int(self.scratch_used),
             export_name,
+            initialize_memory(self.module),
         )
 
 

@@ -10,6 +10,7 @@ LOCAL_CAPACITY = 32
 PC_BITS = 10
 PROGRAM_CAPACITY = 1 << PC_BITS
 SP_BITS = 5
+MEMORY_BYTES = 65536
 
 
 class Op(IntEnum):
@@ -35,6 +36,16 @@ class Op(IntEnum):
     OUT = 19
     HALT = 20
     TRAP = 21
+    LOAD = 22
+    LOAD8_S = 23
+    LOAD8_U = 24
+    LOAD16_S = 25
+    LOAD16_U = 26
+    STORE = 27
+    STORE8 = 28
+    STORE16 = 29
+    MEMORY_SIZE = 30
+    MEMORY_GROW = 31
 
 
 class Fault(IntEnum):
@@ -44,6 +55,7 @@ class Fault(IntEnum):
     STACK_OVERFLOW = 3
     INVALID_LOCAL = 4
     UNREACHABLE = 5
+    MEMORY_OUT_OF_BOUNDS = 6
 
 
 @dataclass(frozen=True, slots=True)
@@ -70,6 +82,7 @@ class MachineState:
     error: Fault = Fault.OK
     output_value: int = 0
     output_valid: bool = False
+    memory: bytes | None = None
 
     def __post_init__(self):
         if type(self.pc) is not int or not 0 <= self.pc < PROGRAM_CAPACITY:
@@ -87,6 +100,10 @@ class MachineState:
         self.error = Fault(self.error)
         self.stack = list(self.stack)
         self.locals = list(self.locals)
+        if self.memory is not None and (
+            not isinstance(self.memory, bytes) or len(self.memory) != MEMORY_BYTES
+        ):
+            raise ValueError("memory must be exactly one immutable 65536-byte image")
 
     def copy(self):
         return MachineState(
@@ -98,6 +115,7 @@ class MachineState:
             self.error,
             self.output_value,
             self.output_valid,
+            self.memory,
         )
 
 
@@ -108,6 +126,7 @@ class LoweredProgram:
     result_count: int
     local_count: int
     export_name: str
+    memory_image: bytes | None = None
 
     def __post_init__(self):
         if not 1 <= len(self.instructions) <= PROGRAM_CAPACITY:
@@ -116,13 +135,37 @@ class LoweredProgram:
             raise ValueError("lowered program exceeds local capacity")
         if self.result_count not in (0, 1):
             raise ValueError("only zero or one i32 return value is supported")
+        if self.memory_image is not None and (
+            not isinstance(self.memory_image, bytes) or len(self.memory_image) != MEMORY_BYTES
+        ):
+            raise ValueError("initial memory must contain exactly 65536 bytes")
 
 
-def initial_state(parameters: list[int] | tuple[int, ...], parameter_count: int) -> MachineState:
+def initial_state(
+    parameters: list[int] | tuple[int, ...],
+    parameter_count: int,
+    memory_image: bytes | None = None,
+    memory_inputs=(),
+) -> MachineState:
     if len(parameters) != parameter_count:
         raise ValueError(f"expected {parameter_count} parameters, got {len(parameters)}")
     if any(type(n) is not int or not -(1 << 31) <= n <= WORD_MASK for n in parameters):
         raise ValueError("parameters must be signed i32 values or unsigned i32 bit patterns")
-    return MachineState(
-        locals=[n & WORD_MASK for n in parameters] + [0] * (LOCAL_CAPACITY - len(parameters))
+    state = MachineState(
+        locals=[n & WORD_MASK for n in parameters] + [0] * (LOCAL_CAPACITY - len(parameters)),
+        memory=memory_image,
     )
+    if memory_inputs:
+        if state.memory is None:
+            raise ValueError("runtime memory input requires a declared memory")
+        memory = bytearray(state.memory)
+        for offset, data in memory_inputs:
+            if (
+                type(offset) is not int
+                or not isinstance(data, bytes)
+                or not 0 <= offset <= offset + len(data) <= MEMORY_BYTES
+            ):
+                raise ValueError("runtime memory input exceeds the declared page")
+            memory[offset : offset + len(data)] = data
+        state.memory = bytes(memory)
+    return state

@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 from neural_vm.doctor import check_environment
+from neural_vm.wasm_binary import WasmError, WasmInstantiationError
 
 
 def main() -> int:
@@ -48,11 +49,24 @@ def main() -> int:
         "--stdout", action="store_true", help="Write raw guest stdout instead of JSON"
     )
     wasm_run.add_argument("--report", type=Path, help="Save the execution report as JSON")
+    wasm_run.add_argument(
+        "--memory-input",
+        action="append",
+        default=[],
+        metavar="OFFSET:PATH",
+        help="Initialize runtime bytes before execution; repeatable",
+    )
+    wasm_run.add_argument("--memory-output", type=Path, help="Write the complete final memory page")
     wasm_verify = subcommands.add_parser(
         "verify-wasm", help="Compare Wasm fixtures with both independent oracles"
     )
     wasm_verify.add_argument("--artifacts", type=Path, default=Path("artifacts/wasm"))
     wasm_verify.add_argument("--report", type=Path)
+    memory_verify = subcommands.add_parser(
+        "verify-memory", help="Verify full-page Wasm memory against both oracles"
+    )
+    memory_verify.add_argument("--artifacts", type=Path, default=Path("artifacts/memory"))
+    memory_verify.add_argument("--report", type=Path)
     args = parser.parse_args()
 
     try:
@@ -119,20 +133,49 @@ def main() -> int:
             from neural_vm.wasm_execution import run_wasm
             from neural_vm.wasm_neural import load_model
 
-            report = run_wasm(load_model(args.checkpoint), args.args, args.max_steps)
-        else:
+            memory_inputs = []
+            for item in args.memory_input:
+                offset, separator, path = item.partition(":")
+                if not separator or not path:
+                    raise ValueError("memory input must have form OFFSET:PATH")
+                memory_inputs.append((int(offset, 0), Path(path).read_bytes()))
+            model = load_model(args.checkpoint)
+            if args.memory_output and model.memory_module is None:
+                raise ValueError("memory output requires a declared memory")
+            report = run_wasm(
+                model,
+                args.args,
+                args.max_steps,
+                memory_inputs=memory_inputs,
+                return_memory=bool(args.memory_output),
+            )
+            if args.memory_output:
+                args.memory_output.parent.mkdir(parents=True, exist_ok=True)
+                args.memory_output.write_bytes(bytes.fromhex(report.pop("memory_hex")))
+                report["memory_output"] = str(args.memory_output)
+        elif args.command == "verify-wasm":
             from neural_vm.wasm_verification import verify_wasm
 
             report = verify_wasm(args.artifacts)
+        else:
+            from neural_vm.wasm_memory_verification import verify_memory
+
+            report = verify_memory(args.artifacts)
         if (
-            args.command in ("verify-cpu", "verify-specialization", "verify-wasm", "run-wasm")
+            args.command
+            in ("verify-cpu", "verify-specialization", "verify-wasm", "run-wasm", "verify-memory")
             and args.report
         ):
             args.report.parent.mkdir(parents=True, exist_ok=True)
             args.report.write_text(json.dumps(report, indent=2) + "\n")
     except (ImportError, OSError, RuntimeError, AssertionError, ValueError, TypeError) as error:
         stream = sys.stderr if args.command == "run-wasm" and args.stdout else sys.stdout
-        print(json.dumps({"status": "failed", "error": str(error)}, indent=2), file=stream)
+        failure = {"status": "failed", "error": str(error)}
+        if isinstance(error, WasmInstantiationError):
+            failure["phase"] = "initialization"
+        elif isinstance(error, WasmError):
+            failure["phase"] = "validation"
+        print(json.dumps(failure, indent=2), file=stream)
         return 1
 
     if args.command == "run-wasm" and args.stdout:

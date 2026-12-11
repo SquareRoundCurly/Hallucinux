@@ -1,7 +1,7 @@
 # Initial idea: a virtual workspace inside a small language model
 
 - **Created:** 2026-12-11
-- **Status:** Research concept and roadmap; setup, the byte CPU, program specialization, and restricted real Wasm arithmetic/functions/stdout are implemented and verified. Linux and LLM integration remain future work.
+- **Status:** Research concept and roadmap; setup, the byte CPU, program specialization, restricted real Wasm arithmetic/functions/stdout, and one-page linear memory are implemented and verified. Linux and LLM integration remain future work.
 - **Project:** `neural-vm`
 
 ## Decision update: build it ourselves
@@ -192,6 +192,9 @@ one saved model passed all 256 summation inputs, with 557,440 exact full-state
 comparisons per neural model. [Goal 004](goals/004-wasm-functions-stdout.md) extends
 this to actual Wasm arithmetic, functions and stdout and is now complete: seven
 modules, 57 invocations, 1,334 exact full-state transitions and 277 passing tests.
-Review the examples and compatibility profile before choosing the next extension,
-such as linear memory and support for broader compiler output. Linux and
-pretrained-model grafting remain later stages.
+The agreed next task is [Goal 005: Wasm linear memory, arrays and strings](goals/005-wasm-linear-memory.md).
+It targets one full 64 KiB page, neural loads/stores and bounds traps, active data
+segments, runtime input buffers, and array/string programs verified against both
+independent execution paths. It is complete: eight modules, 290 invocations, 2,488 successful memory accesses,
+9,334 exact full-state transitions and 436 passing tests.
+Broader compiler output, Linux and pretrained-model grafting remain later stages.
