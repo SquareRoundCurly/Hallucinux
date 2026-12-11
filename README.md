@@ -8,6 +8,8 @@ using PyTorch. Research projects such as Percepta are reading material, not impl
 dependencies. The first milestone now implements an analytically constructed 8-bit
 adder and a bounded recurrent transformer-style stack CPU. The model executes guest
 instructions through softmax attention and fixed affine/ReLU circuits, with no training.
+Program specialization now moves a fixed guest program into the attention weights,
+so the saved model accepts only machine state and runtime input data.
 
 ## Run the first experiments
 
@@ -38,6 +40,27 @@ program tokens. It uses a fixed-size recurrent state, not an appended execution-
 history. It is not a pretrained language model, a complete WASM implementation, or Linux.
 See the [adder derivation](docs/experiments/001-adder.md) and
 [CPU specification and evidence](docs/experiments/002-neural-cpu.md).
+
+## Embed a program in weights
+
+```bash
+./scripts/uv run --locked neural-vm compile-sum --checkpoint artifacts/sum.pt
+./scripts/uv run --locked neural-vm run-specialized --checkpoint artifacts/sum.pt --n 10
+./scripts/uv run --locked neural-vm run-specialized --checkpoint artifacts/sum.pt --n 255
+./scripts/uv run --locked neural-vm verify-specialization \
+  --checkpoint artifacts/sum.pt --report artifacts/specialization.json
+```
+
+The two executions use the same checkpoint and output `55` and `128`. Input `N`
+lives in initial memory cell 1; the program is already in frozen model weights.
+Loading restores the compiled tensors without invoking either compiler. The runner
+feeds back raw neural state and does not receive a program-token matrix.
+
+`verify-specialization` compiles and reloads one model, then compares every state bit
+for all 256 byte inputs against both the original neural CPU and the independent
+integer interpreter. It measures 557,440 active transitions per model and reports
+checkpoint size, coefficients, and explicitly labeled batched CPU throughput.
+See the [construction and evidence](docs/experiments/003-program-specialization.md).
 
 ## Local setup
 
@@ -85,12 +108,16 @@ The Python package lives under `src/neural_vm/`, local tooling under `scripts/`,
 and research plans under `docs/`. PyTorch and NumPy are runtime dependencies;
 pytest and Ruff are development tools. `execution.py` runs the model;
 `verification.py` independently compares results and records evidence.
+`specialization.py` compiles and restores program-specific models;
+`specialization_verification.py` checks the saved-model experiment.
 
 ## Goals and research notes
 
 - [Project setup](docs/goals/001-project-setup.md)
 - [Weight-encoded CPU milestone](docs/goals/002-weight-encoded-cpu.md)
+- [Program specialization milestone](docs/goals/003-program-specialization.md)
 - [Initial idea and research context](docs/initial%20idea.md)
 
-LLVM, a C/WASM frontend, a custom C++ runner, accelerated attention, Linux, and
-pretrained-model integration are deferred until the smaller experiments justify them.
+A restricted genuine wasm32 target is the proposed next milestone. LLVM, a C/WASM
+frontend, a custom C++ runner, accelerated attention, Linux, and pretrained-model
+integration are deferred until the smaller experiments justify them.

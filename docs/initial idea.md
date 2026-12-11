@@ -1,7 +1,7 @@
 # Initial idea: a virtual workspace inside a small language model
 
 - **Created:** 2026-12-11
-- **Status:** Research concept and roadmap; environment setup and the initial bounded neural CPU are implemented and verified. Linux and LLM integration remain future work.
+- **Status:** Research concept and roadmap; environment setup, the initial bounded neural CPU, and fixed-program specialization are implemented and verified. Linux and LLM integration remain future work.
 - **Project:** `neural-vm`
 
 ## Decision update: build it ourselves
@@ -10,7 +10,13 @@ The subsequent discussion established that learning through implementation is a 
 
 The first CPU milestone is divided into smaller checkpoints: an exhaustively tested 8-bit adder, one instruction executed by a transformer, a bounded running stack CPU, and differential/long-run validation. Ordinary attention, CPU FP64 execution, and handwritten bytecode keep the initial scope bounded. C/WASM compilation and an optimized C++ runner are deferred.
 
-The actionable plans are [Goal 001: project setup](goals/001-project-setup.md) and [Goal 002: weight-encoded CPU](goals/002-weight-encoded-cpu.md). The first implementation and measurements are described in [Experiment 001: adder](experiments/001-adder.md) and [Experiment 002: recurrent neural CPU](experiments/002-neural-cpu.md). The research findings below preserve the context that motivated this approach.
+The actionable plans are [Goal 001: project setup](goals/001-project-setup.md), [Goal 002: weight-encoded CPU](goals/002-weight-encoded-cpu.md), and [Goal 003: program specialization](goals/003-program-specialization.md). The implementation and measurements are described in [Experiment 001: adder](experiments/001-adder.md), [Experiment 002: recurrent neural CPU](experiments/002-neural-cpu.md), and [Experiment 003: program specialization](experiments/003-program-specialization.md). The research findings below preserve the context that motivated this approach.
+
+The latest agreed ordering is to finish program specialization on the existing
+byte CPU first. After that, a restricted genuine wasm32 target can make compiler
+output and suitable public Wasm programs reusable. Similar opcode names alone
+would not provide compatibility: integer widths, control flow, validation and the
+supported runtime profile must agree. That expansion is a separate milestone.
 
 ## 1. Goal
 
@@ -107,6 +113,23 @@ This is the first implementation target.
 
 **Exit criterion:** the same specialized weights correctly process new inputs with program logic absent from the prompt.
 
+The concrete experiment in [Goal 003](goals/003-program-specialization.md) compiles
+one fixed summation program. It reads `N` from memory, uses a state-only model
+interface, and checks all 256 byte inputs against both existing executors.
+
+### Stage 2b — Establish a restricted genuine Wasm target
+
+- Define an explicit supported wasm32 profile, beginning with i32 pure functions,
+  locals and structured control flow; add linear memory and imports deliberately.
+- Preserve actual supported Wasm semantics and reject unsupported features.
+- Implement our own lowering and neural execution path, keeping an independent
+  conventional Wasm runtime available for differential validation.
+- Reuse public kernels only when they fit the supported profile and runtime ABI.
+
+**Exit criterion:** selected actual Wasm modules execute correctly through our
+neural path under a documented compatibility contract. This is proposed follow-up
+work, not part of the current program-specialization goal.
+
 ### Stage 3 — Build a small Unix-like workspace
 
 - Add an in-memory filesystem and a minimal command parser.
@@ -161,4 +184,8 @@ This is the first implementation target.
 
 ## 8. Immediate next action
 
-Review and run the implemented adder and recurrent CPU experiments in [Goal 002](goals/002-weight-encoded-cpu.md). The next proposed research milestone is specializing a small program into weights, as described in Stage 2, before growing toward a Unix-like workspace. Linux and pretrained-model grafting remain later stages.
+[Goal 003: program specialization](goals/003-program-specialization.md) is complete:
+one saved model passed all 256 summation inputs, with 557,440 exact full-state
+comparisons per neural model. The next proposed action is to define the restricted
+Wasm milestone's compatibility contract before implementation. Linux and
+pretrained-model grafting remain later stages.

@@ -143,6 +143,56 @@ class CompiledCircuit(nn.Module):
             requires_grad=False,
         )
 
+    @classmethod
+    def from_tensors(
+        cls,
+        input_width: int,
+        layers: list[tuple[torch.Tensor, torch.Tensor, torch.Tensor]],
+        readout: torch.Tensor,
+    ) -> CompiledCircuit:
+        """Restore an already compiled network without reconstructing a wire graph.
+
+        Tensor shapes supply the architecture. This path evaluates no machine
+        semantics and requires neither source instructions nor a circuit compiler.
+        """
+        if not isinstance(input_width, int) or input_width < 1:
+            raise ValueError("Circuit input width must be a positive integer")
+        if not layers or not isinstance(readout, torch.Tensor) or readout.ndim != 2:
+            raise ValueError("A compiled circuit requires layers and a matrix readout")
+        residual_width = readout.shape[1]
+        if residual_width < input_width or readout.shape[0] < 1:
+            raise ValueError("Invalid circuit readout dimensions")
+
+        def validate(tensor: torch.Tensor, shape: tuple[int, ...], sparse: bool) -> None:
+            if not isinstance(tensor, torch.Tensor) or tuple(tensor.shape) != shape:
+                raise ValueError("Invalid circuit tensor dimensions")
+            if tensor.dtype != torch.float64 or tensor.device.type != "cpu":
+                raise ValueError("Compiled circuits require CPU float64 weights")
+            layout = torch.sparse_coo if sparse else torch.strided
+            if tensor.layout != layout:
+                raise ValueError("Invalid circuit tensor layout")
+            values = tensor.coalesce().values() if sparse else tensor
+            if not bool(torch.isfinite(values).all()):
+                raise ValueError("Circuit weights must be finite")
+
+        validate(readout, tuple(readout.shape), True)
+        restored_layers = []
+        for incoming, bias, outgoing in layers:
+            if not isinstance(bias, torch.Tensor) or bias.ndim != 1 or bias.numel() < 1:
+                raise ValueError("Invalid circuit layer bias")
+            width = bias.numel()
+            validate(incoming, (width, residual_width), True)
+            validate(bias, (width,), False)
+            validate(outgoing, (residual_width, width), True)
+            restored_layers.append(ResidualLayer(incoming, bias, outgoing))
+        model = cls.__new__(cls)
+        nn.Module.__init__(model)
+        model.input_width = input_width
+        model.residual_width = residual_width
+        model.layers = nn.ModuleList(restored_layers)
+        model.readout = nn.Parameter(readout, requires_grad=False)
+        return model
+
     def forward(self, inputs: torch.Tensor) -> torch.Tensor:
         padding = inputs.new_zeros((inputs.shape[0], self.residual_width - self.input_width))
         residual = torch.cat((inputs, padding), dim=-1)

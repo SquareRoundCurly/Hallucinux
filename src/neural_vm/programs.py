@@ -2,7 +2,7 @@
 
 import random
 
-from neural_vm.reference import Instruction, Opcode
+from neural_vm.reference import Instruction, Opcode, State
 
 
 def sum_program(n: int = 10) -> list[Instruction]:
@@ -45,6 +45,50 @@ def sum_program(n: int = 10) -> list[Instruction]:
         Instruction(Opcode.OUT),
         Instruction(Opcode.HALT),
     ]
+
+
+def input_sum_program() -> list[Instruction]:
+    """Sum 1..N modulo 256 with N supplied only in initial memory[1].
+
+    This bytecode is identical for every input. It clears memory[0], consumes
+    memory[1] as a countdown, and emits one byte before halting. Neither the
+    program nor its compiled weights contain the input N.
+    """
+    return [
+        Instruction(Opcode.PUSH, 0),
+        Instruction(Opcode.PUSH, 0),
+        Instruction(Opcode.STORE),
+        Instruction(Opcode.PUSH, 1),  # loop: 3
+        Instruction(Opcode.LOAD),
+        Instruction(Opcode.JZ, 20),
+        Instruction(Opcode.PUSH, 0),
+        Instruction(Opcode.PUSH, 0),
+        Instruction(Opcode.LOAD),
+        Instruction(Opcode.PUSH, 1),
+        Instruction(Opcode.LOAD),
+        Instruction(Opcode.ADD),
+        Instruction(Opcode.STORE),
+        Instruction(Opcode.PUSH, 1),
+        Instruction(Opcode.PUSH, 1),
+        Instruction(Opcode.LOAD),
+        Instruction(Opcode.PUSH, 1),
+        Instruction(Opcode.SUB),
+        Instruction(Opcode.STORE),
+        Instruction(Opcode.JMP, 3),
+        Instruction(Opcode.PUSH, 0),  # end: 20
+        Instruction(Opcode.LOAD),
+        Instruction(Opcode.OUT),
+        Instruction(Opcode.HALT),
+    ]
+
+
+def sum_initial_state(n: int) -> State:
+    """Encode a summation argument as guest data, independent of bytecode."""
+    if type(n) is not int or not 0 <= n <= 255:
+        raise ValueError("n must be an integer in 0..255")
+    memory = [0] * 16
+    memory[1] = n
+    return State(memory=memory)
 
 
 def generated_program(seed: int) -> list[Instruction]:
