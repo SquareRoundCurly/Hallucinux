@@ -37,6 +37,18 @@ def run_wasm(
     initial = initial_state(parameters, model.parameter_count, model.memory_image, memory_inputs)
     has_memory = model.memory_module is not None
     state = encode_full_state(initial) if has_memory else encode_state(initial)
+    report, _ = _run_state(model, state, parameters, max_steps, return_memory=return_memory)
+    return report
+
+
+@torch.inference_mode()
+def _run_state(model, state, parameters, max_steps, *, return_memory=False):
+    """Execute supplied tensors without rebuilding their memory at call boundaries.
+
+    The returned state is the model's final raw output, never a decoding
+    followed by re-encoding. This serves fresh runs and persistent sessions.
+    """
+    has_memory = model.memory_module is not None
     stdout = bytearray()
     steps = 0
     previous_threads = torch.get_num_threads()
@@ -81,6 +93,6 @@ def run_wasm(
         }
         if return_memory:
             report["memory_hex"] = final.memory.hex() if final.memory is not None else None
-        return report
+        return report, state
     finally:
         torch.set_num_threads(previous_threads)

@@ -13,6 +13,8 @@ so the saved model accepts only machine state and runtime input data.
 The Wasm experiment implements a restricted real Wasm frontend and an i32 neural
 backend with direct functions, structured control flow and byte stdout.
 It now supports one full 64 KiB linear-memory page for arrays, buffers and strings.
+Persistent sessions retain that page across calls, execute guest buffer commands,
+and save workspace state separately from the frozen weights.
 
 ## Run the first experiments
 
@@ -116,6 +118,71 @@ Active data segments initialize the page; a trapped store cannot partially write
 `memory.size` and fixed-maximum `memory.grow` are supported. See the
 [memory contract, implementation and evidence](docs/experiments/005-wasm-linear-memory.md).
 
+## Keep a persistent workspace
+
+```bash
+./scripts/uv run --locked neural-vm compile-wasm examples/wasm/workspace.wasm \
+  --checkpoint artifacts/sessions/workspace.pt
+./scripts/uv run --locked neural-vm session-reset \
+  --checkpoint artifacts/sessions/workspace.pt --session artifacts/sessions/workspace.session
+./scripts/uv run --locked neural-vm session-call \
+  --checkpoint artifacts/sessions/workspace.pt --session artifacts/sessions/workspace.session \
+  --command 'write hello'
+./scripts/uv run --locked neural-vm session-call \
+  --checkpoint artifacts/sessions/workspace.pt --session artifacts/sessions/workspace.session \
+  --command 'append  world'
+./scripts/uv run --locked neural-vm session-call \
+  --checkpoint artifacts/sessions/workspace.pt --session artifacts/sessions/workspace.session \
+  --command read --stdout
+./scripts/uv run --locked neural-vm verify-sessions \
+  --artifacts artifacts/sessions --report artifacts/session-verification.json
+```
+
+The final call prints `hello world` without a newline. All command parsing, byte
+copies, length arithmetic and stdout generation execute in the neural guest.
+`--command` transports UTF-8 bytes; `--command-file PATH` transports raw bytes.
+The fixture accepts exact `read` and `clear`, and `write ` / `append ` followed
+by length-delimited payloads. Storage holds 1,024 bytes. The entire command must
+fit a separate 1,024-byte input buffer, including the command prefix. Large
+payloads require a higher instruction budget, such as `--max-steps 100000`.
+
+`session-call` creates a fresh session if the snapshot is absent, otherwise loads
+it, executes one call, and atomically saves the resulting memory. A trap or step
+limit returns a nonzero process status and still saves completed writes. The next
+call starts at the entry point with fresh arguments, locals, stack and output;
+it retains memory, not an unfinished call. `session-reset` restores the original
+image. Saved sessions are bound to their exact model weights and metadata.
+
+For other saved memory models, pass `--args` and optional repeatable
+`--memory-input OFFSET:PATH` instead of a workspace command. Python's
+`WasmSession.call()` retains the live memory tensor directly across invocations;
+CLI snapshots encode the page as bytes between processes. See the
+[session contract and evidence](docs/experiments/006-persistent-workspace-sessions.md).
+
+## Investigate a real Linux target
+
+[Goal 007](docs/goals/007-unkernel-feasibility.md) audits a pinned unkernel release,
+boots it conventionally as a baseline, extracts an unchanged compiled Linux
+routine for neural execution, and measures compact neural access prototypes.
+The conventional kernel run and the isolated neural routine are separate evidence.
+
+```bash
+./scripts/uv run --locked python scripts/fetch_unkernel.py
+./scripts/uv run --locked python scripts/audit_wasm.py \
+  artifacts/unkernel/unkernel-up.wasm --validate --report artifacts/unkernel/audit.json
+./scripts/uv run --locked python scripts/benchmark_unkernel.py
+./scripts/uv run --locked python scripts/verify_unkernel_routine.py \
+  --kernel artifacts/unkernel/unkernel-up.wasm
+./scripts/uv run --locked python scripts/benchmark_scaling.py --report artifacts/scaling.json
+```
+
+Fetching requires network access; the boot baseline requires Node with JSPI
+(validated with Node 24.21.0). The baseline runs one CPU with 48 MiB guest RAM,
+JIT and networking disabled, and no host directory mounts. Large upstream files
+remain under ignored `artifacts/`; the retained tiny function has provenance and
+license attribution under `examples/unkernel/`. See the
+[feasibility evidence and limits](docs/experiments/007-unkernel-feasibility.md).
+
 ## Local setup
 
 The initial environment targets Python 3.14, with 3.14.4 pinned in `.python-version`.
@@ -174,9 +241,11 @@ runner and independent verification without changing the earlier byte experiment
 - [Program specialization milestone](docs/goals/003-program-specialization.md)
 - [Real Wasm arithmetic, functions and stdout](docs/goals/004-wasm-functions-stdout.md)
 - [Wasm linear memory, arrays and strings](docs/goals/005-wasm-linear-memory.md)
+- [Persistent neural workspace sessions](docs/goals/006-persistent-workspace-sessions.md)
+- [Unkernel compatibility and scaling feasibility](docs/goals/007-unkernel-feasibility.md)
 - [Initial idea and research context](docs/initial%20idea.md)
 
-Broader compiler output, globals, successful memory growth, persistent workspace
-sessions, WASI, recursive/dynamic calls, a custom C++ runner, accelerated attention,
+Broader compiler output, globals, successful memory growth, a filesystem and shell,
+WASI, recursive/dynamic calls, a custom C++ runner, accelerated attention,
 Linux and pretrained-model integration remain later work. The current stdout ABI
 is intentionally smaller than WASI.

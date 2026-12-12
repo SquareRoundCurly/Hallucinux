@@ -9,6 +9,27 @@ from neural_vm.doctor import check_environment
 from neural_vm.wasm_binary import WasmError, WasmInstantiationError
 
 
+def _memory_inputs(items):
+    inputs = []
+    for item in items:
+        offset, separator, path = item.partition(":")
+        if not separator or not path:
+            raise ValueError("memory input must have form OFFSET:PATH")
+        inputs.append((int(offset, 0), Path(path).read_bytes()))
+    return inputs
+
+
+def _session_paths(args):
+    paths = [args.checkpoint, args.session]
+    paths += [
+        path
+        for path in (getattr(args, "report", None), getattr(args, "memory_output", None))
+        if path is not None
+    ]
+    if len({path.resolve() for path in paths}) != len(paths):
+        raise ValueError("model, session, report and memory-output paths must be different")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Weight-encoded virtual CPU experiments")
     subcommands = parser.add_subparsers(dest="command", required=True)
@@ -67,6 +88,39 @@ def main() -> int:
     )
     memory_verify.add_argument("--artifacts", type=Path, default=Path("artifacts/memory"))
     memory_verify.add_argument("--report", type=Path)
+    session_call = subcommands.add_parser(
+        "session-call", help="Call saved Wasm weights with persistent session memory"
+    )
+    session_call.add_argument("--checkpoint", type=Path, required=True)
+    session_call.add_argument(
+        "--session",
+        type=Path,
+        required=True,
+        help="Load this snapshot if present; save after the call, including traps/step limits",
+    )
+    invocation = session_call.add_mutually_exclusive_group()
+    invocation.add_argument("--args", nargs="*", type=lambda value: int(value, 0), default=[])
+    invocation.add_argument(
+        "--command", dest="guest_command", help="UTF-8 command for the workspace fixture ABI"
+    )
+    invocation.add_argument(
+        "--command-file", type=Path, help="Raw command bytes for the workspace fixture ABI"
+    )
+    session_call.add_argument("--max-steps", type=int, default=10_000)
+    session_call.add_argument("--memory-input", action="append", default=[], metavar="OFFSET:PATH")
+    session_call.add_argument("--memory-output", type=Path)
+    session_call.add_argument("--report", type=Path)
+    session_call.add_argument("--stdout", action="store_true", help="Write raw guest stdout")
+    session_reset = subcommands.add_parser(
+        "session-reset", help="Create or reset a session to the model's original memory image"
+    )
+    session_reset.add_argument("--checkpoint", type=Path, required=True)
+    session_reset.add_argument("--session", type=Path, required=True)
+    session_verify = subcommands.add_parser(
+        "verify-sessions", help="Verify persistent calls, guest commands and saved sessions"
+    )
+    session_verify.add_argument("--artifacts", type=Path, default=Path("artifacts/sessions"))
+    session_verify.add_argument("--report", type=Path)
     args = parser.parse_args()
 
     try:
@@ -133,12 +187,7 @@ def main() -> int:
             from neural_vm.wasm_execution import run_wasm
             from neural_vm.wasm_neural import load_model
 
-            memory_inputs = []
-            for item in args.memory_input:
-                offset, separator, path = item.partition(":")
-                if not separator or not path:
-                    raise ValueError("memory input must have form OFFSET:PATH")
-                memory_inputs.append((int(offset, 0), Path(path).read_bytes()))
+            memory_inputs = _memory_inputs(args.memory_input)
             model = load_model(args.checkpoint)
             if args.memory_output and model.memory_module is None:
                 raise ValueError("memory output requires a declared memory")
@@ -157,19 +206,77 @@ def main() -> int:
             from neural_vm.wasm_verification import verify_wasm
 
             report = verify_wasm(args.artifacts)
-        else:
+        elif args.command == "verify-memory":
             from neural_vm.wasm_memory_verification import verify_memory
 
             report = verify_memory(args.artifacts)
+        elif args.command in ("session-call", "session-reset"):
+            from neural_vm.wasm_neural import load_model
+            from neural_vm.wasm_session import WasmSession, load_session, save_session
+
+            _session_paths(args)
+            model = load_model(args.checkpoint)
+            if args.command == "session-reset":
+                session = WasmSession(model)
+                report = {"status": "passed", "action": "reset", "export": model.export_name}
+            else:
+                session = (
+                    load_session(model, args.session)
+                    if args.session.exists()
+                    else WasmSession(model)
+                )
+                inputs = _memory_inputs(args.memory_input)
+                parameters = args.args
+                if args.guest_command is not None or args.command_file is not None:
+                    if inputs:
+                        raise ValueError("command transport cannot be combined with memory-input")
+                    data = (
+                        args.command_file.read_bytes()
+                        if args.command_file is not None
+                        else args.guest_command.encode("utf-8")
+                    )
+                    if len(data) > 1024:
+                        raise ValueError("workspace command must fit its 1024-byte input buffer")
+                    inputs = [(1024, data)]
+                    parameters = [1024, len(data)]
+                report = session.call(
+                    parameters,
+                    args.max_steps,
+                    memory_inputs=inputs,
+                    return_memory=bool(args.memory_output),
+                )
+            save_session(session, args.session)
+            report["session"] = str(args.session)
+            report["snapshot_bytes"] = args.session.stat().st_size
+            if args.command == "session-call" and args.memory_output:
+                args.memory_output.parent.mkdir(parents=True, exist_ok=True)
+                args.memory_output.write_bytes(bytes.fromhex(report.pop("memory_hex")))
+                report["memory_output"] = str(args.memory_output)
+        else:
+            from neural_vm.wasm_session_verification import verify_sessions
+
+            report = verify_sessions(args.artifacts)
         if (
             args.command
-            in ("verify-cpu", "verify-specialization", "verify-wasm", "run-wasm", "verify-memory")
+            in (
+                "verify-cpu",
+                "verify-specialization",
+                "verify-wasm",
+                "run-wasm",
+                "verify-memory",
+                "session-call",
+                "verify-sessions",
+            )
             and args.report
         ):
             args.report.parent.mkdir(parents=True, exist_ok=True)
             args.report.write_text(json.dumps(report, indent=2) + "\n")
     except (ImportError, OSError, RuntimeError, AssertionError, ValueError, TypeError) as error:
-        stream = sys.stderr if args.command == "run-wasm" and args.stdout else sys.stdout
+        stream = (
+            sys.stderr
+            if args.command in ("run-wasm", "session-call") and args.stdout
+            else sys.stdout
+        )
         failure = {"status": "failed", "error": str(error)}
         if isinstance(error, WasmInstantiationError):
             failure["phase"] = "initialization"
@@ -178,7 +285,7 @@ def main() -> int:
         print(json.dumps(failure, indent=2), file=stream)
         return 1
 
-    if args.command == "run-wasm" and args.stdout:
+    if args.command in ("run-wasm", "session-call") and args.stdout:
         sys.stdout.buffer.write(bytes(report["stdout_bytes"]))
         if report["status"] != "halted":
             print(

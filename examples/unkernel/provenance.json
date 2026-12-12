@@ -1,0 +1,28 @@
+{
+  "function": "tcp_bpf_bypass_getsockopt",
+  "function_index": 12432,
+  "function_type_index": 68,
+  "signature": {
+    "parameters": [
+      "i32",
+      "i32"
+    ],
+    "results": [
+      "i32"
+    ]
+  },
+  "upstream_revision": "8c60aa603a3e57e385b2abc7217702faf9a6cf81",
+  "release": "v0.3.0-261211-8c60aa6",
+  "artifact_url": "https://github.com/pithings/unkernel/releases/download/v0.3.0-261211-8c60aa6/unkernel-up.wasm",
+  "artifact_bytes": 11081691,
+  "artifact_sha256": "00c447f7a6ff672b773d002b7e917982f436cf188a5a858f680d78798e084b69",
+  "body_bytes": 13,
+  "body_hex": "0020004106462001412346710b",
+  "body_sha256": "493393efec0f971a6bc94a48a3fe85be6fdedb22ab4c697b1158525341fbba6d",
+  "fixture_bytes": 48,
+  "fixture_sha256": "c1e41f3eaddb7ef110c764a75ece0ce84573cc9570d7a0baf09f7ae8f2684c42",
+  "linux_base": "5c986616994475d0e5f56f22dfddd2fadcd2c07b",
+  "source_url": "https://github.com/gregkh/linux/blob/5c986616994475d0e5f56f22dfddd2fadcd2c07b/net/ipv4/tcp.c#L4871",
+  "license": "GPL-2.0-or-later",
+  "isolation": "Only the module container, function index and export name change. The original complete 13-byte function body, including its local-declaration vector, is copied unchanged. It has no imports, calls, globals, tables or memory dependencies."
+}

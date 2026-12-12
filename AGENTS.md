@@ -26,3 +26,7 @@ Track setup in [Goal 001](docs/goals/001-project-setup.md), the staged weight-en
 [Goal 004](docs/goals/004-wasm-functions-stdout.md) extends execution to a restricted real Wasm profile with i32 arithmetic, functions and stdout. Wasmtime is a development-only assembler and independent oracle; it must never execute instructions on the neural runtime path. Preserve the earlier byte-CPU experiments separately.
 
 [Goal 005](docs/goals/005-wasm-linear-memory.md) tracks bounded Wasm linear memory, arrays and strings. Preserve actual full-page memory semantics within its declared profile, and keep neural guest memory operations separate from host initialization and output transport.
+
+[Goal 006](docs/goals/006-persistent-workspace-sessions.md) tracks persistent sessions, guest commands and model-bound snapshots. Preserve raw memory tensors across calls; keep command parsing in the neural guest, and document call reset, trap and step-budget behavior explicitly.
+
+[Goal 007](docs/goals/007-unkernel-feasibility.md) tracks a pinned unkernel audit, conventional boot baseline, authentic neural routine and access-scaling prototypes. Distinguish conventional Linux execution, isolated neural routines, component benchmarks and full neural boot; preserve exact artifact provenance and report unresolved runtime requirements.

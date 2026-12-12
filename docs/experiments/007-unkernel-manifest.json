@@ -1,0 +1,27 @@
+{
+  "repository": "https://github.com/pithings/unkernel",
+  "release": "v0.3.0-261211-8c60aa6",
+  "source_commit": "8c60aa603a3e57e385b2abc7217702faf9a6cf81",
+  "artifacts": {
+    "unkernel-up.wasm": {
+      "url": "https://github.com/pithings/unkernel/releases/download/v0.3.0-261211-8c60aa6/unkernel-up.wasm",
+      "bytes": 11081691,
+      "sha256": "00c447f7a6ff672b773d002b7e917982f436cf188a5a858f680d78798e084b69"
+    },
+    "unkernel.tgz": {
+      "url": "https://github.com/pithings/unkernel/releases/download/v0.3.0-261211-8c60aa6/unkernel.tgz",
+      "bytes": 6588404,
+      "sha256": "8171889657a74a951d824f1bc9ab8b0347b3f124aa313a3cf4f6acd64ec75a74"
+    }
+  },
+  "baseline": {
+    "memory_mib": 48,
+    "cpus": 1,
+    "jit": false,
+    "network": false,
+    "vsock": false,
+    "distro": "none",
+    "host_mounts": []
+  },
+  "identity_note": "Digests identify the downloaded release artifacts. JIT is disabled at runtime; unused JIT-related code/imports may still exist in the published binary."
+}

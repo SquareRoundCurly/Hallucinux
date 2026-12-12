@@ -197,4 +197,21 @@ It targets one full 64 KiB page, neural loads/stores and bounds traps, active da
 segments, runtime input buffers, and array/string programs verified against both
 independent execution paths. It is complete: eight modules, 290 invocations, 2,488 successful memory accesses,
 9,334 exact full-state transitions and 436 passing tests.
+[Goal 006: persistent neural workspace sessions](goals/006-persistent-workspace-sessions.md)
+is now complete: memory persists across calls, the guest parses small buffer
+commands, and session state saves/reloads separately from frozen model weights.
+Fifty sequential invocations, five snapshot continuation checks, 3,443 exact
+instruction-state comparisons and 516 passing tests establish this milestone.
+A filesystem or larger workspace can now build on these verified session semantics.
+The user chose [Goal 007: unkernel feasibility](goals/007-unkernel-feasibility.md)
+before the proposed toy filesystem. It audits a pinned real Linux-to-Wasm
+artifact, establishes a conventional baseline, runs an authentic compiled
+routine neurally, and measures more compact memory and instruction access.
+This investigates a direct path toward Linux while preserving the original
+requirement that the model execute guest computation itself.
+Goal 007 is complete: the pinned kernel booted conventionally in 48 MiB, an
+unchanged compiled kernel predicate passed 313 neural invocations and 2,504
+state comparisons, and compact access probes reduced memory representation by
+eightfold. All 576 tests passed. Full neural Linux execution still requires
+i64 values, globals, real calls, a broader loader/host ABI and integrated scaling.
 Broader compiler output, Linux and pretrained-model grafting remain later stages.
