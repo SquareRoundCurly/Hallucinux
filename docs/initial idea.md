@@ -1,7 +1,7 @@
 # Initial idea: a virtual workspace inside a small language model
 
 - **Created:** 2026-12-11
-- **Status:** Research concept and roadmap; setup, the byte CPU, program specialization, restricted real Wasm arithmetic/functions/stdout, and one-page linear memory are implemented and verified. Linux and LLM integration remain future work.
+- **Status:** The complete minimal Linux module has compiled into frozen weights and reached a verified [BusyBox shell](experiments/008-linux-workspace.md). The language model graft and training remain future work.
 - **Project:** `neural-vm`
 
 ## Decision update: build it ourselves
@@ -24,7 +24,7 @@ validation and the supported runtime profile must agree.
 
 Embed a small virtual machine inside a small language model so the model can use it similarly to a Bash tool connected to a remote workspace: issue commands, manipulate files, execute programs, inspect results, and continue reasoning with state preserved between interactions.
 
-The initial experiment is to encode a small WASM-like CPU into the weights of a purpose-built transformer. From that foundation, progressively add program specialization, operating-system behavior, and Linux execution. The end goal is to graft a weight-based Linux VM into a small pretrained language model.
+The initial experiment is to encode a small WASM-like CPU into the weights of a purpose-built transformer. From that foundation, progressively add program specialization, operating-system behavior, and Linux execution. The end goal is to graft a weight-based Linux VM into a small pretrained language model, then train that model to use its embedded persistent Linux VM as a Bash-like tool workspace.
 
 The remote-workspace comparison describes the desired interface and behavior. The intended execution mechanism is computation inside the model, with the VM's logic encoded in weights. An external shell or emulator may serve as a development reference, but does not fulfill the final goal.
 
@@ -159,6 +159,7 @@ results and full-state traces under a documented compatibility contract.
 - Define how the language model invokes the VM, passes commands, receives results, and resumes normal text generation.
 - Isolate execution circuitry from ordinary language computation and test that each mode activates only when intended.
 - Preserve workspace state across repeated reasoning/execution cycles.
+- Train the LLM's invocation and result-use behavior on tasks requiring its embedded workspace; evaluate held-out command sequences and multi-step tasks while preserving neural VM correctness.
 - Evaluate whether grafting preserves the base model's language abilities and execution correctness.
 - Progress toward the weight-based Linux workspace as the final integrated system.
 
@@ -215,3 +216,13 @@ state comparisons, and compact access probes reduced memory representation by
 eightfold. All 576 tests passed. Full neural Linux execution still requires
 i64 values, globals, real calls, a broader loader/host ABI and integrated scaling.
 Broader compiler output, Linux and pretrained-model grafting remain later stages.
+
+## 9. Longer goal selected on 2026-12-12
+
+The user reaffirmed that the experiment ends with a small LLM containing the
+neural Linux VM and trained to use it like a persistent Bash workspace.
+[Goal 008](goals/008-unkernel-model-weights.md) now targets compilation of an
+entire minimal unkernel Wasm module into our model weights. i64 values, globals,
+real calls, scalable access and the host ABI are intermediate checkpoints in
+that larger goal. The kernel may be configured down to the simplest real Linux
+target; encoding a small isolated predicate does not satisfy this goal.

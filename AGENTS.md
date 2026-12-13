@@ -19,6 +19,11 @@ Examples:
 
 ## Research approach
 
+The final experiment is a neural Linux VM grafted into a small language model,
+with training that teaches the LLM to invoke its embedded persistent VM as a
+Bash-like tool workspace. A separate conventional Linux process or external
+Bash tool is not that endpoint. Preserve this objective when choosing milestones.
+
 Build the VM, reference interpreter, network, and analytic weight construction ourselves using PyTorch. Percepta's work is research background, not an implementation dependency or source to copy. Start with CPU execution and explicit FP64 tensors; keep reference computation separate from neural execution.
 
 Track setup in [Goal 001](docs/goals/001-project-setup.md), the staged weight-encoded CPU milestone in [Goal 002](docs/goals/002-weight-encoded-cpu.md), and program specialization in [Goal 003](docs/goals/003-program-specialization.md). Update evidence and status when work is actually verified; distinguish environment checks, arithmetic circuits, transformer CPU results, and program specialization.
@@ -30,3 +35,5 @@ Track setup in [Goal 001](docs/goals/001-project-setup.md), the staged weight-en
 [Goal 006](docs/goals/006-persistent-workspace-sessions.md) tracks persistent sessions, guest commands and model-bound snapshots. Preserve raw memory tensors across calls; keep command parsing in the neural guest, and document call reset, trap and step-budget behavior explicitly.
 
 [Goal 007](docs/goals/007-unkernel-feasibility.md) tracks a pinned unkernel audit, conventional boot baseline, authentic neural routine and access-scaling prototypes. Distinguish conventional Linux execution, isolated neural routines, component benchmarks and full neural boot; preserve exact artifact provenance and report unresolved runtime requirements.
+
+[Goal 008](docs/goals/008-unkernel-model-weights.md) verifies a complete minimal unkernel Wasm module compiled into frozen neural weights. Preserve [the Linux workspace checks](docs/experiments/008-linux-workspace.md), including exact host boundaries through shutdown and persistence across independent restores. Track full retained-module coverage and actual neural execution separately. Keep the conventional oracle and its trace out of the neural runtime.

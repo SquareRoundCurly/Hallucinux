@@ -12,9 +12,11 @@ from torch import nn
 
 
 def sparse_matrix(rows: int, columns: int, entries: list[tuple[int, int, float]]) -> torch.Tensor:
-    indices = torch.tensor([[r, c] for r, c, _ in entries], dtype=torch.long).T
-    if not entries:
-        indices = torch.empty((2, 0), dtype=torch.long)
+    indices = (
+        torch.tensor([[r, c] for r, c, _ in entries], dtype=torch.long).T
+        if entries
+        else torch.empty((2, 0), dtype=torch.long)
+    )
     values = torch.tensor([v for _, _, v in entries], dtype=torch.float64)
     return torch.sparse_coo_tensor(
         indices, values, (rows, columns), check_invariants=True
@@ -116,10 +118,11 @@ class CompiledCircuit(nn.Module):
         self.input_width = graph.inputs
         self.residual_width = len(graph.depths)
         layers = []
+        by_depth = defaultdict(list)
+        for wire in range(graph.inputs, self.residual_width):
+            by_depth[graph.depths[wire]].append(wire)
         for depth in range(1, max(graph.depths) + 1):
-            wires = [
-                i for i in range(graph.inputs, self.residual_width) if graph.depths[i] == depth
-            ]
+            wires = by_depth[depth]
             entries = []
             bias = []
             for row, wire in enumerate(wires):

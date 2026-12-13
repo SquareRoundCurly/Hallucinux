@@ -1,0 +1,82 @@
+[
+  {
+    "package": "bison",
+    "version": "2:3.8.2+dfsg-1ubuntu0.26.04.1",
+    "sha256": "df3c66f15d5736094da21d45506c81027091c5a28f7b8f358bbef616a261a530",
+    "bytes": 747792,
+    "file": "bison_2%3a3.8.2+dfsg-1ubuntu0.26.04.1_amd64.deb",
+    "repository_path": "pool/main/b/bison/bison_3.8.2+dfsg-1ubuntu0.26.04.1_amd64.deb"
+  },
+  {
+    "package": "clang-21",
+    "version": "1:21.1.8-6ubuntu1",
+    "sha256": "792701d9c82e5f237879cc0bda552d8a127ea24b0c7d520e815aff14bd314b03",
+    "bytes": 127928,
+    "file": "clang-21_1%3a21.1.8-6ubuntu1_amd64.deb",
+    "repository_path": "pool/universe/l/llvm-toolchain-21/clang-21_21.1.8-6ubuntu1_amd64.deb"
+  },
+  {
+    "package": "flex",
+    "version": "2.6.4-8.2build2",
+    "sha256": "622d3959e0424ca276a01946a44a30c327d4bd6963f96b070b94e9b80b541bb8",
+    "bytes": 299894,
+    "file": "flex_2.6.4-8.2build2_amd64.deb",
+    "repository_path": "pool/main/f/flex/flex_2.6.4-8.2build2_amd64.deb"
+  },
+  {
+    "package": "libclang-common-21-dev",
+    "version": "1:21.1.8-6ubuntu1",
+    "sha256": "c7188f593d77017a4ebb6fea76bb4b5180a3e5a1e7b9f0e3dbd5f5abf7e7183e",
+    "bytes": 769884,
+    "file": "libclang-common-21-dev_1%3a21.1.8-6ubuntu1_amd64.deb",
+    "repository_path": "pool/universe/l/llvm-toolchain-21/libclang-common-21-dev_21.1.8-6ubuntu1_amd64.deb"
+  },
+  {
+    "package": "libfl2",
+    "version": "2.6.4-8.2build2",
+    "sha256": "371d5e805367a12d2473baa20b375da944eca2824db7a9ee7e0ab7c0dfedc986",
+    "bytes": 9936,
+    "file": "libfl2_2.6.4-8.2build2_amd64.deb",
+    "repository_path": "pool/main/f/flex/libfl2_2.6.4-8.2build2_amd64.deb"
+  },
+  {
+    "package": "lld-21",
+    "version": "1:21.1.8-6ubuntu1",
+    "sha256": "eb4f4208329364938c91d958fcdc3226db032c88ae3529adce13c4f3983c0603",
+    "bytes": 1518618,
+    "file": "lld-21_1%3a21.1.8-6ubuntu1_amd64.deb",
+    "repository_path": "pool/universe/l/llvm-toolchain-21/lld-21_21.1.8-6ubuntu1_amd64.deb"
+  },
+  {
+    "package": "llvm-21-linker-tools",
+    "version": "1:21.1.8-6ubuntu1",
+    "sha256": "51e9cecdb44252d9fed8209ce8d3194455210905068fbbf7c08dd016e3ed4b8f",
+    "bytes": 1324772,
+    "file": "llvm-21-linker-tools_1%3a21.1.8-6ubuntu1_amd64.deb",
+    "repository_path": "pool/universe/l/llvm-toolchain-21/llvm-21-linker-tools_21.1.8-6ubuntu1_amd64.deb"
+  },
+  {
+    "package": "llvm-21-runtime",
+    "version": "1:21.1.8-6ubuntu1",
+    "sha256": "c8581096f4fb4b2dc4b48166e9abfe4d54d78cccca21dfc511dc5edbdd03136e",
+    "bytes": 564298,
+    "file": "llvm-21-runtime_1%3a21.1.8-6ubuntu1_amd64.deb",
+    "repository_path": "pool/universe/l/llvm-toolchain-21/llvm-21-runtime_21.1.8-6ubuntu1_amd64.deb"
+  },
+  {
+    "package": "llvm-21",
+    "version": "1:21.1.8-6ubuntu1",
+    "sha256": "9227b4149f0f553a58befd85bc905f1c91719dbae1c1971fade102f53692a40b",
+    "bytes": 20012922,
+    "file": "llvm-21_1%3a21.1.8-6ubuntu1_amd64.deb",
+    "repository_path": "pool/universe/l/llvm-toolchain-21/llvm-21_21.1.8-6ubuntu1_amd64.deb"
+  },
+  {
+    "package": "m4",
+    "version": "1.4.21-1",
+    "sha256": "1890e37e38fd64bc10630e508f4a013a76bddbe05be2ed89e68df28463712b55",
+    "bytes": 218984,
+    "file": "m4_1.4.21-1_amd64.deb",
+    "repository_path": "pool/main/m/m4/m4_1.4.21-1_amd64.deb"
+  }
+]

@@ -2,6 +2,8 @@
 
 Build a small virtual CPU in transformer weights to learn how neural execution works.
 The longer-term goal is a stateful Linux workspace grafted into a small language model.
+The experiment ends by training that LLM to use its embedded persistent Linux VM
+as a Bash-like tool workspace.
 
 We implement the VM, reference interpreter, network, and weight construction ourselves
 using PyTorch. Research projects such as Percepta are reading material, not implementation
@@ -183,6 +185,18 @@ remain under ignored `artifacts/`; the retained tiny function has provenance and
 license attribution under `examples/unkernel/`. See the
 [feasibility evidence and limits](docs/experiments/007-unkernel-feasibility.md).
 
+Goal 008 compiles all 4,864 Linux module functions and 17 host imports into
+frozen weights. CPU and GPU initialization both matched the 16 MiB memory
+image. The [fused CPU runner](docs/experiments/008-fused-cpu.md) reached the
+[BusyBox shell](docs/experiments/008-linux-workspace.md) after 218,584,917
+guest transitions. It ran seven commands and shut down cleanly at 284,026,934.
+All 1,544 host calls and 3,375 console bytes matched independent execution.
+In a separate input-free boot, the shell retained a file, working directory
+and variable across process restarts. A clean copy stayed isolated.
+See the [full-module evidence](docs/experiments/008-full-module.md),
+[host ABI](docs/experiments/008-host-abi.md), and
+[task continuations](docs/experiments/008-task-continuations.md).
+
 ## Local setup
 
 The initial environment targets Python 3.14, with 3.14.4 pinned in `.python-version`.
@@ -243,9 +257,8 @@ runner and independent verification without changing the earlier byte experiment
 - [Wasm linear memory, arrays and strings](docs/goals/005-wasm-linear-memory.md)
 - [Persistent neural workspace sessions](docs/goals/006-persistent-workspace-sessions.md)
 - [Unkernel compatibility and scaling feasibility](docs/goals/007-unkernel-feasibility.md)
+- [Complete minimal unkernel compilation into model weights](docs/goals/008-unkernel-model-weights.md)
 - [Initial idea and research context](docs/initial%20idea.md)
 
-Broader compiler output, globals, successful memory growth, a filesystem and shell,
-WASI, recursive/dynamic calls, a custom C++ runner, accelerated attention,
-Linux and pretrained-model integration remain later work. The current stdout ABI
-is intentionally smaller than WASI.
+The longer experiment will graft the frozen VM into a small language model
+and train it to use that workspace.

@@ -1,0 +1,810 @@
+{
+  "recorded_date": "2026-12-12",
+  "status": "source-built, independently Wasm-validated, conventionally booted; not neural boot",
+  "build": {
+    "unkernel_source": "8c60aa603a3e57e385b2abc7217702faf9a6cf81",
+    "linux_base": "5c986616994475d0e5f56f22dfddd2fadcd2c07b",
+    "llvm_base": "ca7933e47d3a3451d81e72ac174dcb5aa28b59d1",
+    "zig": {
+      "version": "0.16.0",
+      "archive_sha256": "70e49664a74374b48b51e6f3fdfbf437f6395d42509050588bd49abe52ba3d00"
+    },
+    "busybox": {
+      "file": "busybox-static-1.37.0-r32.apk",
+      "archive_sha256": "677be92640c267bb276d96701dbda9c771fcfea7a08a8b7b43d3b2c67e520834"
+    },
+    "configuration": {
+      "cpus": 1,
+      "jit_compiled": false,
+      "build_jobs": 2,
+      "initramfs": "built into Wasm data; no external initrd"
+    },
+    "artifacts": {
+      "output/kernel/vmlinux32.wasm": {
+        "sha256": "feeb0670470be3362e9643f74dfcb6eb8236a6f0925fa12347afd1f659db63ca",
+        "bytes": 3721341
+      },
+      "output/kernel/.config": {
+        "sha256": "80cc222576668da745de73c3aa98f3b616f2a2a38d2f4fcf0473ae7f9242e920",
+        "bytes": 21087
+      },
+      "output/initramfs/base.cpio": {
+        "sha256": "def98001f9b644f6f57c9c39fae7b0108a1580930118db2361e22cbbb263b393",
+        "bytes": 1119232
+      },
+      "output/kwemu/lib/libkwemu.a": {
+        "sha256": "61c45985627e1c505b2cc838a5fa7a3188c44ae92c8a0cd1381952e6183acf6d",
+        "bytes": 243284
+      }
+    },
+    "inputs": {
+      "examples/unkernel/minimal/kw_defconfig": "679e8d6afefd588759d2285f7aa30abf0edddffac2edc72fb93436e91e2b7f78",
+      "examples/unkernel/minimal/init": "4bc8fbec7d19906aa35630630b52d00afc9ad3a98795005bf5590812d3fc50f9",
+      "examples/unkernel/minimal/inittab": "bec1eefcccdc48aad1c307dc944ddc43743008deb0d13b179606acc0a7d0ef53",
+      "examples/unkernel/minimal/profile": "e8cf213e62c942aba9f9ff45e4eb122f24bc1decde0ca4bd43dbff462d870525",
+      "examples/unkernel/minimal/ubuntu-packages.json": "6e127cff317a069baa1d132c490a835aaa93b23fad9987eb5a10f78a9e074bed"
+    },
+    "recipe_sha256": "fb8cba2ff34fce717a147764c48ec82f37e9f44b86437e250de7e95cd454e38c",
+    "tools": {
+      "clang": {
+        "sha256": "412bbe8c60571a1eb06f48fde89635033621caeb01a9b4ee76d46711bae8e932",
+        "version": "Ubuntu clang version 21.1.8 (6ubuntu1)"
+      },
+      "wasm-ld": {
+        "sha256": "fcd3702d6b4d8b04a41e5e889e1f1a9dae7fa606627a83addabe407d3d09bfa8",
+        "version": "LLD 22.1.8 (https://github.com/llvm/llvm-project.git 326d6a76f323db8d0037500fb137f8a7160de1fe)"
+      },
+      "wasm-opt": {
+        "sha256": "8f25e9fd5db0fc5f210003aaa432922feb2e52d309e430def2f929e34da9466b",
+        "version": "wasm-opt version 133 (version_133)"
+      },
+      "zig": {
+        "sha256": "2317bbb91798556d9d0f38aabdac23db83f0979b25f767259ae474546724087c",
+        "version": "0.16.0"
+      }
+    },
+    "verification": "Source build only; conventional boot and neural execution separate"
+  },
+  "validation": {
+    "engine": "Wasmtime",
+    "version": "51.0.0",
+    "status": "passed",
+    "execution": false
+  },
+  "static_inventory": {
+    "module_bytes": 3721341,
+    "defined_functions": 4864,
+    "imported_functions": 17,
+    "function_count": 4881,
+    "type_count": 198,
+    "instruction_count": 860213,
+    "distinct_opcodes": 131,
+    "largest_instruction_count": 33783,
+    "largest_body_bytes": 64599,
+    "largest_locals_including_parameters": 69
+  },
+  "imports": [
+    {
+      "module": "env",
+      "name": "memory",
+      "kind": "memory",
+      "minimum": 179,
+      "maximum": 65536,
+      "shared": false,
+      "address_bits": 32
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_switch_to",
+      "kind": "function",
+      "type_index": 45,
+      "function_index": 0,
+      "signature": {
+        "parameters": [
+          "i64",
+          "i64",
+          "i32",
+          "i32"
+        ],
+        "results": [
+          "i64"
+        ]
+      }
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_snapshot_point",
+      "kind": "function",
+      "type_index": 81,
+      "function_index": 1,
+      "signature": {
+        "parameters": [
+          "i32",
+          "i64",
+          "i64",
+          "i64"
+        ],
+        "results": [
+          "i32"
+        ]
+      }
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "random_get",
+      "kind": "function",
+      "type_index": 50,
+      "function_index": 2,
+      "signature": {
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "results": [
+          "i32"
+        ]
+      }
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_dump_stacktrace",
+      "kind": "function",
+      "type_index": 4,
+      "function_index": 3,
+      "signature": {
+        "parameters": [
+          "i64",
+          "i64"
+        ],
+        "results": []
+      }
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "clock_time_get",
+      "kind": "function",
+      "type_index": 39,
+      "function_index": 4,
+      "signature": {
+        "parameters": [
+          "i32",
+          "i64",
+          "i32"
+        ],
+        "results": [
+          "i32"
+        ]
+      }
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "proc_exit",
+      "kind": "function",
+      "type_index": 19,
+      "function_index": 5,
+      "signature": {
+        "parameters": [
+          "i32"
+        ],
+        "results": []
+      }
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_write",
+      "kind": "function",
+      "type_index": 82,
+      "function_index": 6,
+      "signature": {
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "results": [
+          "i32"
+        ]
+      }
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_read",
+      "kind": "function",
+      "type_index": 82,
+      "function_index": 7,
+      "signature": {
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "results": [
+          "i32"
+        ]
+      }
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "poll_oneoff",
+      "kind": "function",
+      "type_index": 82,
+      "function_index": 8,
+      "signature": {
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "results": [
+          "i32"
+        ]
+      }
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "sched_yield",
+      "kind": "function",
+      "type_index": 7,
+      "function_index": 9,
+      "signature": {
+        "parameters": [],
+        "results": [
+          "i32"
+        ]
+      }
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "args_sizes_get",
+      "kind": "function",
+      "type_index": 50,
+      "function_index": 10,
+      "signature": {
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "results": [
+          "i32"
+        ]
+      }
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "args_get",
+      "kind": "function",
+      "type_index": 50,
+      "function_index": 11,
+      "signature": {
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "results": [
+          "i32"
+        ]
+      }
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_prestat_get",
+      "kind": "function",
+      "type_index": 50,
+      "function_index": 12,
+      "signature": {
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "results": [
+          "i32"
+        ]
+      }
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "path_open",
+      "kind": "function",
+      "type_index": 122,
+      "function_index": 13,
+      "signature": {
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i64",
+          "i64",
+          "i32",
+          "i32"
+        ],
+        "results": [
+          "i32"
+        ]
+      }
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_close",
+      "kind": "function",
+      "type_index": 25,
+      "function_index": 14,
+      "signature": {
+        "parameters": [
+          "i32"
+        ],
+        "results": [
+          "i32"
+        ]
+      }
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_filestat_get",
+      "kind": "function",
+      "type_index": 50,
+      "function_index": 15,
+      "signature": {
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "results": [
+          "i32"
+        ]
+      }
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_console_size",
+      "kind": "function",
+      "type_index": 7,
+      "function_index": 16,
+      "signature": {
+        "parameters": [],
+        "results": [
+          "i32"
+        ]
+      }
+    }
+  ],
+  "exports": [
+    {
+      "name": "__indirect_function_table",
+      "kind": 1,
+      "index": 0
+    },
+    {
+      "name": "linux_banner",
+      "kind": 3,
+      "index": 2
+    },
+    {
+      "name": "kw_resume",
+      "kind": 0,
+      "index": 79
+    },
+    {
+      "name": "ret_from_fork",
+      "kind": 0,
+      "index": 80
+    },
+    {
+      "name": "_start",
+      "kind": 0,
+      "index": 81
+    },
+    {
+      "name": "wasm_host_irqs",
+      "kind": 3,
+      "index": 3
+    },
+    {
+      "name": "kw_prof",
+      "kind": 3,
+      "index": 4
+    },
+    {
+      "name": "_end",
+      "kind": 3,
+      "index": 5
+    },
+    {
+      "name": "kw_abi_version",
+      "kind": 0,
+      "index": 4862
+    }
+  ],
+  "tables": [
+    {
+      "element_type": "funcref",
+      "minimum": 2241,
+      "maximum": 2241,
+      "shared": false,
+      "address_bits": 32
+    }
+  ],
+  "globals": [
+    {
+      "value_type": "i64",
+      "mutable": true,
+      "initializer": [
+        {
+          "name": "i64.const",
+          "immediates": [
+            0
+          ]
+        },
+        {
+          "name": "end",
+          "immediates": []
+        }
+      ]
+    },
+    {
+      "value_type": "i64",
+      "mutable": true,
+      "initializer": [
+        {
+          "name": "i64.const",
+          "immediates": [
+            0
+          ]
+        },
+        {
+          "name": "end",
+          "immediates": []
+        }
+      ]
+    },
+    {
+      "value_type": "i64",
+      "mutable": false,
+      "initializer": [
+        {
+          "name": "i64.const",
+          "immediates": [
+            1387664
+          ]
+        },
+        {
+          "name": "end",
+          "immediates": []
+        }
+      ]
+    },
+    {
+      "value_type": "i64",
+      "mutable": false,
+      "initializer": [
+        {
+          "name": "i64.const",
+          "immediates": [
+            1997568
+          ]
+        },
+        {
+          "name": "end",
+          "immediates": []
+        }
+      ]
+    },
+    {
+      "value_type": "i64",
+      "mutable": false,
+      "initializer": [
+        {
+          "name": "i64.const",
+          "immediates": [
+            1440512
+          ]
+        },
+        {
+          "name": "end",
+          "immediates": []
+        }
+      ]
+    },
+    {
+      "value_type": "i64",
+      "mutable": false,
+      "initializer": [
+        {
+          "name": "i64.const",
+          "immediates": [
+            11695873
+          ]
+        },
+        {
+          "name": "end",
+          "immediates": []
+        }
+      ]
+    }
+  ],
+  "start": 17,
+  "data_segments": 32,
+  "data_bytes": 1898039,
+  "custom_sections": [
+    {
+      "name": "name",
+      "bytes": 98411
+    },
+    {
+      "name": "producers",
+      "bytes": 56
+    },
+    {
+      "name": "target_features",
+      "bytes": 148
+    }
+  ],
+  "opcode_counts": {
+    "block": 16966,
+    "br": 11134,
+    "br_if": 24849,
+    "br_table": 674,
+    "call": 20658,
+    "call_indirect": 1014,
+    "drop": 1892,
+    "else": 1053,
+    "end": 39712,
+    "f32.const": 6,
+    "f32.demote_f64": 5,
+    "f32.div": 1,
+    "f32.gt": 12,
+    "f32.lt": 8,
+    "f32.reinterpret_i32": 37,
+    "f32.sqrt": 1,
+    "f32.store": 1,
+    "f64.add": 19,
+    "f64.const": 21,
+    "f64.div": 1,
+    "f64.eq": 15,
+    "f64.gt": 16,
+    "f64.lt": 8,
+    "f64.mul": 13,
+    "f64.promote_f32": 19,
+    "f64.reinterpret_i64": 39,
+    "f64.sqrt": 1,
+    "f64.store": 1,
+    "f64.sub": 39,
+    "global.get": 2973,
+    "global.set": 4223,
+    "i32.add": 3543,
+    "i32.and": 10313,
+    "i32.clz": 26,
+    "i32.const": 58359,
+    "i32.ctz": 3,
+    "i32.div_s": 29,
+    "i32.div_u": 50,
+    "i32.eq": 2348,
+    "i32.eqz": 5942,
+    "i32.extend16_s": 130,
+    "i32.extend8_s": 165,
+    "i32.ge_s": 579,
+    "i32.ge_u": 418,
+    "i32.gt_s": 529,
+    "i32.gt_u": 650,
+    "i32.le_s": 378,
+    "i32.le_u": 451,
+    "i32.load": 9885,
+    "i32.load16_s": 86,
+    "i32.load16_u": 879,
+    "i32.load8_s": 44,
+    "i32.load8_u": 5040,
+    "i32.lt_s": 880,
+    "i32.lt_u": 618,
+    "i32.mul": 251,
+    "i32.ne": 2265,
+    "i32.or": 2690,
+    "i32.popcnt": 10,
+    "i32.reinterpret_f32": 7,
+    "i32.rem_s": 5,
+    "i32.rem_u": 21,
+    "i32.rotl": 563,
+    "i32.rotr": 4,
+    "i32.shl": 1574,
+    "i32.shr_s": 559,
+    "i32.shr_u": 1719,
+    "i32.store": 7220,
+    "i32.store16": 664,
+    "i32.store8": 2935,
+    "i32.sub": 2831,
+    "i32.wrap_i64": 77282,
+    "i32.xor": 1430,
+    "i64.add": 52320,
+    "i64.and": 6891,
+    "i64.clz": 56,
+    "i64.const": 102504,
+    "i64.ctz": 11,
+    "i64.div_s": 223,
+    "i64.div_u": 197,
+    "i64.eq": 2359,
+    "i64.eqz": 7749,
+    "i64.extend16_s": 35,
+    "i64.extend32_s": 125,
+    "i64.extend8_s": 13,
+    "i64.extend_i32_s": 1251,
+    "i64.extend_i32_u": 3376,
+    "i64.ge_s": 300,
+    "i64.ge_u": 875,
+    "i64.gt_s": 219,
+    "i64.gt_u": 1475,
+    "i64.le_s": 160,
+    "i64.le_u": 641,
+    "i64.load": 32936,
+    "i64.load16_s": 2,
+    "i64.load16_u": 55,
+    "i64.load32_s": 166,
+    "i64.load32_u": 635,
+    "i64.load8_s": 5,
+    "i64.load8_u": 382,
+    "i64.lt_s": 564,
+    "i64.lt_u": 1578,
+    "i64.mul": 961,
+    "i64.ne": 7879,
+    "i64.or": 2014,
+    "i64.popcnt": 2,
+    "i64.reinterpret_f64": 9,
+    "i64.rem_s": 9,
+    "i64.rem_u": 29,
+    "i64.rotl": 113,
+    "i64.rotr": 5,
+    "i64.shl": 3882,
+    "i64.shr_s": 458,
+    "i64.shr_u": 2730,
+    "i64.store": 22219,
+    "i64.store16": 18,
+    "i64.store32": 175,
+    "i64.store8": 18,
+    "i64.sub": 7910,
+    "i64.xor": 692,
+    "if": 14845,
+    "local.get": 169669,
+    "local.set": 30731,
+    "local.tee": 38259,
+    "loop": 3037,
+    "memory.copy": 260,
+    "memory.fill": 648,
+    "memory.size": 1,
+    "return": 1573,
+    "select": 5763,
+    "unreachable": 415
+  },
+  "reachability": {
+    "module_start": {
+      "root_indices": [
+        17
+      ],
+      "defined_functions": 1,
+      "imported_functions": 0,
+      "instruction_count": 13
+    },
+    "export:kw_resume": {
+      "root_indices": [
+        79
+      ],
+      "defined_functions": 4723,
+      "imported_functions": 11,
+      "instruction_count": 732595
+    },
+    "export:ret_from_fork": {
+      "root_indices": [
+        80
+      ],
+      "defined_functions": 4831,
+      "imported_functions": 11,
+      "instruction_count": 843579
+    },
+    "export:_start": {
+      "root_indices": [
+        81
+      ],
+      "defined_functions": 4747,
+      "imported_functions": 17,
+      "instruction_count": 747559
+    },
+    "export:kw_abi_version": {
+      "root_indices": [
+        4862
+      ],
+      "defined_functions": 1,
+      "imported_functions": 0,
+      "instruction_count": 2
+    },
+    "startup_and_all_exports": {
+      "root_indices": [
+        17,
+        79,
+        80,
+        81,
+        4862
+      ],
+      "defined_functions": 4860,
+      "imported_functions": 17,
+      "instruction_count": 859773
+    }
+  },
+  "all_table_targets_root_closure": {
+    "defined_functions": 4864,
+    "imported_functions": 17,
+    "instruction_count": 860213
+  },
+  "conventional_checks": [
+    {
+      "status": "passed",
+      "execution": "conventional Node/V8; no neural kernel execution",
+      "kernel_sha256": "feeb0670470be3362e9643f74dfcb6eb8236a6f0925fa12347afd1f659db63ca",
+      "initramfs_sha256": "def98001f9b644f6f57c9c39fae7b0108a1580930118db2361e22cbbb263b393",
+      "memory_mib": 48,
+      "cpus": 1,
+      "jit": false,
+      "network": false,
+      "vsock": false,
+      "host_mounts": [],
+      "exit_code": 0,
+      "process_wall_seconds": 0.1209378489993469,
+      "checks": [
+        "real Linux identity",
+        "init",
+        "persistent root file",
+        "integer arithmetic",
+        "child shell exec",
+        "poweroff"
+      ]
+    },
+    {
+      "status": "passed",
+      "execution": "conventional Node/V8; no neural kernel execution",
+      "kernel_sha256": "feeb0670470be3362e9643f74dfcb6eb8236a6f0925fa12347afd1f659db63ca",
+      "initramfs_sha256": "def98001f9b644f6f57c9c39fae7b0108a1580930118db2361e22cbbb263b393",
+      "memory_mib": 24,
+      "cpus": 1,
+      "jit": false,
+      "network": false,
+      "vsock": false,
+      "host_mounts": [],
+      "exit_code": 0,
+      "process_wall_seconds": 0.1194913049994284,
+      "checks": [
+        "real Linux identity",
+        "init",
+        "persistent root file",
+        "integer arithmetic",
+        "child shell exec",
+        "poweroff"
+      ]
+    },
+    {
+      "status": "passed",
+      "execution": "conventional Node/V8; no neural kernel execution",
+      "kernel_sha256": "feeb0670470be3362e9643f74dfcb6eb8236a6f0925fa12347afd1f659db63ca",
+      "initramfs_sha256": "def98001f9b644f6f57c9c39fae7b0108a1580930118db2361e22cbbb263b393",
+      "memory_mib": 16,
+      "cpus": 1,
+      "jit": false,
+      "network": false,
+      "vsock": false,
+      "host_mounts": [],
+      "exit_code": 0,
+      "process_wall_seconds": 0.12852978899991285,
+      "checks": [
+        "real Linux identity",
+        "init",
+        "persistent root file",
+        "integer arithmetic",
+        "child shell exec",
+        "poweroff"
+      ]
+    }
+  ],
+  "boot_cmdline": "console=hvc0 rdinit=/init",
+  "external_initrd": null,
+  "kernel_identity": "Linux neural-linux 7.3.8+ #98edca902070 Tue Dec  8 09:12:39 UTC 2026 aarch64 Linux",
+  "limits": "16 MiB is lowest tested, not a proved minimum. Full module semantics include floating point. No neural entry, boot or shell claim."
+}

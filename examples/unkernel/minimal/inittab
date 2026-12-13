@@ -1,0 +1,4 @@
+# A persistent real Linux console shell. No network or vsock service.
+hvc0::respawn:-/bin/sh
+::ctrlaltdel:/bin/reboot
+::shutdown:/bin/sync

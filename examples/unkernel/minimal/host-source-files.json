@@ -1,0 +1,700 @@
+{
+  "commit": "8c60aa603a3e57e385b2abc7217702faf9a6cf81",
+  "files": [
+    {
+      "path": "js/cli.ts",
+      "mode": "100644",
+      "git_blob_sha1": "f2f3aca0207eec6c04ed8228ce41bb0ea6ee17f7"
+    },
+    {
+      "path": "js/core/9p.ts",
+      "mode": "100644",
+      "git_blob_sha1": "08714f5cd8e76c32530d05625cbab241a5908235"
+    },
+    {
+      "path": "js/core/block.ts",
+      "mode": "100644",
+      "git_blob_sha1": "152ea55769b89ceba6b9263034c762c7e9152241"
+    },
+    {
+      "path": "js/core/bluetooth-gatt.ts",
+      "mode": "100644",
+      "git_blob_sha1": "3dfe3c7db8e30fd14e7087f807e650b60f5d03f9"
+    },
+    {
+      "path": "js/core/bluetooth-le.ts",
+      "mode": "100644",
+      "git_blob_sha1": "bc11620fa3911ef20b4eb5a0117aa6a662a3fff3"
+    },
+    {
+      "path": "js/core/bluetooth.ts",
+      "mode": "100644",
+      "git_blob_sha1": "0bc9a6d5f8ffe074e75805a83f73ebe4fbec6af1"
+    },
+    {
+      "path": "js/core/camera-chunks.ts",
+      "mode": "100644",
+      "git_blob_sha1": "0c8edfd50851f438bd61bf85d4e5f83bc7bb8114"
+    },
+    {
+      "path": "js/core/camera-h264.ts",
+      "mode": "100644",
+      "git_blob_sha1": "e85b902a1a2c5d64877979ef2afdd19afdbebe78"
+    },
+    {
+      "path": "js/core/camera-pixels.ts",
+      "mode": "100644",
+      "git_blob_sha1": "e2582aa76d6544ceae39d27560bdc7414872c758"
+    },
+    {
+      "path": "js/core/camera.ts",
+      "mode": "100644",
+      "git_blob_sha1": "7abce36f5d19f6cae803196645231e652f61167c"
+    },
+    {
+      "path": "js/core/commands.ts",
+      "mode": "100644",
+      "git_blob_sha1": "f62b5e9fecc7851e95ca216b7ec8d3b22db7baaf"
+    },
+    {
+      "path": "js/core/console-ring.ts",
+      "mode": "100644",
+      "git_blob_sha1": "9450ab04667d8679af670dfb27ae228532d527f9"
+    },
+    {
+      "path": "js/core/console.ts",
+      "mode": "100644",
+      "git_blob_sha1": "6ba9c2616dae32a17c95facca2ba11691c94e0e3"
+    },
+    {
+      "path": "js/core/cpu.ts",
+      "mode": "100644",
+      "git_blob_sha1": "95fff3277731890c9125bf7a53c0a8c634cbf9d1"
+    },
+    {
+      "path": "js/core/create-kernel.ts",
+      "mode": "100644",
+      "git_blob_sha1": "b1fc9ba6a66193f856390fe9058b20c98f6636c7"
+    },
+    {
+      "path": "js/core/devices.ts",
+      "mode": "100644",
+      "git_blob_sha1": "8a2d66a1ac988e350d81d35004c24811978c0be5"
+    },
+    {
+      "path": "js/core/display.ts",
+      "mode": "100644",
+      "git_blob_sha1": "225099bb7baaff7730fbba502d950d53b87221af"
+    },
+    {
+      "path": "js/core/distro.ts",
+      "mode": "100644",
+      "git_blob_sha1": "9e0b23b77ad6ea80846e294b165f68f6f9ecd765"
+    },
+    {
+      "path": "js/core/fs.ts",
+      "mode": "100644",
+      "git_blob_sha1": "da5ea4e701301c1d615a7d1c0a5574e93945537d"
+    },
+    {
+      "path": "js/core/gl-gpu.ts",
+      "mode": "100644",
+      "git_blob_sha1": "ba1cf18b6afec4ed8143d0743aac420c44e656da"
+    },
+    {
+      "path": "js/core/gl-stream.ts",
+      "mode": "100644",
+      "git_blob_sha1": "ac9df763c68ee13473f7ff9147e346808f3f65d4"
+    },
+    {
+      "path": "js/core/gl.ts",
+      "mode": "100644",
+      "git_blob_sha1": "489d5cc503953e866a40fb521ee04348564763d4"
+    },
+    {
+      "path": "js/core/http.ts",
+      "mode": "100644",
+      "git_blob_sha1": "80543ab444e4faf2214d16be7331e58ffbf70c59"
+    },
+    {
+      "path": "js/core/index.ts",
+      "mode": "100644",
+      "git_blob_sha1": "bbcfc1089c75f3baa8b5ba6522d86b21bf644931"
+    },
+    {
+      "path": "js/core/input.ts",
+      "mode": "100644",
+      "git_blob_sha1": "9289fc805d9291f5a06e38a3d0f95ee7257ef57e"
+    },
+    {
+      "path": "js/core/instance.ts",
+      "mode": "100644",
+      "git_blob_sha1": "06978f80bb454146ff1948967cc74443bfd6ff8a"
+    },
+    {
+      "path": "js/core/jit.ts",
+      "mode": "100644",
+      "git_blob_sha1": "75d0b7aed79c8350f490cb4b4569afe30ea8493d"
+    },
+    {
+      "path": "js/core/kernel.ts",
+      "mode": "100644",
+      "git_blob_sha1": "02f6394a7ef6d6a9df22cb640321ac19e5e569dc"
+    },
+    {
+      "path": "js/core/kpatch.ts",
+      "mode": "100644",
+      "git_blob_sha1": "963e43fad2142ef12901a0da73eb429dc99277e5"
+    },
+    {
+      "path": "js/core/kremap.ts",
+      "mode": "100644",
+      "git_blob_sha1": "6b232107830fffa786071e04feca4f05fc947aee"
+    },
+    {
+      "path": "js/core/kwsparse.ts",
+      "mode": "100644",
+      "git_blob_sha1": "0daa3a8f432ecd759ca399999ec1b3b31496b676"
+    },
+    {
+      "path": "js/core/load.ts",
+      "mode": "100644",
+      "git_blob_sha1": "16781975861bf55c646faf06ac222e04f1c0905f"
+    },
+    {
+      "path": "js/core/memfs.ts",
+      "mode": "100644",
+      "git_blob_sha1": "00a83993a864cdd4d0ce920c44f09b20753a7578"
+    },
+    {
+      "path": "js/core/mounts.ts",
+      "mode": "100644",
+      "git_blob_sha1": "9b367397ea9d7dbc2edb5f6d8634e76182a72078"
+    },
+    {
+      "path": "js/core/net-checksum.ts",
+      "mode": "100644",
+      "git_blob_sha1": "147401e474c1e92fd02babf195479a0f3c2f43d5"
+    },
+    {
+      "path": "js/core/net-fetch.ts",
+      "mode": "100644",
+      "git_blob_sha1": "99bad74e862a26b73d610d4ccbf7b4b05ff85576"
+    },
+    {
+      "path": "js/core/net-policy.ts",
+      "mode": "100644",
+      "git_blob_sha1": "fdbb9b87bfa7f0142298fe53736dee525ccd8826"
+    },
+    {
+      "path": "js/core/net-tunnel.ts",
+      "mode": "100644",
+      "git_blob_sha1": "e28ac5acd54586546b9509befb7aa383b5dd125f"
+    },
+    {
+      "path": "js/core/net-wisp.ts",
+      "mode": "100644",
+      "git_blob_sha1": "74f6d25addadc58e2b0afbd1d531e185ff392cfe"
+    },
+    {
+      "path": "js/core/net.ts",
+      "mode": "100644",
+      "git_blob_sha1": "cad77c0b1613178d86d017e5ba939d2695f56311"
+    },
+    {
+      "path": "js/core/opfs-disk.ts",
+      "mode": "100644",
+      "git_blob_sha1": "019da8dabc19e4689862787b78a9ef0f45384596"
+    },
+    {
+      "path": "js/core/output.ts",
+      "mode": "100644",
+      "git_blob_sha1": "ea77c885bb0bcc7e94ad92913b9dbf5df1f8870a"
+    },
+    {
+      "path": "js/core/profile.ts",
+      "mode": "100644",
+      "git_blob_sha1": "ccce3de201593145004d4b10b827a387ff31ba2f"
+    },
+    {
+      "path": "js/core/serial.ts",
+      "mode": "100644",
+      "git_blob_sha1": "d930a1396fb9412625275c50485eb26cb61c2949"
+    },
+    {
+      "path": "js/core/shm.ts",
+      "mode": "100644",
+      "git_blob_sha1": "ba653a4a452abdeb42f9b57655890fcd83f5d95d"
+    },
+    {
+      "path": "js/core/simd.ts",
+      "mode": "100644",
+      "git_blob_sha1": "8064ad72c3ffb463a6edffd0367811702b566db7"
+    },
+    {
+      "path": "js/core/simd.zig",
+      "mode": "100644",
+      "git_blob_sha1": "4e92fb18a4473b42afe953bc3b13a9391774813d"
+    },
+    {
+      "path": "js/core/snapshot.ts",
+      "mode": "100644",
+      "git_blob_sha1": "6c52b27dd769922d2a9edc29f40a65f89b9f3032"
+    },
+    {
+      "path": "js/core/sound-in-ring.ts",
+      "mode": "100644",
+      "git_blob_sha1": "d463b55ea869520ec96e571cdc7258a2ea564844"
+    },
+    {
+      "path": "js/core/sound-ring.ts",
+      "mode": "100644",
+      "git_blob_sha1": "07698a0720af99878b06193574b2cc1d4a8645a3"
+    },
+    {
+      "path": "js/core/sound.ts",
+      "mode": "100644",
+      "git_blob_sha1": "5d3f73d12fcab4692ecdf57c32b9d24ca0e38b3f"
+    },
+    {
+      "path": "js/core/support.ts",
+      "mode": "100644",
+      "git_blob_sha1": "d88c823543aef62b905f85adc13c44aa5e874ddf"
+    },
+    {
+      "path": "js/core/tailscale-load.ts",
+      "mode": "100644",
+      "git_blob_sha1": "72758d10266cce4061548b498b2f10f845d8742b"
+    },
+    {
+      "path": "js/core/tailscale/bytes.ts",
+      "mode": "100644",
+      "git_blob_sha1": "7e84496caa6ae2d6c67f533e07f585a5ab088f13"
+    },
+    {
+      "path": "js/core/tailscale/client.ts",
+      "mode": "100644",
+      "git_blob_sha1": "808e328280cf8c23085683d8f97e2d71ebc0c32e"
+    },
+    {
+      "path": "js/core/tailscale/control-hpack.ts",
+      "mode": "100644",
+      "git_blob_sha1": "877fb3c68c8ad5760b6e73aa01d1756c89cdf1de"
+    },
+    {
+      "path": "js/core/tailscale/control-netmap.ts",
+      "mode": "100644",
+      "git_blob_sha1": "13d4c74055b08b3685fa91b88944c76d2b95303f"
+    },
+    {
+      "path": "js/core/tailscale/control-noise.ts",
+      "mode": "100644",
+      "git_blob_sha1": "97afb746014b1dbf2a4aa9b3f30a7c862997e545"
+    },
+    {
+      "path": "js/core/tailscale/control-types.ts",
+      "mode": "100644",
+      "git_blob_sha1": "45f1b0606c13289d6e8b07f2abacd48da4d5a754"
+    },
+    {
+      "path": "js/core/tailscale/control.ts",
+      "mode": "100644",
+      "git_blob_sha1": "92e8ef53c4735d562b7db434f50bc0e382548c40"
+    },
+    {
+      "path": "js/core/tailscale/crypto.ts",
+      "mode": "100644",
+      "git_blob_sha1": "d71e7de2ef5d84d184392a20cb297b7b87332337"
+    },
+    {
+      "path": "js/core/tailscale/derp.ts",
+      "mode": "100644",
+      "git_blob_sha1": "ad28845454d957983698beea7c24a44c59106371"
+    },
+    {
+      "path": "js/core/tailscale/disco.ts",
+      "mode": "100644",
+      "git_blob_sha1": "0cae740848c6ccd3a80c184aec9be5cac456b969"
+    },
+    {
+      "path": "js/core/tailscale/filter.ts",
+      "mode": "100644",
+      "git_blob_sha1": "bdede10b85999585f5b8aa85a6f74571b5c034b7"
+    },
+    {
+      "path": "js/core/tailscale/guest.ts",
+      "mode": "100644",
+      "git_blob_sha1": "5d130b43aaf7cb606595013382b41a5ddee70ae7"
+    },
+    {
+      "path": "js/core/tailscale/h2.ts",
+      "mode": "100644",
+      "git_blob_sha1": "90a9c43ab687b8a4030cb08016f29257430fff4d"
+    },
+    {
+      "path": "js/core/tailscale/peers.ts",
+      "mode": "100644",
+      "git_blob_sha1": "7880bfae265dabb966c11df548b1aa2c9a8a71d0"
+    },
+    {
+      "path": "js/core/tailscale/wireguard.ts",
+      "mode": "100644",
+      "git_blob_sha1": "50fdb76b2b79c0976e8875469aba830db4d423e7"
+    },
+    {
+      "path": "js/core/tty.ts",
+      "mode": "100644",
+      "git_blob_sha1": "617355d1ccb80222715b209e60406415b80913ce"
+    },
+    {
+      "path": "js/core/usb-fake.ts",
+      "mode": "100644",
+      "git_blob_sha1": "5d69fbd99c8ee8b6440f9dc1f8e53d03b222ec30"
+    },
+    {
+      "path": "js/core/usb.ts",
+      "mode": "100644",
+      "git_blob_sha1": "f665313628193c461bec180be337aec979168266"
+    },
+    {
+      "path": "js/core/va-av1.ts",
+      "mode": "100644",
+      "git_blob_sha1": "894c2985d0bfe89c6dbf2605760443b2919b0852"
+    },
+    {
+      "path": "js/core/va-codec.ts",
+      "mode": "100644",
+      "git_blob_sha1": "6e55fa65514a521edc73e803610d985fefcfca5b"
+    },
+    {
+      "path": "js/core/va-enc.ts",
+      "mode": "100644",
+      "git_blob_sha1": "814de63a4436d3edb40f880d456208e7f6eae0f6"
+    },
+    {
+      "path": "js/core/va-h264.ts",
+      "mode": "100644",
+      "git_blob_sha1": "29ee19f23e982889625708c30bc1d6a8192e84d2"
+    },
+    {
+      "path": "js/core/va-hevc.ts",
+      "mode": "100644",
+      "git_blob_sha1": "181658a3bc115fe14f78501168940781acc5039f"
+    },
+    {
+      "path": "js/core/va-vp9.ts",
+      "mode": "100644",
+      "git_blob_sha1": "5b88a9ae5334d39d30a495d5d1c4b60bd692505a"
+    },
+    {
+      "path": "js/core/va.ts",
+      "mode": "100644",
+      "git_blob_sha1": "97c58b5e22096cd62ad5948c47f986948a20fc08"
+    },
+    {
+      "path": "js/core/virtio-gpu.ts",
+      "mode": "100644",
+      "git_blob_sha1": "31ab4e9bb060a55e5085480529af06b04961438a"
+    },
+    {
+      "path": "js/core/virtio.ts",
+      "mode": "100644",
+      "git_blob_sha1": "b466d86147a061856e8f24b135f3b1260d8e8664"
+    },
+    {
+      "path": "js/core/vk-exec.ts",
+      "mode": "100644",
+      "git_blob_sha1": "92a91998f48af46788745e6f559992459d2a5c6a"
+    },
+    {
+      "path": "js/core/vk-formats.ts",
+      "mode": "100644",
+      "git_blob_sha1": "83177c8861da96545f7a9c65d916674df723c47a"
+    },
+    {
+      "path": "js/core/vk-host.ts",
+      "mode": "100644",
+      "git_blob_sha1": "4cbf1898260b052d0174142f524e462810fa14b7"
+    },
+    {
+      "path": "js/core/vk-shader.ts",
+      "mode": "100644",
+      "git_blob_sha1": "6d1df9fa106401a9ba13bf4f70bb96e61f72facd"
+    },
+    {
+      "path": "js/core/vk.ts",
+      "mode": "100644",
+      "git_blob_sha1": "a4d32110eb5ab4c23490ae370dc1ae32be01cce0"
+    },
+    {
+      "path": "js/core/vsock.ts",
+      "mode": "100644",
+      "git_blob_sha1": "d3a678792801ed25f55111b6783ad1b0ac6391d2"
+    },
+    {
+      "path": "js/core/wasi-exec.ts",
+      "mode": "100644",
+      "git_blob_sha1": "f843111a4cb0ec33a4ffddc8bbb9d9b7d3c1e270"
+    },
+    {
+      "path": "js/core/wasi-program.ts",
+      "mode": "100644",
+      "git_blob_sha1": "3ee602f09b1e47b82588cfc920aba5085db66cb4"
+    },
+    {
+      "path": "js/core/wasi.ts",
+      "mode": "100644",
+      "git_blob_sha1": "fb17736791fafd11035cee367003cfd027fca7e2"
+    },
+    {
+      "path": "js/core/worker-devices.ts",
+      "mode": "100644",
+      "git_blob_sha1": "7a75e3e28bcec84bc67479240eaace720d61292f"
+    },
+    {
+      "path": "js/core/worker-host.ts",
+      "mode": "100644",
+      "git_blob_sha1": "353a25b516cf8d2dbdf08ba603ec15ed9525b11c"
+    },
+    {
+      "path": "js/core/worker-protocol.ts",
+      "mode": "100644",
+      "git_blob_sha1": "cfeeaa4263d7e6a4bdc95e8f0f8d4e222708b44a"
+    },
+    {
+      "path": "js/core/worker-serve.ts",
+      "mode": "100644",
+      "git_blob_sha1": "285fd400cfe8ad1c15e9fddbe9b6b982c2ac2ada"
+    },
+    {
+      "path": "js/core/worker-shared.ts",
+      "mode": "100644",
+      "git_blob_sha1": "f2e0bcb5815acbf5263eb3352cb7a87186497462"
+    },
+    {
+      "path": "js/core/ws.ts",
+      "mode": "100644",
+      "git_blob_sha1": "2448a558d5edebee7f33664563ab5345541d776e"
+    },
+    {
+      "path": "js/core/zero-scan.ts",
+      "mode": "100644",
+      "git_blob_sha1": "219e1238d3cb56af4c088b9c3c9dc6c585c4a5b8"
+    },
+    {
+      "path": "js/jspi.d.ts",
+      "mode": "100644",
+      "git_blob_sha1": "85abe8ad85bae89e2c2744f4eb3a3d6b710cad05"
+    },
+    {
+      "path": "js/node.ts",
+      "mode": "100644",
+      "git_blob_sha1": "e9d02c0d1526043be2ae98a4403b72bb207372ac"
+    },
+    {
+      "path": "js/node/camera.ts",
+      "mode": "100644",
+      "git_blob_sha1": "61402e9ea768ea9c6d3329511027dc8b7612382a"
+    },
+    {
+      "path": "js/node/cli-imports.ts",
+      "mode": "100644",
+      "git_blob_sha1": "03821c3c97a90e810dbf4280cba746a0e77c229f"
+    },
+    {
+      "path": "js/node/cpu-entry.ts",
+      "mode": "100644",
+      "git_blob_sha1": "965a2adb43a44539cc37f851fed47fbcc9092fca"
+    },
+    {
+      "path": "js/node/cpu.ts",
+      "mode": "100644",
+      "git_blob_sha1": "8ddb17158f814229f34ff63f99cd07d0e5d73f4d"
+    },
+    {
+      "path": "js/node/devices.ts",
+      "mode": "100644",
+      "git_blob_sha1": "618e8766a02abe639a309419b6e639d69e19d993"
+    },
+    {
+      "path": "js/node/disk.ts",
+      "mode": "100644",
+      "git_blob_sha1": "d8d12b16652a1826ccb2296fa58463c6536be856"
+    },
+    {
+      "path": "js/node/distro-fetch.ts",
+      "mode": "100644",
+      "git_blob_sha1": "88620f6f271c9073378389b1f87396015bb2e895"
+    },
+    {
+      "path": "js/node/fd-read.ts",
+      "mode": "100644",
+      "git_blob_sha1": "66a05e6e1ff1c5613590c7a8c96bfbd95106be94"
+    },
+    {
+      "path": "js/node/net.ts",
+      "mode": "100644",
+      "git_blob_sha1": "41f26f53b44119a890c3d768c1b34ededf8ddc9e"
+    },
+    {
+      "path": "js/node/nodefs.ts",
+      "mode": "100644",
+      "git_blob_sha1": "d2b6724cd247b96791a1f1c1d2950a2aed8d7c96"
+    },
+    {
+      "path": "js/node/platform.ts",
+      "mode": "100644",
+      "git_blob_sha1": "d28d20e0eb199936d2be84e2656b369572c2a267"
+    },
+    {
+      "path": "js/node/sampler.ts",
+      "mode": "100644",
+      "git_blob_sha1": "68c8e5a60ed4922bc37cd7add7c6aabe179af0ee"
+    },
+    {
+      "path": "js/node/sound.ts",
+      "mode": "100644",
+      "git_blob_sha1": "e23832dd9036054c4353377b6723ff390ab7f8a3"
+    },
+    {
+      "path": "js/node/tailscale-args.ts",
+      "mode": "100644",
+      "git_blob_sha1": "6532e97233471f49ce6313a0ad14a18cebb764db"
+    },
+    {
+      "path": "js/node/wasi-entry.ts",
+      "mode": "100644",
+      "git_blob_sha1": "b0bbbe0dfaf1f8716cd9b1fb0771e05c001021d8"
+    },
+    {
+      "path": "js/node/wasi.ts",
+      "mode": "100644",
+      "git_blob_sha1": "47b47406fbef358162ea79f12ca714042b79440e"
+    },
+    {
+      "path": "js/node/worker-entry.ts",
+      "mode": "100644",
+      "git_blob_sha1": "07a3e501c6d7685a6c750531fc61456faf3dcb99"
+    },
+    {
+      "path": "js/node/worker.ts",
+      "mode": "100644",
+      "git_blob_sha1": "ce1b68d6b65a82d607812e2df6259b0be89387bb"
+    },
+    {
+      "path": "js/unkernel.wasm",
+      "mode": "120000",
+      "git_blob_sha1": "e8dd612cc884a0bdc7ebb27fbb820a585830991b"
+    },
+    {
+      "path": "js/virgl.mjs",
+      "mode": "120000",
+      "git_blob_sha1": "a19c9f007ebe29d224e77de211c9fee8480ea864"
+    },
+    {
+      "path": "js/virgl.wasm",
+      "mode": "120000",
+      "git_blob_sha1": "4d0c706fb931bb214f72396b3ba41b3a2d1674e1"
+    },
+    {
+      "path": "js/web.ts",
+      "mode": "100644",
+      "git_blob_sha1": "a09f674c9496781c94e3336ed91f19d88660f27f"
+    },
+    {
+      "path": "js/web/audio-in.ts",
+      "mode": "100644",
+      "git_blob_sha1": "6566228975d0f0a7fb7c8f905244bc5136b6c694"
+    },
+    {
+      "path": "js/web/audio.ts",
+      "mode": "100644",
+      "git_blob_sha1": "6f47e67777a27fc0807176cb55cff4a0ee7a727f"
+    },
+    {
+      "path": "js/web/bluetooth.ts",
+      "mode": "100644",
+      "git_blob_sha1": "c4859ecd8c391f3ce6d698428e66bb99fe9f334a"
+    },
+    {
+      "path": "js/web/camera-encoder.ts",
+      "mode": "100644",
+      "git_blob_sha1": "9efb8136bb2e7781f7f8f8a5790ad0999b6474f1"
+    },
+    {
+      "path": "js/web/camera.ts",
+      "mode": "100644",
+      "git_blob_sha1": "750e3933a459480503c96be0dce1298d307f3091"
+    },
+    {
+      "path": "js/web/cpu.ts",
+      "mode": "100644",
+      "git_blob_sha1": "c4bfb373c39c131e5bf1b830991a8a1d5466aae3"
+    },
+    {
+      "path": "js/web/devices.ts",
+      "mode": "100644",
+      "git_blob_sha1": "690f6661de0463c9e800901f9645d6ab4ab5a474"
+    },
+    {
+      "path": "js/web/disk.ts",
+      "mode": "100644",
+      "git_blob_sha1": "86bc0a94f69d5729746a6b030192d5ce14bc656a"
+    },
+    {
+      "path": "js/web/memory.ts",
+      "mode": "100644",
+      "git_blob_sha1": "f9d059c57c255586c217376483ac731d0431364e"
+    },
+    {
+      "path": "js/web/opfs.ts",
+      "mode": "100644",
+      "git_blob_sha1": "08562d838ea91d7cc318851b288c2f6bf1ee5632"
+    },
+    {
+      "path": "js/web/platform.ts",
+      "mode": "100644",
+      "git_blob_sha1": "c315fc921452e961485474e21bc94b9344e8d984"
+    },
+    {
+      "path": "js/web/serial.ts",
+      "mode": "100644",
+      "git_blob_sha1": "e276c26bb773e60df24117b3240766719d227855"
+    },
+    {
+      "path": "js/web/usb.ts",
+      "mode": "100644",
+      "git_blob_sha1": "3c317dece312c26a31503ae37e325a826dddd165"
+    },
+    {
+      "path": "js/web/user-media.ts",
+      "mode": "100644",
+      "git_blob_sha1": "a5fe9b8d75f0b9e739c93bc9238891610715d0c8"
+    },
+    {
+      "path": "js/web/wasi.ts",
+      "mode": "100644",
+      "git_blob_sha1": "13a7a0df9e118a1d1d217dad990ed8fb46578df5"
+    },
+    {
+      "path": "js/web/web-cpu-entry.ts",
+      "mode": "100644",
+      "git_blob_sha1": "7dac1d44a8423f0b8fded4042653666963647c0b"
+    },
+    {
+      "path": "js/web/web-wasi-entry.ts",
+      "mode": "100644",
+      "git_blob_sha1": "0e6ed0ee7f53246965eea08e99f1863583735712"
+    },
+    {
+      "path": "js/web/web-worker-entry.ts",
+      "mode": "100644",
+      "git_blob_sha1": "195144b071aaeb25f8343423ea94abba2dc9dcfa"
+    },
+    {
+      "path": "js/web/worker.ts",
+      "mode": "100644",
+      "git_blob_sha1": "1f32ba42227a0c29f5f74df254b5714bbdbf1a8c"
+    }
+  ]
+}

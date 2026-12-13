@@ -1,0 +1,943 @@
+{
+  "schema": "neural-vm.host-replay.v1",
+  "kernel_sha256": "feeb0670470be3362e9643f74dfcb6eb8236a6f0925fa12347afd1f659db63ca",
+  "trace_script_sha256": "fb8c3cb3b81b0c7873853091c22f87228e7e6172fae1e929316322fa00df50b6",
+  "host_source_commit": "8c60aa603a3e57e385b2abc7217702faf9a6cf81",
+  "instrumentation": {
+    "kind": "two added mutable-global exports; all other sections unchanged",
+    "instrumented_sha256": "2c43e78bfff9a82a77b1d3a02f2b3c9623eca2289f7a734f6bc7c9a3367917e1",
+    "code_section_sha256": "41dde010a96a7ef38044860cdd861bd79acef3d4de68089fb17e0c3710fdbc75",
+    "global_exports": [
+      "__neural_debug_stack_pointer",
+      "__neural_debug_current"
+    ]
+  },
+  "memory_mib": 16,
+  "initialization": {
+    "module_start_function": 17,
+    "module_start_already_executed_in_image": true,
+    "image": "initial-memory.bin",
+    "image_sha256": "8f12c1c4ac7901eea11a124d763f718763e17120c0d7f434391d1eea56f05744",
+    "mutable_globals": [
+      {
+        "index": 0,
+        "name": "__neural_debug_stack_pointer",
+        "value": {
+          "i64": "0"
+        }
+      },
+      {
+        "index": 1,
+        "name": "__neural_debug_current",
+        "value": {
+          "i64": "0"
+        }
+      }
+    ],
+    "stage": "after engine data/start initialization, before external input and Linux _start",
+    "source_of_image": "independent conventional instantiation; comparison only"
+  },
+  "external_initialization": {
+    "stdin_hex": "756e616d65202d610a6d6b646972202d70202f726f6f742f776f726b0a6563686f20574f524b53504143455f504552534953545f4f4b203e202f726f6f742f776f726b2f73746174650a636174202f726f6f742f776f726b2f73746174650a65787072203139202b2032330a2f62696e2f7368202d6320226563686f204348494c445f455845435f4f4b220a706f7765726f6666202d660a",
+    "memory_writes": [
+      {
+        "address": 1997568,
+        "length": 4,
+        "hex": "02000000"
+      }
+    ]
+  },
+  "entry": {
+    "export": "_start",
+    "function_index": 81,
+    "arguments": []
+  },
+  "calls": [
+    {
+      "call_id": 0,
+      "function_index": 10,
+      "module": "wasi_snapshot_preview1",
+      "name": "args_sizes_get",
+      "signature": {
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "results": [
+          "i32"
+        ]
+      },
+      "arguments": [
+        69552,
+        69556
+      ],
+      "request_reads": [],
+      "pre_ram_sha256": "036a28ddeb11931b06288ccbad5069ea29b6efa7f2ad1ae684703d593d125f57",
+      "pre_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424432"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "result": 0,
+      "external_memory_writes": [
+        {
+          "address": 69552,
+          "length": 4,
+          "hex": "02000000"
+        },
+        {
+          "address": 69556,
+          "length": 4,
+          "hex": "22000000"
+        }
+      ],
+      "post_ram_sha256": "e27dc238d934e33537e34fb16991cb51b77350de244f0ababf3ccc60693d1c0d",
+      "post_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424432"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "host_patches_explain_all_ram_changes": true
+    },
+    {
+      "call_id": 1,
+      "function_index": 11,
+      "module": "wasi_snapshot_preview1",
+      "name": "args_get",
+      "signature": {
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "results": [
+          "i32"
+        ]
+      },
+      "arguments": [
+        69568,
+        67504
+      ],
+      "request_reads": [],
+      "pre_ram_sha256": "e27dc238d934e33537e34fb16991cb51b77350de244f0ababf3ccc60693d1c0d",
+      "pre_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424432"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "result": 0,
+      "external_memory_writes": [
+        {
+          "address": 69568,
+          "length": 8,
+          "hex": "b0070100b8070100"
+        },
+        {
+          "address": 67504,
+          "length": 34,
+          "hex": "766d6c696e757800636f6e736f6c653d68766330207264696e69743d2f696e697400"
+        }
+      ],
+      "post_ram_sha256": "2ea253310513a998d3063eece4e87f2892bb891db90456937c5e8963a623fb63",
+      "post_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424432"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "host_patches_explain_all_ram_changes": true
+    },
+    {
+      "call_id": 2,
+      "function_index": 12,
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_prestat_get",
+      "signature": {
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "results": [
+          "i32"
+        ]
+      },
+      "arguments": [
+        3,
+        69824
+      ],
+      "request_reads": [],
+      "pre_ram_sha256": "d0ee7c0ec430d1f385a7ca64bdd21b8bc1c0acefc5327476674945e41cb61175",
+      "pre_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424464"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "result": 0,
+      "external_memory_writes": [
+        {
+          "address": 69824,
+          "length": 8,
+          "hex": "0000000001000000"
+        }
+      ],
+      "post_ram_sha256": "26e0c34d404729fd884b3ca2f683b727f350de4611900414edab76cb07a22952",
+      "post_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424464"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "host_patches_explain_all_ram_changes": true
+    },
+    {
+      "call_id": 3,
+      "function_index": 13,
+      "module": "wasi_snapshot_preview1",
+      "name": "path_open",
+      "signature": {
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i64",
+          "i64",
+          "i32",
+          "i32"
+        ],
+        "results": [
+          "i32"
+        ]
+      },
+      "arguments": [
+        3,
+        1,
+        78394,
+        6,
+        0,
+        {
+          "i64": "2097154"
+        },
+        {
+          "i64": "0"
+        },
+        0,
+        69832
+      ],
+      "request_reads": [
+        {
+          "address": 78394,
+          "length": 6,
+          "hex": "696e69747264"
+        }
+      ],
+      "pre_ram_sha256": "26e0c34d404729fd884b3ca2f683b727f350de4611900414edab76cb07a22952",
+      "pre_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424464"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "result": 44,
+      "external_memory_writes": [],
+      "post_ram_sha256": "26e0c34d404729fd884b3ca2f683b727f350de4611900414edab76cb07a22952",
+      "post_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424464"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "host_patches_explain_all_ram_changes": true
+    },
+    {
+      "call_id": 4,
+      "function_index": 12,
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_prestat_get",
+      "signature": {
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "results": [
+          "i32"
+        ]
+      },
+      "arguments": [
+        4,
+        69824
+      ],
+      "request_reads": [],
+      "pre_ram_sha256": "26e0c34d404729fd884b3ca2f683b727f350de4611900414edab76cb07a22952",
+      "pre_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424464"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "result": 8,
+      "external_memory_writes": [],
+      "post_ram_sha256": "26e0c34d404729fd884b3ca2f683b727f350de4611900414edab76cb07a22952",
+      "post_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424464"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "host_patches_explain_all_ram_changes": true
+    },
+    {
+      "call_id": 5,
+      "function_index": 2,
+      "module": "wasi_snapshot_preview1",
+      "name": "random_get",
+      "signature": {
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "results": [
+          "i32"
+        ]
+      },
+      "arguments": [
+        67472,
+        32
+      ],
+      "request_reads": [],
+      "pre_ram_sha256": "3089acc54ba965f4a4edc90721b04d540e9b8d6397bd68f9c8250bc75e2a8e42",
+      "pre_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424496"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "result": 0,
+      "external_memory_writes": [
+        {
+          "address": 67472,
+          "length": 32,
+          "hex": "3c8ab1b5a538eb1250b570f3a266927dfebad83a53047ba4c71d824914984d21"
+        }
+      ],
+      "post_ram_sha256": "43537a6c49baceaf8112396ff8ed2cdbd59a783d336ba3ea2700307fde99da77",
+      "post_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424496"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "host_patches_explain_all_ram_changes": true
+    },
+    {
+      "call_id": 6,
+      "function_index": 4,
+      "module": "wasi_snapshot_preview1",
+      "name": "clock_time_get",
+      "signature": {
+        "parameters": [
+          "i32",
+          "i64",
+          "i32"
+        ],
+        "results": [
+          "i32"
+        ]
+      },
+      "arguments": [
+        0,
+        {
+          "i64": "1"
+        },
+        2086032
+      ],
+      "request_reads": [],
+      "pre_ram_sha256": "8ae1d0e69f604389bd35d7949df65c2621dc60dff976849935fee905301067b9",
+      "pre_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424400"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "result": 0,
+      "external_memory_writes": [
+        {
+          "address": 2086032,
+          "length": 8,
+          "hex": "e80371c18958f018"
+        }
+      ],
+      "post_ram_sha256": "dd269e497fc412f221ff899bea947dc632e93279b263608dbff2558560c29cd8",
+      "post_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424400"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "host_patches_explain_all_ram_changes": true
+    },
+    {
+      "call_id": 7,
+      "function_index": 4,
+      "module": "wasi_snapshot_preview1",
+      "name": "clock_time_get",
+      "signature": {
+        "parameters": [
+          "i32",
+          "i64",
+          "i32"
+        ],
+        "results": [
+          "i32"
+        ]
+      },
+      "arguments": [
+        1,
+        {
+          "i64": "1"
+        },
+        2086032
+      ],
+      "request_reads": [],
+      "pre_ram_sha256": "4680759291fc8d0164d04b8a8671f9ff1fd4b3b75175c7000c4999e8a7a7838f",
+      "pre_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424448"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "result": 0,
+      "external_memory_writes": [
+        {
+          "address": 2086032,
+          "length": 8,
+          "hex": "d007000000000000"
+        }
+      ],
+      "post_ram_sha256": "e785458d23dafb9ec1e8a88fea1a14c4ca092df727a1b2eb646c5bbc3a5daa88",
+      "post_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424448"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "host_patches_explain_all_ram_changes": true
+    },
+    {
+      "call_id": 8,
+      "function_index": 4,
+      "module": "wasi_snapshot_preview1",
+      "name": "clock_time_get",
+      "signature": {
+        "parameters": [
+          "i32",
+          "i64",
+          "i32"
+        ],
+        "results": [
+          "i32"
+        ]
+      },
+      "arguments": [
+        1,
+        {
+          "i64": "1"
+        },
+        2086032
+      ],
+      "request_reads": [],
+      "pre_ram_sha256": "cd8234e77371bf5e16f35a317e6c381170c11a2d8135fc390c0f9c97f7f4bacf",
+      "pre_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424320"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "result": 0,
+      "external_memory_writes": [
+        {
+          "address": 2086032,
+          "length": 8,
+          "hex": "b80b000000000000"
+        }
+      ],
+      "post_ram_sha256": "11ad917d5c9fd388ea7797f5bce6c6fdc14357dac8a93ddcc556eb87f859b118",
+      "post_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424320"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "host_patches_explain_all_ram_changes": true
+    },
+    {
+      "call_id": 9,
+      "function_index": 4,
+      "module": "wasi_snapshot_preview1",
+      "name": "clock_time_get",
+      "signature": {
+        "parameters": [
+          "i32",
+          "i64",
+          "i32"
+        ],
+        "results": [
+          "i32"
+        ]
+      },
+      "arguments": [
+        1,
+        {
+          "i64": "1"
+        },
+        2086032
+      ],
+      "request_reads": [],
+      "pre_ram_sha256": "1d8cd80a863d117cb14a8a9ae1b47bc50fddd47f9cd56770f07537cd03b86683",
+      "pre_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424304"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "result": 0,
+      "external_memory_writes": [
+        {
+          "address": 2086032,
+          "length": 8,
+          "hex": "a00f000000000000"
+        }
+      ],
+      "post_ram_sha256": "45bd32cb254e60da8e7269fcad2a2065d1c597b8be9589e96eea89b1dd69f84c",
+      "post_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424304"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "host_patches_explain_all_ram_changes": true
+    },
+    {
+      "call_id": 10,
+      "function_index": 4,
+      "module": "wasi_snapshot_preview1",
+      "name": "clock_time_get",
+      "signature": {
+        "parameters": [
+          "i32",
+          "i64",
+          "i32"
+        ],
+        "results": [
+          "i32"
+        ]
+      },
+      "arguments": [
+        1,
+        {
+          "i64": "1"
+        },
+        2086032
+      ],
+      "request_reads": [],
+      "pre_ram_sha256": "2566bf5c604206907e234738dc04281bad4dfa22ec3443bafe6b9bda8139c40e",
+      "pre_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424432"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "result": 0,
+      "external_memory_writes": [
+        {
+          "address": 2086032,
+          "length": 8,
+          "hex": "8813000000000000"
+        }
+      ],
+      "post_ram_sha256": "7606235c102c8e3977be05630582b02cadf9329ce9eb9cf573c110449c7d21e9",
+      "post_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424432"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "host_patches_explain_all_ram_changes": true
+    },
+    {
+      "call_id": 11,
+      "function_index": 4,
+      "module": "wasi_snapshot_preview1",
+      "name": "clock_time_get",
+      "signature": {
+        "parameters": [
+          "i32",
+          "i64",
+          "i32"
+        ],
+        "results": [
+          "i32"
+        ]
+      },
+      "arguments": [
+        1,
+        {
+          "i64": "1"
+        },
+        2086032
+      ],
+      "request_reads": [],
+      "pre_ram_sha256": "453a6f92f7514796429f1ad7c882f4d10f574e73749273488af3b508c707e15d",
+      "pre_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424288"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "result": 0,
+      "external_memory_writes": [
+        {
+          "address": 2086032,
+          "length": 8,
+          "hex": "7017000000000000"
+        }
+      ],
+      "post_ram_sha256": "3e4a24364af25bce7c2b62b23e6117c4f83e27ac3379784a8c076657046ae944",
+      "post_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424288"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "host_patches_explain_all_ram_changes": true
+    },
+    {
+      "call_id": 12,
+      "function_index": 6,
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_write",
+      "signature": {
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "results": [
+          "i32"
+        ]
+      },
+      "arguments": [
+        1,
+        2086016,
+        1,
+        2086024
+      ],
+      "request_reads": [
+        {
+          "address": 2086016,
+          "length": 8,
+          "hex": "40bb150010000000"
+        },
+        {
+          "address": 1424192,
+          "length": 16,
+          "hex": "5b20202020302e3030303030305d204c"
+        }
+      ],
+      "pre_ram_sha256": "c0bfa7d8bfcd588dc43f0f1b9552bd57324e506242ac586350c746028bb10cff",
+      "pre_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424192"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "result": 0,
+      "external_memory_writes": [
+        {
+          "address": 2086024,
+          "length": 4,
+          "hex": "10000000"
+        }
+      ],
+      "post_ram_sha256": "6f8a9758f08fb021bc338aa92f6cb7100259e2f745ed8412460a28938d8f27e0",
+      "post_globals": [
+        {
+          "index": 0,
+          "name": "__neural_debug_stack_pointer",
+          "value": {
+            "i64": "1424192"
+          }
+        },
+        {
+          "index": 1,
+          "name": "__neural_debug_current",
+          "value": {
+            "i64": "1435008"
+          }
+        }
+      ],
+      "host_patches_explain_all_ram_changes": true
+    }
+  ],
+  "first_console": {
+    "call_id": 12,
+    "sequence": 26,
+    "bytes_hex": "5b20202020302e3030303030305d204c"
+  },
+  "rule": "Execute guest instructions between calls. Apply only listed external memory writes and return values; never inject a later guest RAM image."
+}

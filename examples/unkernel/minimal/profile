@@ -1,0 +1,4 @@
+export PATH=/bin
+export HOME=/root
+export PS1='neural-linux# '
+cd /root

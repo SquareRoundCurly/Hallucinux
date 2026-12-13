@@ -1,0 +1,87 @@
+# Minimal unkernel Linux: console BusyBox on an initramfs root, one CPU.
+# Mandatory architecture selects remain owned by the pinned wasm port.
+# CONFIG_LOCALVERSION_AUTO is not set
+CONFIG_DEFAULT_HOSTNAME="neural-linux"
+CONFIG_EXPERT=y
+CONFIG_CC_OPTIMIZE_FOR_SIZE=y
+CONFIG_BLK_DEV_INITRD=y
+CONFIG_INITRAMFS_SOURCE="neural-initramfs.cpio"
+CONFIG_INITRAMFS_COMPRESSION_NONE=y
+# CONFIG_RD_GZIP is not set
+# CONFIG_RD_BZIP2 is not set
+# CONFIG_RD_LZMA is not set
+# CONFIG_RD_XZ is not set
+# CONFIG_RD_LZO is not set
+# CONFIG_RD_LZ4 is not set
+# CONFIG_RD_ZSTD is not set
+# CONFIG_SMP is not set
+# CONFIG_MODULES is not set
+# CONFIG_KALLSYMS is not set
+# CONFIG_BPF_SYSCALL is not set
+# CONFIG_IO_URING is not set
+# CONFIG_CGROUPS is not set
+# CONFIG_NAMESPACES is not set
+# CONFIG_CHECKPOINT_RESTORE is not set
+# CONFIG_PSI is not set
+# CONFIG_TASKSTATS is not set
+# CONFIG_SYSVIPC is not set
+# CONFIG_POSIX_MQUEUE is not set
+# CONFIG_KCMP is not set
+# CONFIG_USERFAULTFD is not set
+# CONFIG_COREDUMP is not set
+# CONFIG_SWAP is not set
+# CONFIG_SECCOMP is not set
+# CONFIG_SECURITY is not set
+CONFIG_BINFMT_ELF=y
+CONFIG_BINFMT_SCRIPT=y
+# CONFIG_BINFMT_MISC is not set
+# CONFIG_NET is not set
+# CONFIG_NETDEVICES is not set
+# CONFIG_BLOCK is not set
+# CONFIG_BLK_DEV_LOOP is not set
+# CONFIG_BLK_DEV_KWBLK is not set
+# CONFIG_IOMMU_SUPPORT is not set
+CONFIG_DEVTMPFS=y
+CONFIG_DEVTMPFS_MOUNT=y
+# CONFIG_FW_LOADER is not set
+# CONFIG_ALLOW_DEV_COREDUMP is not set
+# CONFIG_INPUT is not set
+# CONFIG_VT is not set
+CONFIG_TTY=y
+CONFIG_UNIX98_PTYS=y
+# CONFIG_LEGACY_PTYS is not set
+CONFIG_HVC_WASM=y
+# CONFIG_SERIAL_KWSERIAL is not set
+# CONFIG_HW_RANDOM is not set
+# CONFIG_HWMON is not set
+# CONFIG_FB is not set
+# CONFIG_DRM is not set
+# CONFIG_KWSHM is not set
+# CONFIG_UDMABUF is not set
+# CONFIG_SOUND is not set
+# CONFIG_MEDIA_SUPPORT is not set
+# CONFIG_USB_SUPPORT is not set
+# CONFIG_VIRTIO_MENU is not set
+# CONFIG_KWVIRTIO is not set
+# CONFIG_EXT4_FS is not set
+# CONFIG_FS_VERITY is not set
+# CONFIG_FANOTIFY is not set
+# CONFIG_AUTOFS_FS is not set
+# CONFIG_OVERLAY_FS is not set
+# CONFIG_FUSE_FS is not set
+CONFIG_PROC_FS=y
+CONFIG_SYSFS=y
+CONFIG_TMPFS=y
+# CONFIG_MISC_FILESYSTEMS is not set
+# CONFIG_MSDOS_FS is not set
+# CONFIG_VFAT_FS is not set
+# CONFIG_EXFAT_FS is not set
+# CONFIG_ISO9660_FS is not set
+# CONFIG_NETWORK_FILESYSTEMS is not set
+CONFIG_PRINTK=y
+CONFIG_PRINTK_TIME=y
+CONFIG_FRAME_WARN=3072
+CONFIG_MAGIC_SYSRQ=y
+# CONFIG_SECTION_MISMATCH_WARN_ONLY is not set
+# CONFIG_RUNTIME_TESTING_MENU is not set
+# CONFIG_DEBUG_MISC is not set

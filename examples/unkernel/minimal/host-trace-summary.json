@@ -1,0 +1,75 @@
+{
+  "status": "passed",
+  "execution": "conventional Node/V8 host-ABI oracle; no neural execution",
+  "kernel_sha256": "feeb0670470be3362e9643f74dfcb6eb8236a6f0925fa12347afd1f659db63ca",
+  "host_source_commit": "8c60aa603a3e57e385b2abc7217702faf9a6cf81",
+  "node": "v24.21.0",
+  "trace_script_sha256": "fb8c3cb3b81b0c7873853091c22f87228e7e6172fae1e929316322fa00df50b6",
+  "host_source_manifest_sha256": "d91ec85ce8ba05bec377ab154d4bd17e7cf237e0b79c130a7fde23360944ab24",
+  "instrumentation": {
+    "kind": "two added mutable-global exports; all other sections unchanged",
+    "instrumented_sha256": "2c43e78bfff9a82a77b1d3a02f2b3c9623eca2289f7a734f6bc7c9a3367917e1",
+    "code_section_sha256": "41dde010a96a7ef38044860cdd861bd79acef3d4de68089fb17e0c3710fdbc75",
+    "global_exports": [
+      "__neural_debug_stack_pointer",
+      "__neural_debug_current"
+    ]
+  },
+  "memory_mib": 16,
+  "external_initrd": null,
+  "input_hex": "756e616d65202d610a6d6b646972202d70202f726f6f742f776f726b0a6563686f20574f524b53504143455f504552534953545f4f4b203e202f726f6f742f776f726b2f73746174650a636174202f726f6f742f776f726b2f73746174650a65787072203139202b2032330a2f62696e2f7368202d6320226563686f204348494c445f455845435f4f4b220a706f7765726f6666202d660a",
+  "providers": {
+    "realtime_epoch_ns": "1797033600000000000",
+    "clock_quantum_ns": "1000",
+    "entropy": "xorshift32, seed 8008, low byte per step; deterministic test input, not secure entropy",
+    "idle_clock": "advance to earliest requested timer only when no other event is ready"
+  },
+  "first_console": {
+    "call_id": 12,
+    "sequence": 26,
+    "bytes_hex": "5b20202020302e3030303030305d204c"
+  },
+  "event_count": 3366,
+  "import_calls": 1544,
+  "observed_imports": {
+    "args_sizes_get": 1,
+    "args_get": 1,
+    "fd_prestat_get": 2,
+    "path_open": 1,
+    "random_get": 1,
+    "clock_time_get": 662,
+    "fd_write": 516,
+    "wasm_switch_to": 244,
+    "wasm_driver_console_size": 53,
+    "poll_oneoff": 52,
+    "fd_read": 10,
+    "proc_exit": 1
+  },
+  "task_lifecycle": {
+    "status": "passed",
+    "switches": 244,
+    "fresh_entries": 31,
+    "dead_previous_tasks": 11,
+    "resumed_calls": 213,
+    "discarded_calls": 31,
+    "maximum_parked_contexts": 20,
+    "rule": "Every resumed call returns the later switching task ID; dead and shutdown contexts never resume."
+  },
+  "unobserved_imports": [
+    "wasm_snapshot_point",
+    "wasm_dump_stacktrace",
+    "sched_yield",
+    "fd_close",
+    "fd_filestat_get"
+  ],
+  "events_sha256": "f2ceecf64c7142ca66df3884cabe8f1dbc419f640f164914f5b85b71591204f0",
+  "stdout_sha256": "be75be3da819ae8d0b4012e7040653bad8e1a9f434a7ee3acd3fe25b79b5a6bd",
+  "initial_memory_sha256": "8f12c1c4ac7901eea11a124d763f718763e17120c0d7f434391d1eea56f05744",
+  "final_memory_sha256": "bf2936ebcf0d0d7a4a2c3603e60e25069f5b0970dfe39d1f0b062d9d3f9fd576",
+  "result": {
+    "code": 0,
+    "reason": "halt",
+    "kind": "halt"
+  },
+  "initial_image_stage": "after engine data/start initialization, before external input and Linux _start"
+}

@@ -1,0 +1,530 @@
+{
+  "schema": "neural-vm.minimal-kernel-neural-evidence.v1",
+  "recorded_date": "2026-12-13",
+  "scope": "Full pinned module, neural Linux boot, BusyBox prompt, scripted workspace commands and shutdown. Host boundary comparisons cover all 1,544 imports. Complete private-state comparisons are sampled in the early prefix.",
+  "compilation": {
+    "status": "complete_module_weights_saved_and_restored",
+    "kernel_sha256": "feeb0670470be3362e9643f74dfcb6eb8236a6f0925fa12347afd1f659db63ca",
+    "kernel_bytes": 3721341,
+    "guest_pages": 256,
+    "functions": 4881,
+    "defined_functions": 4864,
+    "host_imports": 17,
+    "lowered_instructions": 805379,
+    "operation_counts": {
+      "br_table": 674,
+      "call": 20658,
+      "call_indirect": 1014,
+      "drop": 1892,
+      "f32.const": 6,
+      "f32.demote_f64": 5,
+      "f32.div": 1,
+      "f32.gt": 12,
+      "f32.lt": 8,
+      "f32.reinterpret_i32": 37,
+      "f32.sqrt": 1,
+      "f32.store": 1,
+      "f64.add": 19,
+      "f64.const": 21,
+      "f64.div": 1,
+      "f64.eq": 15,
+      "f64.gt": 16,
+      "f64.lt": 8,
+      "f64.mul": 13,
+      "f64.promote_f32": 19,
+      "f64.reinterpret_i64": 39,
+      "f64.sqrt": 1,
+      "f64.store": 1,
+      "f64.sub": 39,
+      "global.get": 2973,
+      "global.set": 4223,
+      "host.call": 17,
+      "i32.add": 3543,
+      "i32.and": 10313,
+      "i32.clz": 26,
+      "i32.const": 58359,
+      "i32.ctz": 3,
+      "i32.div_s": 29,
+      "i32.div_u": 50,
+      "i32.eq": 2348,
+      "i32.eqz": 5942,
+      "i32.extend16_s": 130,
+      "i32.extend8_s": 165,
+      "i32.ge_s": 579,
+      "i32.ge_u": 418,
+      "i32.gt_s": 529,
+      "i32.gt_u": 650,
+      "i32.le_s": 378,
+      "i32.le_u": 451,
+      "i32.load": 9885,
+      "i32.load16_s": 86,
+      "i32.load16_u": 879,
+      "i32.load8_s": 44,
+      "i32.load8_u": 5040,
+      "i32.lt_s": 880,
+      "i32.lt_u": 618,
+      "i32.mul": 251,
+      "i32.ne": 2265,
+      "i32.or": 2690,
+      "i32.popcnt": 10,
+      "i32.reinterpret_f32": 7,
+      "i32.rem_s": 5,
+      "i32.rem_u": 21,
+      "i32.rotl": 563,
+      "i32.rotr": 4,
+      "i32.shl": 1574,
+      "i32.shr_s": 559,
+      "i32.shr_u": 1719,
+      "i32.store": 7220,
+      "i32.store16": 664,
+      "i32.store8": 2935,
+      "i32.sub": 2831,
+      "i32.wrap_i64": 77282,
+      "i32.xor": 1430,
+      "i64.add": 52320,
+      "i64.and": 6891,
+      "i64.clz": 56,
+      "i64.const": 102504,
+      "i64.ctz": 11,
+      "i64.div_s": 223,
+      "i64.div_u": 197,
+      "i64.eq": 2359,
+      "i64.eqz": 7749,
+      "i64.extend16_s": 35,
+      "i64.extend32_s": 125,
+      "i64.extend8_s": 13,
+      "i64.extend_i32_s": 1251,
+      "i64.extend_i32_u": 3376,
+      "i64.ge_s": 300,
+      "i64.ge_u": 875,
+      "i64.gt_s": 219,
+      "i64.gt_u": 1475,
+      "i64.le_s": 160,
+      "i64.le_u": 641,
+      "i64.load": 32936,
+      "i64.load16_s": 2,
+      "i64.load16_u": 55,
+      "i64.load32_s": 166,
+      "i64.load32_u": 635,
+      "i64.load8_s": 5,
+      "i64.load8_u": 382,
+      "i64.lt_s": 564,
+      "i64.lt_u": 1578,
+      "i64.mul": 961,
+      "i64.ne": 7879,
+      "i64.or": 2014,
+      "i64.popcnt": 2,
+      "i64.reinterpret_f64": 9,
+      "i64.rem_s": 9,
+      "i64.rem_u": 29,
+      "i64.rotl": 113,
+      "i64.rotr": 5,
+      "i64.shl": 3882,
+      "i64.shr_s": 458,
+      "i64.shr_u": 2730,
+      "i64.store": 22219,
+      "i64.store16": 18,
+      "i64.store32": 175,
+      "i64.store8": 18,
+      "i64.sub": 7910,
+      "i64.xor": 692,
+      "jump": 12187,
+      "jump_if": 24849,
+      "jump_if_zero": 14845,
+      "local.get": 169669,
+      "local.set": 30731,
+      "local.tee": 38259,
+      "memory.copy": 260,
+      "memory.fill": 648,
+      "memory.size": 1,
+      "return": 6437,
+      "select": 5763,
+      "unreachable": 415
+    },
+    "globals": 6,
+    "table_entries": 2241,
+    "module_start": 17,
+    "frontend_seconds": 2.258578476999901,
+    "coverage": "All retained functions and operations; no reachability pruning.",
+    "execution": "Unverified by this compilation command; requires independent neural replay.",
+    "build_seconds": 11.330849955998929,
+    "frozen_coefficients": 15049135,
+    "trainable_coefficients": 0,
+    "topology_buffer_bytes": 94441488,
+    "model_sha256": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+    "save_seconds": 0.26885245199991914,
+    "checkpoint_bytes": 215311153,
+    "load_seconds": 0.5568660770004499,
+    "raw_state_bytes": 39254224,
+    "limits": {
+      "call_depth": 128,
+      "operand_values": 512,
+      "locals_per_frame": 80
+    },
+    "peak_rss_bytes": 2175864832,
+    "elapsed_seconds": 14.835925199000485,
+    "code_section_sha256": "41dde010a96a7ef38044860cdd861bd79acef3d4de68089fb17e0c3710fdbc75",
+    "checkpoint_sha256": "3a805c1f7354304d59ac81779cffda3452af760944f7fbcbd03a93e09819a93d",
+    "model_options": {
+      "memory_backend": "packed",
+      "memory_schedule": "conditional",
+      "table_storage": "packed",
+      "float_schedule": "conditional",
+      "integer_schedule": "conditional",
+      "circuit_backend": "compact"
+    },
+    "checkpoint_format": "neural-vm-typed-kernel-v3"
+  },
+  "cpu": {
+    "device": "cpu",
+    "torch": "2.15.0+cpu",
+    "cuda_runtime": null,
+    "initialization": {
+      "steps": 13,
+      "seconds": 161.85698278500058,
+      "steps_per_second": 0.08031781994397044,
+      "control": [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "initialized_memory_sha256": "8f12c1c4ac7901eea11a124d763f718763e17120c0d7f434391d1eea56f05744",
+    "entry": {
+      "steps": 100,
+      "seconds": 7.07670309400055,
+      "steps_per_second": 14.130874034375905,
+      "control": [
+        160383.0,
+        1.0,
+        2.0,
+        0.0,
+        0.0
+      ]
+    },
+    "scope": "Full module initialization and bounded entry; not console or Linux boot."
+  },
+  "cuda": {
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "cuda_runtime": "13.2",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "initialization": {
+      "steps": 13,
+      "seconds": 140.6475032569997,
+      "steps_per_second": 0.09242965355912225,
+      "control": [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "initialized_memory_sha256": "8f12c1c4ac7901eea11a124d763f718763e17120c0d7f434391d1eea56f05744",
+    "entry": {
+      "steps": 100,
+      "seconds": 2.475735956999415,
+      "steps_per_second": 40.39202957701504,
+      "control": [
+        160383.0,
+        1.0,
+        2.0,
+        0.0,
+        0.0
+      ]
+    },
+    "peak_cuda_allocated_bytes": 865686528,
+    "scope": "Full module initialization and bounded entry; not console or Linux boot."
+  },
+  "reference_prefix": {
+    "guest_transitions": 1436463,
+    "host_response_transitions": 13,
+    "verified_host_boundaries": 13,
+    "console_hex": "5b20202020302e3030303030305d204c",
+    "max_call_depth": 15,
+    "max_operands": 36
+  },
+  "regression_checkpoint": {
+    "passed": 1403,
+    "seconds": 260.89,
+    "scope": "All 64 test files, 28 groups, seven concurrent pytest processes, one Torch thread per process."
+  },
+  "paused_replay": {
+    "status": "step_limit",
+    "counts": {
+      "guest_transitions": 16000,
+      "host_response_transitions": 2,
+      "total_transitions": 16002
+    },
+    "verified_host_imports": [
+      "args_sizes_get",
+      "args_get"
+    ],
+    "execution_seconds": 487.1270895050002,
+    "entry_seconds": 356.9863778199997,
+    "final_global_pc": 694710,
+    "final_frame_depth": 3,
+    "first_console_verified": false,
+    "source_wasm_opened": false,
+    "oracle_ram_images_loaded": false,
+    "reference_execution_used": false,
+    "report": "artifacts/unkernel/host-replay/neural-cuda-16000.json",
+    "snapshot": "artifacts/unkernel/host-replay/neural-cuda-16000-session.pt"
+  },
+  "fused_live_first_console": {
+    "status": "first_console_verified",
+    "kernel_sha256": "feeb0670470be3362e9643f74dfcb6eb8236a6f0925fa12347afd1f659db63ca",
+    "model_sha256": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+    "guest_transitions": 1436463,
+    "host_calls": 13,
+    "memory_hashes_checked": 28,
+    "stdout_hex": "5b20202020302e3030303030305d204c",
+    "post_ram_sha256": "6f8a9758f08fb021bc338aa92f6cb7100259e2f745ed8412460a28938d8f27e0",
+    "trace_sha256": "0145b29ecfe141a5fc168da77a7620b21185bbb428b54665347a0d53e1cc460b",
+    "recording_sha256": "b0043e986384818a71276126952c13609906bb74af33166aede7c30b37d62181",
+    "reference_sha256": "6b8905e780be04c87c8b012010a7cbddaa671bfa8badeceaa75163e69bab91e2",
+    "provenance_sha256": "897572c6569b21051437c0117bf229d315e2d0881d0f03e36471f1998c390d27",
+    "run_seconds": 37.04959041300026
+  },
+  "fused_live_continuation": {
+    "model_sha256": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+    "status": "step_limit",
+    "guest_status": "running",
+    "guest_transitions": 9436463,
+    "host_calls": 234,
+    "parked_tasks": 8,
+    "global_pc": 27485,
+    "run_guest_transitions": 8000000,
+    "run_seconds": 151.29246055000112,
+    "saved_workspace": "artifacts/unkernel/driver/boot1.pt",
+    "verified_host_name_prefix": 234,
+    "task_switches": 24,
+    "verified_stdout_prefix_bytes": 1925,
+    "stdout_prefix_sha256": "9975314289cf61a5c4d9e7e02a20757aeba1be31990dedd6b91a112e8dc7dff5",
+    "comparison_scope": "Initial continuation compared output and import names. A traced repeat matched every saved tensor and all metadata. Its full host-boundary checks are included in verified_shutdown."
+  },
+  "bounded_state_audit": {
+    "status": "bounded_states_verified",
+    "model_sha256": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+    "guest_transitions": 16000,
+    "initializer_transitions": 13,
+    "dense_entry_transitions": 256,
+    "sample_interval": 512,
+    "guest_steps_checked": 301,
+    "full_state_comparisons": 306,
+    "imports": [
+      {
+        "guest_step": 15054,
+        "name": "args_sizes_get"
+      },
+      {
+        "guest_step": 15073,
+        "name": "args_get"
+      }
+    ],
+    "sampled_max_depth": 9,
+    "sampled_max_operands": 5,
+    "sampled_max_live_locals": 109,
+    "ram_bytes_per_comparison": 16777216,
+    "final_ram_sha256": "b31b0d2cde83c299ed798b3b9ea43bddade1a74fe6bddba52bb68e78cfd2fa2f",
+    "final_control": [
+      694710.0,
+      2.0,
+      3.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "schema": "neural-vm.kernel-state-audit.v1",
+    "kernel_sha256": "feeb0670470be3362e9643f74dfcb6eb8236a6f0925fa12347afd1f659db63ca",
+    "checkpoint_sha256": "3a805c1f7354304d59ac81779cffda3452af760944f7fbcbd03a93e09819a93d",
+    "recording_sha256": "b0043e986384818a71276126952c13609906bb74af33166aede7c30b37d62181",
+    "matching_session_sha256": "e741aadafb60b2bbd68ec29abdd7073ebe10ea2f2e4e17920e76eb5785f4a6f0"
+  },
+  "verified_shutdown": {
+    "status": "shutdown_verified",
+    "kernel_sha256": "feeb0670470be3362e9643f74dfcb6eb8236a6f0925fa12347afd1f659db63ca",
+    "model_sha256": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+    "host_calls": 1544,
+    "oracle_host_calls": 1544,
+    "guest_transitions_at_last_import": 284026934,
+    "transition_counts_checked": 1544,
+    "switches": 244,
+    "fresh_entries": 31,
+    "resumed_calls": 213,
+    "maximum_parked_contexts": 20,
+    "parked_tasks": 0,
+    "stdin_bytes_read": 152,
+    "stdin_read_sha256": "e5ac1e176fe1e74b7d4e78b3ff42a1abdb0dadbd8a33ca962a1e4565186c7c7a",
+    "stdout_bytes": 3375,
+    "stdout_sha256": "be75be3da819ae8d0b4012e7040653bad8e1a9f434a7ee3acd3fe25b79b5a6bd",
+    "memory_hashes_checked": 3090,
+    "full_global_sets_checked": 3090,
+    "last_ram_sha256": "bf2936ebcf0d0d7a4a2c3603e60e25069f5b0970dfe39d1f0b062d9d3f9fd576",
+    "exit_result": {
+      "code": 0,
+      "kind": "halt",
+      "reason": "halt"
+    },
+    "segments": [
+      {
+        "sha256": "0145b29ecfe141a5fc168da77a7620b21185bbb428b54665347a0d53e1cc460b",
+        "events": 28
+      },
+      {
+        "sha256": "e2fa6024a0310fa01903601b9aeb6d494e2f1c45d2d755e38b4497572f966ccd",
+        "events": 442
+      },
+      {
+        "sha256": "ad095de931d8b294d8af963f7e9f426059b0103cbce9f52815fbd3674ce12257",
+        "events": 892
+      },
+      {
+        "sha256": "dd40a45d1dea3f8abaeb7aa080bee8725b5ad7280d3d871dbe08a11b6bf745d8",
+        "events": 100
+      },
+      {
+        "sha256": "cffd29819b47851c9ad804badb8314138d4b68e9c037ce8be296d89e66a8b0d5",
+        "events": 30
+      },
+      {
+        "sha256": "12c103dc08dc9e01531fc29574851e7f33e2152e602c45ad0982ba08da30192b",
+        "events": 578
+      },
+      {
+        "sha256": "7a06ea9680f21c403e5771b2877e421197ec9f345968eec1366d4d71661efce6",
+        "events": 1020
+      }
+    ],
+    "events_sha256": "f2ceecf64c7142ca66df3884cabe8f1dbc419f640f164914f5b85b71591204f0",
+    "provenance_sha256": "897572c6569b21051437c0117bf229d315e2d0881d0f03e36471f1998c390d27",
+    "final_memory_image_present": true,
+    "transitions_sha256": "e91e8be7a08ae3aae327f4b69f0fb423c752ae25ac5fd67f3419066a73cef31e",
+    "boundaries_sha256": "3e9fbaef1fa35b80f4b10dc9e0037ecd61cc007d8b9a0b115e3398216fb95964"
+  },
+  "traced_segments": [
+    {
+      "guest_transitions": 1436463,
+      "host_calls": 13,
+      "parked_tasks": 0,
+      "run_seconds": 37.04959041300026,
+      "status": "console",
+      "workspace_bytes": 39258261
+    },
+    {
+      "guest_transitions": 9436463,
+      "host_calls": 234,
+      "parked_tasks": 8,
+      "run_seconds": 114.13919703699867,
+      "status": "step_limit",
+      "workspace_bytes": 84708145
+    },
+    {
+      "guest_transitions": 25436463,
+      "host_calls": 680,
+      "parked_tasks": 18,
+      "run_seconds": 318.66974197200034,
+      "status": "step_limit",
+      "workspace_bytes": 141521209
+    },
+    {
+      "guest_transitions": 55436463,
+      "host_calls": 730,
+      "parked_tasks": 19,
+      "run_seconds": 191.45998843300185,
+      "status": "step_limit",
+      "workspace_bytes": 147202157
+    },
+    {
+      "guest_transitions": 135436463,
+      "host_calls": 745,
+      "parked_tasks": 19,
+      "run_seconds": 213.1116781600067,
+      "status": "step_limit",
+      "workspace_bytes": 147202157
+    },
+    {
+      "guest_transitions": 218584917,
+      "host_calls": 1034,
+      "parked_tasks": 19,
+      "run_seconds": 275.29583461699804,
+      "status": "console",
+      "workspace_bytes": 147202157
+    },
+    {
+      "guest_transitions": 284026934,
+      "host_calls": 1544,
+      "parked_tasks": 0,
+      "run_seconds": 237.7624288799998,
+      "status": "terminate",
+      "workspace_bytes": 39258069
+    }
+  ],
+  "interactive": {
+    "scope": "Separate input-free live boot. Independent CLI processes restore the same prompt, then compare the same command after a guest write and on a clean copy. This input differs from the scripted oracle.",
+    "runs": {
+      "blank": {
+        "status": "step_limit",
+        "run_guest_transitions": 200000000,
+        "guest_transitions": 200000000,
+        "host_calls": 809,
+        "run_seconds": 622.6749261190052
+      },
+      "ready": {
+        "status": "console",
+        "run_guest_transitions": 18361428,
+        "guest_transitions": 218361428,
+        "host_calls": 840,
+        "run_seconds": 51.032289214999764,
+        "from": "blank",
+        "stdout": "neural-linux# ",
+        "peak_rss_kib": 834768,
+        "workspace_bytes": 147202157
+      },
+      "write": {
+        "status": "console",
+        "run_guest_transitions": 8147268,
+        "guest_transitions": 226508696,
+        "host_calls": 927,
+        "run_seconds": 29.6370870009996,
+        "from": "ready",
+        "stdout": "cd /tmp && n=37 && echo guest-5df22bbf0c19 > note\r\nneural-linux# ",
+        "peak_rss_kib": 822672,
+        "workspace_bytes": 147202157
+      },
+      "read": {
+        "status": "console",
+        "run_guest_transitions": 12485639,
+        "guest_transitions": 238994335,
+        "host_calls": 1083,
+        "run_seconds": 47.74795469200035,
+        "from": "write",
+        "stdout": "\u001b[6npwd; cat note; echo $((n + 5))\r\n/tmp\r\nguest-5df22bbf0c19\r\n42\r\nneural-linux# ",
+        "peak_rss_kib": 851648,
+        "workspace_bytes": 147202157
+      },
+      "control": {
+        "status": "console",
+        "run_guest_transitions": 13248594,
+        "guest_transitions": 231610022,
+        "host_calls": 939,
+        "run_seconds": 44.253878611998516,
+        "from": "ready",
+        "stdout": "pwd; cat note; echo $((n + 5))\r\n/root\r\ncat: can't open 'note': No such file or directory\r\n5\r\nneural-linux# ",
+        "peak_rss_kib": 826508,
+        "workspace_bytes": 147202157
+      }
+    }
+  }
+}
