@@ -1,7 +1,7 @@
 # Initial idea: a virtual workspace inside a small language model
 
 - **Created:** 2026-12-11
-- **Status:** The complete minimal Linux module has compiled into frozen weights and reached a verified [BusyBox shell](experiments/008-linux-workspace.md). The language model graft and training remain future work.
+- **Status** — The frozen [Linux VM](experiments/008-linux-workspace.md) now runs inside a [trained SmolLM2 graft](experiments/009-grafted-linux.md). The first demonstration covers a narrow set of persistent shell tasks.
 - **Project:** `neural-vm`
 
 ## Decision update: build it ourselves
@@ -226,3 +226,14 @@ entire minimal unkernel Wasm module into our model weights. i64 values, globals,
 real calls, scalable access and the host ABI are intermediate checkpoints in
 that larger goal. The kernel may be configured down to the simplest real Linux
 target; encoding a small isolated predicate does not satisfy this goal.
+
+## 10. First trained workspace on 2026-12-13
+
+[Goal 008](experiments/008-linux-workspace.md) reached the BusyBox prompt
+and verified persistence and shutdown. [Goal 009](goals/009-grafted-linux-language-model.md)
+put the same frozen kernel and a pretrained decoder in one PyTorch model.
+After adapter training, the model chose its own writes and reads. With
+the chat removed, it answered the same question differently in two restored
+workspaces and a clean control. The [experiment report](experiments/009-grafted-linux.md)
+records the small test set, ordinary language regressions and substantial
+latency that still limit practical use.

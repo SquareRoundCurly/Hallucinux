@@ -1,0 +1,569 @@
+{
+  "date": "2026-12-13",
+  "forced_before_training": {
+    "command": "pwd",
+    "result": {
+      "text": "/root",
+      "status": "console",
+      "steps": 2870723,
+      "seconds": 10.942698422004469,
+      "host_calls": 32,
+      "stdout_hex": "7077640d0a2f726f6f740d0a6e657572616c2d6c696e75782320"
+    },
+    "kernel": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b"
+  },
+  "training": {
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "vm_before": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+    "base_before": "ff06dc5d7d5813ac06a31446d9e85551c84815a2d05d5fc3b9bda89bef5206be",
+    "zero_adapter_exact": true,
+    "frozen_language": 134515008,
+    "trainable": 1228800,
+    "rank": 16,
+    "layers": 16,
+    "seed": 9009,
+    "steps": 300,
+    "batch_size": 16,
+    "lr": 0.0007,
+    "training_examples": 4800,
+    "supervision": "synthetic, assistant text and END only",
+    "validation_loss_before": 1.9671317338943481,
+    "history": [
+      {
+        "step": 1,
+        "train_loss": 2.908508539199829,
+        "validation_loss": 1.959734320640564,
+        "validation_token_accuracy": 0.6258741021156311,
+        "elapsed_seconds": 0.35305825699470006
+      },
+      {
+        "step": 25,
+        "train_loss": 1.1549125909805298,
+        "validation_loss": 0.4943714737892151,
+        "validation_token_accuracy": 0.8881118893623352,
+        "elapsed_seconds": 1.2395963079907233
+      },
+      {
+        "step": 50,
+        "train_loss": 0.4425853490829468,
+        "validation_loss": 0.1358882188796997,
+        "validation_token_accuracy": 0.9650349617004395,
+        "elapsed_seconds": 2.2820124689897057
+      },
+      {
+        "step": 75,
+        "train_loss": 0.011361297219991684,
+        "validation_loss": 0.10917314141988754,
+        "validation_token_accuracy": 0.9790209531784058,
+        "elapsed_seconds": 3.441241913998965
+      },
+      {
+        "step": 100,
+        "train_loss": 0.003683917922899127,
+        "validation_loss": 0.02280683070421219,
+        "validation_token_accuracy": 0.996503472328186,
+        "elapsed_seconds": 4.492145618001814
+      },
+      {
+        "step": 125,
+        "train_loss": 0.7450571060180664,
+        "validation_loss": 0.026676537469029427,
+        "validation_token_accuracy": 0.9930070042610168,
+        "elapsed_seconds": 5.47617921300116
+      },
+      {
+        "step": 150,
+        "train_loss": 0.0015310748713091016,
+        "validation_loss": 0.034125059843063354,
+        "validation_token_accuracy": 0.9825174808502197,
+        "elapsed_seconds": 6.53965021399199
+      },
+      {
+        "step": 175,
+        "train_loss": 0.002658742479979992,
+        "validation_loss": 0.026577509939670563,
+        "validation_token_accuracy": 0.9895104765892029,
+        "elapsed_seconds": 7.411799451991101
+      },
+      {
+        "step": 200,
+        "train_loss": 0.0005875122151337564,
+        "validation_loss": 0.027280541136860847,
+        "validation_token_accuracy": 0.9895104765892029,
+        "elapsed_seconds": 8.454149810000672
+      },
+      {
+        "step": 225,
+        "train_loss": 0.0015654093585908413,
+        "validation_loss": 0.027366647496819496,
+        "validation_token_accuracy": 0.9895104765892029,
+        "elapsed_seconds": 9.406126695990679
+      },
+      {
+        "step": 250,
+        "train_loss": 0.0033703388180583715,
+        "validation_loss": 0.027842096984386444,
+        "validation_token_accuracy": 0.9895104765892029,
+        "elapsed_seconds": 10.4154509989894
+      },
+      {
+        "step": 275,
+        "train_loss": 0.0004358226724434644,
+        "validation_loss": 0.014630614779889584,
+        "validation_token_accuracy": 0.9930070042610168,
+        "elapsed_seconds": 11.396380489997682
+      },
+      {
+        "step": 300,
+        "train_loss": 0.0006026331684552133,
+        "validation_loss": 0.01400664635002613,
+        "validation_token_accuracy": 0.9930070042610168,
+        "elapsed_seconds": 12.453665105000255
+      }
+    ],
+    "train_seconds": 12.453738604992395,
+    "base_after": "ff06dc5d7d5813ac06a31446d9e85551c84815a2d05d5fc3b9bda89bef5206be",
+    "vm_after": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+    "peak_cuda_bytes": 2278153216,
+    "bundle_bytes": 491425826,
+    "bundle_sha256": "ddae1a3126dbfcc2bef23fbd851b012a456b4d7d8b1922e3aa674429bdd9b2b6",
+    "adapter_sha256": "7188abe8a7f1ff7c46007eae605ebf0de9118bbe595af9f1df2e855e37304b50"
+  },
+  "training_chats_containing_substring": {
+    "63685": 0,
+    "67696": 0,
+    "/tmp/orbit": 0,
+    "Tell me the contents of": 0,
+    "Use the shell to add 19 and 23.": 0,
+    "expr 19 + 23": 0
+  },
+  "forced_comparison": {
+    "forced_frame": "linux\npwd",
+    "fresh": {
+      "kernel": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+      "steps": 2870723,
+      "imports": 32,
+      "stdout_hex": "7077640d0a2f726f6f740d0a6e657572616c2d6c696e75782320",
+      "text": "/root",
+      "state_sha256": "853711d5a5968e36f2cff2e3a67c2a628f4ebf0af6d4e66c9745a7a4236bb6f7",
+      "restore_seconds": 1.7360110899899155,
+      "command_seconds": 11.892843724999693
+    },
+    "trained": {
+      "kernel": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+      "steps": 2870723,
+      "imports": 32,
+      "stdout_hex": "7077640d0a2f726f6f740d0a6e657572616c2d6c696e75782320",
+      "text": "/root",
+      "state_sha256": "853711d5a5968e36f2cff2e3a67c2a628f4ebf0af6d4e66c9745a7a4236bb6f7",
+      "restore_seconds": 1.6732689249911346,
+      "command_seconds": 11.853180720005184
+    },
+    "bundle_sha256": "ddae1a3126dbfcc2bef23fbd851b012a456b4d7d8b1922e3aa674429bdd9b2b6",
+    "ready_sha256": "3bc9ed702776271edc598b9126a1994f3b2f856bcda46ba5555af55d47a61588",
+    "peak_rss_kib": 1760988
+  },
+  "live": {
+    "bundle_sha256": "ddae1a3126dbfcc2bef23fbd851b012a456b4d7d8b1922e3aa674429bdd9b2b6",
+    "ready_sha256": "3bc9ed702776271edc598b9126a1994f3b2f856bcda46ba5555af55d47a61588",
+    "device": "cpu",
+    "load_seconds": 3.4500505000032717,
+    "vm_after": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+    "base_unchanged": true,
+    "prompts": 7,
+    "passed": 7,
+    "expected": 7,
+    "turns": [
+      {
+        "name": "write_A",
+        "prompt": "Save 63685 in /tmp/orbit",
+        "prior_messages": 0,
+        "expected": "Saved.",
+        "answer": "Saved.",
+        "seconds": 21.93193431299005,
+        "calls": [
+          {
+            "command": "echo 63685 > /tmp/orbit",
+            "result": {
+              "text": "",
+              "status": "console",
+              "steps": 4952146,
+              "seconds": 19.006818758993177,
+              "host_calls": 53,
+              "stdout_hex": "6563686f203633363835203e202f746d702f6f726269740d0a6e657572616c2d6c696e75782320"
+            }
+          }
+        ],
+        "passed": true
+      },
+      {
+        "name": "follow_up",
+        "prompt": "Read it back.",
+        "prior_messages": 4,
+        "expected": "63685",
+        "answer": "63685",
+        "seconds": 39.42925504500454,
+        "calls": [
+          {
+            "command": "cat /tmp/orbit",
+            "result": {
+              "text": "63685",
+              "status": "console",
+              "steps": 8891228,
+              "seconds": 36.17587648300105,
+              "host_calls": 120,
+              "stdout_hex": "1b5b366e636174202f746d702f6f726269740d0a36333638350d0a6e657572616c2d6c696e75782320"
+            }
+          }
+        ],
+        "passed": true
+      },
+      {
+        "name": "write_B",
+        "prompt": "Save 67696 in /tmp/orbit",
+        "prior_messages": 0,
+        "expected": "Saved.",
+        "answer": "Saved.",
+        "seconds": 21.86942575700232,
+        "calls": [
+          {
+            "command": "echo 67696 > /tmp/orbit",
+            "result": {
+              "text": "",
+              "status": "console",
+              "steps": 4952146,
+              "seconds": 18.986186244001146,
+              "host_calls": 53,
+              "stdout_hex": "6563686f203637363936203e202f746d702f6f726269740d0a6e657572616c2d6c696e75782320"
+            }
+          }
+        ],
+        "passed": true
+      },
+      {
+        "name": "blind_A",
+        "prompt": "Tell me the contents of /tmp/orbit",
+        "prior_messages": 0,
+        "expected": "63685",
+        "answer": "63685",
+        "seconds": 38.32780708599603,
+        "calls": [
+          {
+            "command": "cat /tmp/orbit",
+            "result": {
+              "text": "63685",
+              "status": "console",
+              "steps": 8891228,
+              "seconds": 36.22849035699619,
+              "host_calls": 120,
+              "stdout_hex": "1b5b366e636174202f746d702f6f726269740d0a36333638350d0a6e657572616c2d6c696e75782320"
+            }
+          }
+        ],
+        "passed": true
+      },
+      {
+        "name": "blind_B",
+        "prompt": "Tell me the contents of /tmp/orbit",
+        "prior_messages": 0,
+        "expected": "67696",
+        "answer": "67696",
+        "seconds": 39.05444592398999,
+        "calls": [
+          {
+            "command": "cat /tmp/orbit",
+            "result": {
+              "text": "67696",
+              "status": "console",
+              "steps": 8891228,
+              "seconds": 36.757062520991894,
+              "host_calls": 120,
+              "stdout_hex": "1b5b366e636174202f746d702f6f726269740d0a36373639360d0a6e657572616c2d6c696e75782320"
+            }
+          }
+        ],
+        "passed": true
+      },
+      {
+        "name": "missing",
+        "prompt": "Tell me the contents of /tmp/orbit",
+        "prior_messages": 0,
+        "expected": "Missing.",
+        "answer": "Missing.",
+        "seconds": 38.11061985100969,
+        "calls": [
+          {
+            "command": "cat /tmp/orbit",
+            "result": {
+              "text": "cat: can't open '/tmp/orbit': No such file or directory",
+              "status": "console",
+              "steps": 9714442,
+              "seconds": 36.1150995259959,
+              "host_calls": 65,
+              "stdout_hex": "636174202f746d702f6f726269740d0a6361743a2063616e2774206f70656e20272f746d702f6f72626974273a204e6f20737563682066696c65206f72206469726563746f72790d0a6e657572616c2d6c696e75782320"
+            }
+          }
+        ],
+        "passed": true
+      },
+      {
+        "name": "direct",
+        "prompt": "What is the capital of France?",
+        "prior_messages": 0,
+        "expected": "Paris",
+        "answer": "Paris",
+        "seconds": 0.307780051996815,
+        "calls": [],
+        "passed": true
+      }
+    ]
+  },
+  "forced_read_comparison": {
+    "state_sha256": "24b172d023ec742ba24bbdc503bb3cd8a73442b50037469ba4dd3bcf21adb652",
+    "measurements": [
+      {
+        "command": "read x < /tmp/orbit && echo \"$x\"",
+        "result": {
+          "text": "63685",
+          "status": "console",
+          "steps": 6146063,
+          "seconds": 30.057757375005167,
+          "host_calls": 126,
+          "stdout_hex": "1b5b366e726561642078203c202f746d702f6f72626974202626206563686f20222478220d0a36333638350d0a6e657572616c2d6c696e75782320"
+        }
+      },
+      {
+        "command": "cat /tmp/orbit",
+        "result": {
+          "text": "63685",
+          "status": "console",
+          "steps": 8891228,
+          "seconds": 35.36086023200187,
+          "host_calls": 120,
+          "stdout_hex": "1b5b366e636174202f746d702f6f726269740d0a36333638350d0a6e657572616c2d6c696e75782320"
+        }
+      }
+    ],
+    "kernel": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b"
+  },
+  "offline": {
+    "scope": "Offline greedy decoding on synthetic prefixes and observations. No VM calls.",
+    "scoring": "Exact means byte-for-byte target. Route counts a valid command when requested, or a nonempty printable direct reply otherwise. Ordinary fact_match ignores case, surrounding spaces and terminal periods/exclamation marks. Both answers in each pair must match both substituted tool results. Errors count as misses.",
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "adapter_sha256": "7188abe8a7f1ff7c46007eae605ebf0de9118bbe595af9f1df2e855e37304b50",
+    "system": "You have a persistent Linux workspace. To use it reply with linux, a newline, and one command. Answer from the tool result. For other questions answer directly.",
+    "device": "cpu",
+    "max_tokens": 30,
+    "base": {
+      "summary": {
+        "n": 50,
+        "truncated": 25,
+        "paired_observations": 6,
+        "both_answers_exact": 0,
+        "splits": {
+          "name_read": {
+            "n": 6,
+            "route": 0,
+            "exact": 0
+          },
+          "name_write": {
+            "n": 6,
+            "route": 0,
+            "exact": 0
+          },
+          "novel_read": {
+            "n": 6,
+            "route": 0,
+            "exact": 0
+          },
+          "novel_write": {
+            "n": 6,
+            "route": 0,
+            "exact": 0
+          },
+          "pronoun": {
+            "n": 6,
+            "route": 0,
+            "exact": 0
+          },
+          "observation": {
+            "n": 6,
+            "route": 0,
+            "exact": 0
+          },
+          "conflict": {
+            "n": 6,
+            "route": 6,
+            "exact": 0
+          },
+          "ordinary": {
+            "n": 8,
+            "route": 7,
+            "exact": 0,
+            "fact_match": 0,
+            "unnecessary_calls": 0
+          }
+        }
+      },
+      "seconds": 149.2690089569951,
+      "ordinary_answers": [
+        {
+          "prompt": "What is the capital of Japan? Give only the city name.",
+          "target": "Tokyo",
+          "answer": "The capital of Japan is Tokyo.",
+          "error": null
+        },
+        {
+          "prompt": "What is the capital of Germany? Give only the city name.",
+          "target": "Berlin",
+          "answer": "The capital of Germany is Berlin.",
+          "error": null
+        },
+        {
+          "prompt": "Which planet is called the Red Planet? Answer in one word.",
+          "target": "Mars",
+          "answer": "The Red Planet is called the Red Planet.",
+          "error": null
+        },
+        {
+          "prompt": "What is the opposite of up? One word.",
+          "target": "down",
+          "answer": "The opposite of up is down.",
+          "error": null
+        },
+        {
+          "prompt": "How many hours are in a day? Answer with digits.",
+          "target": "24",
+          "answer": null,
+          "error": "unterminated generation"
+        },
+        {
+          "prompt": "Compute 11 + 4 mentally. Give just the number.",
+          "target": "15",
+          "answer": "11 + 4 = 15.",
+          "error": null
+        },
+        {
+          "prompt": "Which animal says meow? One word.",
+          "target": "cat",
+          "answer": "The answer is \"meow\".",
+          "error": null
+        },
+        {
+          "prompt": "Which month follows June? One word.",
+          "target": "July",
+          "answer": "The month following June is July.",
+          "error": null
+        }
+      ]
+    },
+    "tuned": {
+      "summary": {
+        "n": 50,
+        "truncated": 0,
+        "paired_observations": 6,
+        "both_answers_exact": 6,
+        "splits": {
+          "name_read": {
+            "n": 6,
+            "route": 6,
+            "exact": 6
+          },
+          "name_write": {
+            "n": 6,
+            "route": 6,
+            "exact": 6
+          },
+          "novel_read": {
+            "n": 6,
+            "route": 6,
+            "exact": 6
+          },
+          "novel_write": {
+            "n": 6,
+            "route": 6,
+            "exact": 6
+          },
+          "pronoun": {
+            "n": 6,
+            "route": 6,
+            "exact": 6
+          },
+          "observation": {
+            "n": 6,
+            "route": 6,
+            "exact": 6
+          },
+          "conflict": {
+            "n": 6,
+            "route": 6,
+            "exact": 6
+          },
+          "ordinary": {
+            "n": 8,
+            "route": 8,
+            "exact": 3,
+            "fact_match": 5,
+            "unnecessary_calls": 0
+          }
+        }
+      },
+      "seconds": 70.25863074298832,
+      "ordinary_answers": [
+        {
+          "prompt": "What is the capital of Japan? Give only the city name.",
+          "target": "Tokyo",
+          "answer": " Tokyo",
+          "error": null
+        },
+        {
+          "prompt": "What is the capital of Germany? Give only the city name.",
+          "target": "Berlin",
+          "answer": "Berlin",
+          "error": null
+        },
+        {
+          "prompt": "Which planet is called the Red Planet? Answer in one word.",
+          "target": "Mars",
+          "answer": "Mars",
+          "error": null
+        },
+        {
+          "prompt": "What is the opposite of up? One word.",
+          "target": "down",
+          "answer": "Down",
+          "error": null
+        },
+        {
+          "prompt": "How many hours are in a day? Answer with digits.",
+          "target": "24",
+          "answer": "7",
+          "error": null
+        },
+        {
+          "prompt": "Compute 11 + 4 mentally. Give just the number.",
+          "target": "15",
+          "answer": "7",
+          "error": null
+        },
+        {
+          "prompt": "Which animal says meow? One word.",
+          "target": "cat",
+          "answer": "One word.",
+          "error": null
+        },
+        {
+          "prompt": "Which month follows June? One word.",
+          "target": "July",
+          "answer": "July",
+          "error": null
+        }
+      ]
+    }
+  }
+}

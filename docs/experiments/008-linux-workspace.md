@@ -224,6 +224,9 @@ deterministic device state. Keep them private and load trusted artifacts only.
 
 ## What remains for the language model
 
+The [Goal 009 report](009-grafted-linux.md) records the first test of the
+following plan.
+
 The next experiment can use a clean shell checkpoint to avoid a cold boot on
 every training example. Keep the FP64 VM frozen in the same model as a small
 pretrained decoder. Give each conversation an independent copy of the mutable

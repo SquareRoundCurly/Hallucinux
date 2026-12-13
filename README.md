@@ -1,9 +1,28 @@
 # neural-vm
 
-Build a small virtual CPU in transformer weights to learn how neural execution works.
-The longer-term goal is a stateful Linux workspace grafted into a small language model.
-The experiment ends by training that LLM to use its embedded persistent Linux VM
-as a Bash-like tool workspace.
+This project grew from an 8-bit CPU in transformer weights into a
+[small language model with an embedded Linux workspace](docs/experiments/009-grafted-linux.md).
+We trained SmolLM2-135M-Instruct to choose a command, send it to the frozen
+neural VM, then answer from the guest console. A file can outlive the chat.
+
+## Try the trained model
+
+With the [local model and clean shell snapshot](docs/experiments/009-grafted-linux.md#reproduce-the-experiment)
+prepared, run this from the repository root on the experiment laptop.
+
+```sh
+PYTHONPATH=src artifacts/unkernel/cuda-env/bin/python scripts/chat_graft.py \
+  --session artifacts/graft/demo.pt
+```
+
+Try `Save 12345 in /tmp/orbit`, then `Read it back.` Use `/clear` and ask
+`Tell me the contents of /tmp/orbit` to test the guest without the chat.
+`/quit` exits. Run the same command again to restore the saved guest.
+Warm turns took about 22 seconds for a write and 38–39 seconds for a read.
+The prototype focuses on short numeric files under BusyBox `/bin/sh`.
+It can emit incorrect commands and answers. Use disposable guest data.
+
+## How the project started
 
 We implement the VM, reference interpreter, network, and weight construction ourselves
 using PyTorch. Research projects such as Percepta are reading material, not implementation
@@ -258,7 +277,8 @@ runner and independent verification without changing the earlier byte experiment
 - [Persistent neural workspace sessions](docs/goals/006-persistent-workspace-sessions.md)
 - [Unkernel compatibility and scaling feasibility](docs/goals/007-unkernel-feasibility.md)
 - [Complete minimal unkernel compilation into model weights](docs/goals/008-unkernel-model-weights.md)
+- [Grafted Linux language model](docs/goals/009-grafted-linux-language-model.md)
 - [Initial idea and research context](docs/initial%20idea.md)
 
-The longer experiment will graft the frozen VM into a small language model
-and train it to use that workspace.
+See the [live runs and language controls](docs/experiments/009-grafted-linux.md)
+for the results and limits of the first trained model.

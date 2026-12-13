@@ -37,3 +37,9 @@ Track setup in [Goal 001](docs/goals/001-project-setup.md), the staged weight-en
 [Goal 007](docs/goals/007-unkernel-feasibility.md) tracks a pinned unkernel audit, conventional boot baseline, authentic neural routine and access-scaling prototypes. Distinguish conventional Linux execution, isolated neural routines, component benchmarks and full neural boot; preserve exact artifact provenance and report unresolved runtime requirements.
 
 [Goal 008](docs/goals/008-unkernel-model-weights.md) verifies a complete minimal unkernel Wasm module compiled into frozen neural weights. Preserve [the Linux workspace checks](docs/experiments/008-linux-workspace.md), including exact host boundaries through shutdown and persistence across independent restores. Track full retained-module coverage and actual neural execution separately. Keep the conventional oracle and its trace out of the neural runtime.
+
+[Goal 009](docs/goals/009-grafted-linux-language-model.md) grafts the frozen
+Goal 008 VM into a small pretrained decoder. Keep language training isolated
+from the exact FP64 kernel. Distinguish forced calls and synthetic training
+examples from autonomous live guest runs. Never infer the command from user
+text outside the decoder or invent console results.

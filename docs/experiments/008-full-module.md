@@ -34,7 +34,8 @@ factorized attention over program/function weights. Program immediates and local
 types use packed exact words; RAM uses four bytes per FP64 word. Optional tensor
 conditions skip inactive memory, integer and floating-point networks. It is an
 explicit conditional neural architecture, not a standard dense transformer or a
-trained language model. The eventual LLM graft/training remains future work.
+trained language model. [Goal 009](009-grafted-linux.md) pairs this frozen
+model with a pretrained decoder and trains language-side adapters.
 
 ## Historical sparse artifact
 
