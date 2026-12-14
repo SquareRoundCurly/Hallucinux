@@ -8,10 +8,14 @@ All state is cloned once per budget and remains in FP64 PyTorch tensors.
 import ctypes as ct
 import functools
 import subprocess
+import sys
 import tempfile
+import weakref
+from collections import deque
 from contextlib import contextmanager
 from dataclasses import replace
 from pathlib import Path
+from threading import Lock, get_ident, local
 
 import numpy as np
 import torch
@@ -91,17 +95,26 @@ def _load():
             ],
             check=True,
         )
-        forward = ct.CDLL(str(library)).neural_run
+        native = ct.CDLL(str(library))
+        native.neural_integral.argtypes = [_ptr, ct.c_size_t, ct.c_double]
+        native.neural_integral.restype = _int
+        native.neural_cache.argtypes = [ct.POINTER(_Weights), _int]
+        native.neural_cache.restype = _ptr
+        native.neural_release.argtypes = [_ptr]
+        native.neural_release.restype = None
+        forward = native.neural_run
         forward.argtypes = [
             ct.POINTER(_Weights),
+            _ptr,
             ct.POINTER(_State),
             ct.c_int64,
             _ptr,
             ct.POINTER(ct.c_int64),
             _int,
+            _int,
         ]
         forward.restype = ct.c_int64
-        return forward
+        return native
 
 
 def _check(condition, detail):
@@ -182,6 +195,12 @@ class _Plan:
         top = 14 + 68 + 3 + 2 * (4 + 2 * local_count)
         upper[:top] = False
         upper[15:79] = True
+        # A branch has at most one result, as does each function in this
+        # profile. Certify the actual input values in the native kernel
+        # before reusing a reduced graph, even on a restored checkpoint.
+        upper[80:82] = True  # instruction trim and result arity
+        metadata = 4 + 2 * local_count
+        upper[85 + 2] = upper[85 + metadata + 2] = True
         if route.outputs:
             routing_start = top + 5 * 66 + (129 if rows else 0)
             upper[routing_start : routing_start + 6] = False
@@ -306,15 +325,72 @@ class _Plan:
         return _Bank(len(experts), size, experts)
 
 
+class _StateBuffers:
+    """Reclaim large clone allocations only after their last storage alias dies.
+
+    The storage created by torch.from_numpy owns the *view*. Even if the
+    original tensor is dropped, slices, detached tensors and external exports
+    keep that storage alive. Only the independent allocation returns to this
+    run's free list. Every checkout overwrites the entire allocation.
+    """
+
+    def __init__(self):
+        self._free = {}
+
+    @staticmethod
+    def _release(queue_ref, allocation):
+        queue = queue_ref()
+        if queue is not None:
+            queue.append(allocation)
+
+    def _copy(self, source):
+        if source.numel() < 32768:
+            return source.clone(memory_format=torch.contiguous_format)
+        queue = self._free.setdefault(source.shape, deque(maxlen=3))
+        allocation = queue.pop() if queue else np.empty(source.shape, dtype=np.float64)
+        view = allocation.view()
+        weakref.finalize(view, self._release, weakref.ref(queue), allocation).atexit = False
+        return torch.from_numpy(view).copy_(source)
+
+    def clone(self, state):
+        return NeuralState(*(self._copy(x) for x in state.tensors()))
+
+
 class FusedRunner:
     """CPU inference over frozen tensor weights with portable session boundaries."""
 
-    def __init__(self, model, *, prune=True):
+    def __init__(
+        self, model, *, prune=True, cache=True, fused_checks=True, specialize=True, buffers=True
+    ):
         self._prune = prune
         self.model_sha256 = model_fingerprint(model)
         self._plan = _Plan(model)
-        self._forward = _load()
-        self._active = None
+        self._native = _load()
+        self._forward = self._native.neural_run
+        self._cache = None
+        self._native_lock = Lock()
+        self._specialize = bool(specialize)
+        if cache:
+            self._cache = self._native.neural_cache(ct.byref(self._plan.weights), self._specialize)
+            if not self._cache:
+                raise MemoryError("failed to allocate frozen graph cache")
+            # The cache contains references into this immutable plan. Shallow
+            # copies of the runner share the plan and its native lock.
+            weakref.finalize(self._plan, self._native.neural_release, self._cache)
+        self._fused_checks = fused_checks
+        self._buffers = buffers
+        self._lease = Lock()
+        self._local = local()
+
+    def _integral(self, tensor, maximum=sys.float_info.max):
+        # Called only for shape-checked, strided CPU FP64 tensors. Leave views
+        # that require materialization to the ordinary PyTorch predicates.
+        return (
+            tensor.is_contiguous()
+            and not tensor.is_neg()
+            and tensor.data_ptr() % ct.alignment(ct.c_double) == 0
+            and bool(self._native.neural_integral(tensor.data_ptr(), tensor.numel(), maximum))
+        )
 
     @contextmanager
     def verified_run(self, session):
@@ -325,9 +401,17 @@ class FusedRunner:
         its own immutable copy of the network. The CLI supplies no third-party
         callbacks in this scope. Snapshots happen outside it.
         """
-        model = session.model
-        if self._active is not None or session.runner is not self:
+        if session.runner is not self or not self._lease.acquire(blocking=False):
             raise RuntimeError("runner must be exclusively bound to this session")
+        try:
+            with session._driver_access(), self._verified(session):
+                yield
+        finally:
+            self._lease.release()
+
+    @contextmanager
+    def _verified(self, session):
+        model = session.model
         if (
             session.model_sha256 != self.model_sha256
             or model_fingerprint(model) != self.model_sha256
@@ -344,19 +428,31 @@ class FusedRunner:
             )
 
         expected = versions()
+        owner = get_ident()
 
         def identity(current):
+            if get_ident() != owner:
+                raise RuntimeError("session is executing on another thread")
             if current is not model or versions() != expected:
                 raise ValueError("driver model weights or metadata changed")
             return self.model_sha256
 
-        self._active = session
+        self._local.active = session
+        original_identity = session._identity
         session._identity = identity
+        original_validator = session._validate_state
+        original_clone = session._clone_state
+        if self._buffers:
+            session._clone_state = _StateBuffers().clone
+        if self._fused_checks:
+            session._validate_state = functools.partial(validate_state, _integral=self._integral)
         try:
             yield
         finally:
-            self._active = None
-            session._identity = model_fingerprint
+            del self._local.active
+            session._identity = original_identity
+            session._validate_state = original_validator
+            session._clone_state = original_clone
             if model_fingerprint(model) != self.model_sha256:
                 raise ValueError("driver model weights or metadata changed")
             if session.state is not None:
@@ -366,10 +462,11 @@ class FusedRunner:
     def __call__(self, model, state, max_steps):
         if type(max_steps) is not int or not 0 <= max_steps < 2**63:
             raise ValueError("max_steps must be a nonnegative signed 64-bit integer")
-        identity = model_fingerprint if self._active is None else self._active._identity
+        active = getattr(self._local, "active", None)
+        identity = model_fingerprint if active is None else active._identity
         if identity(model) != self.model_sha256:
             raise ValueError("fused runner model weights or metadata changed")
-        if self._active is None:
+        if active is None:
             validate_state(model, state)
         else:
             # Validate the native ABI even for internal, already-verified states.
@@ -396,9 +493,13 @@ class FusedRunner:
         return self._run(model, state, max_steps)
 
     def _run(self, model, state, max_steps):
-        result = NeuralState(
-            *(x.clone(memory_format=torch.contiguous_format) for x in state.tensors())
-        )
+        active = getattr(self._local, "active", None)
+        if active is not None and self._buffers:
+            result = active._clone_state(state)
+        else:
+            result = NeuralState(
+                *(x.clone(memory_format=torch.contiguous_format) for x in state.tensors())
+            )
         pointers = _State(*(x.data_ptr() for x in result.tensors()))
         # Bound host output storage even for large budgets.
         consumed = 0
@@ -407,14 +508,19 @@ class FusedRunner:
             chunk = min(max_steps - consumed, 1 << 20)
             data = (ct.c_uint8 * chunk)()
             emitted = ct.c_int64()
-            steps = self._forward(
-                ct.byref(self._plan.weights),
-                ct.byref(pointers),
-                chunk,
-                data,
-                ct.byref(emitted),
-                self._prune,
-            )
+            # ctypes releases the GIL. Serialize access to this plan's cache
+            # even for independent calls outside an exclusive driver run.
+            with self._native_lock:
+                steps = self._forward(
+                    ct.byref(self._plan.weights),
+                    self._cache,
+                    ct.byref(pointers),
+                    chunk,
+                    data,
+                    ct.byref(emitted),
+                    self._prune,
+                    self._specialize,
+                )
             if steps < 0:
                 raise RuntimeError(f"frozen CPU tensor kernel failed ({steps})")
             consumed += steps

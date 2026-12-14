@@ -65,11 +65,25 @@ struct Memory {
         out[64] = bit(bad);
         if (out[64] > 0) return;
 
-        double effective_bits[34], data[96];
+        double effective_bits[34], data[96]={};
         unpack<34>(effective, effective_bits);
         double base = pack<32>(effective_bits + 2);
+        // Only words with a live lane need a read. For committed writes
+        // preserve the full original three-cell projection, including the
+        // exact bit pattern of untouched lanes.
+        bool live[3]={commit,commit,commit};
+        double gates[4];
+        for (int offset=0; offset<4; ++offset) {
+            double gate=relu(1 - (offset % 2 ? 1 - effective_bits[0] : effective_bits[0])
+                               - (offset / 2 ? 1 - effective_bits[1] : effective_bits[1]));
+            gates[offset]=gate;
+            if (gate!=0 && !commit)
+                for (int lane=0; lane<8; ++lane)
+                    if (req[128+lane]!=0) live[(lane+offset)/4]=true;
+        }
         Support slots[3];
         for (int i = 0; i < 3; ++i) {
+            if (!live[i]) continue;
             double bits[32];
             unpack<32>(base + i, bits);
             slots[i] = word_support(bits);
@@ -78,8 +92,7 @@ struct Memory {
         // The alignment tensor has a single nonzero at byte i + offset
         // in output row i. Fuse both directions of this one-hot projection.
         for (int offset = 0; offset < 4; ++offset) {
-            double gate = relu(1 - (offset % 2 ? 1 - effective_bits[0] : effective_bits[0])
-                                 - (offset / 2 ? 1 - effective_bits[1] : effective_bits[1]));
+            double gate = gates[offset];
             if (gate == 0) continue;
             for (int i = 0; i < 64; ++i) {
                 double allowed = gate * req[128 + i / 8];
@@ -183,7 +196,10 @@ struct Memory {
     void respond(const double* req, double* out, bool commit) {
         std::fill(out, out + 129, 0.0);
         double& pages = table[rows * cols];
-        unpack<32>(pages, out + 65);
+        // For a bounded page count all higher ReLU thresholds have zero
+        // activation. The response was cleared above.
+        if (pages >= 0 && pages <= 1024) unpack<11>(pages, out + 65);
+        else unpack<32>(pages, out + 65);
         // These are mutually exclusive output gates of the frozen request
         // circuit. Inactive branches have zero response and identity state.
         if (req[137] > 0) scalar(req, out, commit, pages * 65536);

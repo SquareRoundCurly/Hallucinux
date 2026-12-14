@@ -5,10 +5,13 @@
 #include <cmath>
 #include <cstdint>
 #include <cstring>
+#include <functional>
+#include <memory>
 #include <stdexcept>
 #include <vector>
 
 #include "fused_memory.h"
+#include "fused_checks.h"
 
 namespace {
 using std::copy_n;
@@ -50,6 +53,16 @@ inline double pack32(const double* bits) {
 }
 
 inline void unpack(double value, double* bits, int width) {
+    // Below the smallest of eight consecutive thresholds the two ReLUs
+    // for each bit are zero and the recurrent residual is unchanged.
+    // Integral values make the gap at least one, including at the top
+    // boundary. Leave fractional and negative inputs to the full decoder.
+    if (value >= 0) {
+        while (width >= 8 && value < double(1u << (width-8)) && std::trunc(value)==value) {
+            width -= 8;
+            fill_n(bits+width,8,0.);
+        }
+    }
     for (int i = width - 1; i >= 0; --i) {
         double power = double(1u << i);
         double bit = positive(value - power + 1) - positive(value - power);
@@ -82,7 +95,7 @@ struct Table {
     // Store only unpacked tensor coefficients, never any mutable guest state.
     struct Cache {
         struct Entry {
-            const double* source = nullptr;
+            double query = -1;
             vector<double> output;
         };
         vector<Entry> items;
@@ -90,26 +103,28 @@ struct Table {
     };
 
     void read(double query, double* out, Cache* cache=nullptr) const {
+        const int words = (field+31)/32;
+        Cache::Entry* entry = nullptr;
+        if (cache && field) {
+            // A hash only chooses a cache line. A miss follows the complete
+            // address network; a hit reuses its exact immutable projection.
+            entry = &cache->items[std::hash<double>{}(query) % cache->items.size()];
+            if (entry->query==query && !entry->output.empty()) {
+                copy_n(entry->output.data(), width-words+field, out);
+                return;
+            }
+        }
         double code[24];
         unpack(query, code, bits);
         const int half = bits / 2;
         const int col = support(code, half);
         const int row = support(code+half, bits-half);
-        const int words = (field+31)/32;
         if (row < 0 || col < 0) {
             fill_n(out, width-words+field, 0.);
             return;
         }
         const double* hit = values +
             (size_t(col) * (1u << (bits-half)) + row) * width;
-        Cache::Entry* entry = nullptr;
-        if (cache && field) {
-            entry = &cache->items[(row * 31 + col) % cache->items.size()];
-            if (entry->source == hit) {
-                copy_n(entry->output.data(), width-words+field, out);
-                return;
-            }
-        }
         copy_n(hit, prefix, out);
         for (int i=0; i<words; ++i) {
             double word[32];
@@ -119,7 +134,7 @@ struct Table {
         copy_n(hit+prefix+words, width-prefix-words, out+prefix+field);
         if (entry) {
             entry->output.assign(out, out+width-words+field);
-            entry->source = hit;
+            entry->query = query;
         }
     }
 };
@@ -149,13 +164,32 @@ struct Expert {
 struct Bank {
     int count, size;
     const Expert* experts;
+    struct Selection {
+        double query=0;
+        bool valid=false;
+        vector<std::pair<int,double>> gates;
+    };
+
     void eval(double query, const double* left, const double* right,
-              double* output, double* tape) const {
+              double* output, double* tape, Selection& entry) const {
+        if (!size) return;
         fill_n(output, size, 0.);
-        for (int i=0; i<count; ++i) {
-            const Expert& e = experts[i];
-            const double gate = positive(1 - positive(query-e.key) - positive(e.key-query));
-            if (gate <= .5) continue;  // torch.cond on a frozen expert activation
+        // This projection depends only on the scalar feature of a frozen
+        // program row and the bank's frozen keys. Recompute the networks
+        // on the live inputs on every invocation, including cache hits.
+        if (!entry.valid || entry.query!=query) {
+            entry.valid=false;
+            entry.gates.clear();
+            for (int i=0; i<count; ++i) {
+                double d=query-experts[i].key;
+                double gate=positive(1 - positive(d) - positive(-d));
+                if (gate>.5) entry.gates.emplace_back(i,gate);
+            }
+            entry.query=query;
+            entry.valid=true;
+        }
+        for (auto [i,gate] : entry.gates) {
+            const Expert& e=experts[i];
             double in[128], out[66];
             if (e.binary) {
                 int half = e.network.inputs / 2;
@@ -182,29 +216,64 @@ struct State {
     double *control, *stack, *frames, *locals, *globals, *memory;
 };
 
+// A cache is permanently attached to one immutable weights plan. It never
+// holds a State, a pointer to a guest, or a previous activation tape.
+struct Cache {
+    const Weights& w;
+    // The request circuit receives control, instruction and three words.
+    // Mark only bit input lanes. Hidden wires keep their inferred intervals.
+    static vector<uint8_t> request_domain(const Graph& g) {
+        vector<uint8_t> proof(g.inputs+g.nodes,0);
+        if (g.inputs) {
+            fill_n(proof.begin()+15,64,1);
+            fill_n(proof.begin()+82,198,1);
+        }
+        return proof;
+    }
+
+    vector<uint8_t> request_bits;
+    ConditionalGraph transition, request;
+    // Limit projected function data to 512K FP64 lanes, or one row
+    // for exceptional model widths. The program output has 68 lanes.
+    Table::Cache program{16384}, functions;
+    Bank::Selection floating[256], integer[256];
+    double zero_indirect[2]={}, zero_branch[2]={};
+    explicit Cache(const Weights& weights, bool specialize)
+        : w(weights), request_bits(request_domain(w.request)),
+          transition(w.transition, 14, w.binary, specialize),
+          request(w.request,14,request_bits.data(),specialize,{136,137,138,236}),
+          functions(std::clamp(524288/(4+2*w.locals),1,2048)) {
+        if (w.route.outputs) {
+            w.indirect.read(0,zero_indirect);
+            w.branch.read(0,zero_branch);
+        }
+    }
+};
+
 struct Forward {
     const Weights& w;
     int metadata;
     vector<double> tape, inputs;
-    ConditionalGraph transition;
-    Table::Cache program_cache{2048}, function_cache{128};
+    Cache& cache;
     bool prune;
 
-    Forward(const Weights& weights, bool use_pruning)
-        : w(weights), metadata(4 + 2*w.locals), tape(w.tape_size), inputs(w.transition.inputs),
-          transition(w.transition, 14, w.binary), prune(use_pruning) {}
+    Forward(Cache& shared, bool use_pruning)
+        : w(shared.w), metadata(4 + 2*w.locals), tape(w.tape_size), inputs(w.transition.inputs),
+          cache(shared), prune(use_pruning) {}
 
     void step(State& s) {
         double *control=inputs.data(), *ins=control+14, *frame=ins+68;
         double *callee=frame+3, *current=callee+metadata, *top=current+metadata;
         double *local=top+198, *global=local+66, *response=global+66;
         copy_n(s.control,14,control);
-        w.program.read(control[0], ins, &program_cache);
+        w.program.read(control[0], ins, &cache.program);
         const double key = pack32(ins+1)+1;
         double* live_frame = select_row(s.frames,w.depth,3,control[2]);
-        double* live_locals = select_row(s.locals,w.depth,w.locals*66,control[2]);
+        // Both tensors use the same validated frame support.
+        double* live_locals = live_frame ?
+            s.locals + (live_frame-s.frames)/3 * w.locals*66 : nullptr;
         read_row(live_frame,frame,3);
-        w.functions.read(frame[0],current,&function_cache);
+        w.functions.read(frame[0],current,&cache.functions);
         for (int i=0; i<3; ++i)
             read_row(select_row(s.stack,w.stack,66,control[1]-i),top+66*i,66);
         double route[4]={}, indirect[2]={}, branch[2]={};
@@ -213,10 +282,12 @@ struct Forward {
             copy_n(ins,68,routing_input);
             copy_n(top,66,routing_input+68);
             w.route.eval(routing_input,route,tape.data());
-            w.indirect.read(route[1],indirect);
-            w.branch.read(route[3],branch);
+            if (route[1]==0) copy_n(cache.zero_indirect,2,indirect);
+            else w.indirect.read(route[1],indirect);
+            if (route[3]==0) copy_n(cache.zero_branch,2,branch);
+            else w.branch.read(route[3],branch);
         }
-        w.functions.read(key*(1-route[0])+indirect[0]*route[0],callee,&function_cache);
+        w.functions.read(key*(1-route[0])+indirect[0]*route[0],callee,&cache.functions);
         auto local_row=select_row(live_locals,w.locals,66,key);
         auto global_row=select_row(s.globals,w.globals,66,key);
         read_row(local_row,local,66);
@@ -228,7 +299,9 @@ struct Forward {
             double memory_input[280];
             copy_n(control,82,memory_input);
             copy_n(top,198,memory_input+82);
-            w.request.eval(memory_input,request,tape.data());
+            if (prune && cache.request.specialize)
+                cache.request.eval(memory_input,request,tape.data());
+            else w.request.eval(memory_input,request,tape.data());
             memory_response(s.memory,w.rows,w.columns,w.maximum_pages,request,response,false);
             tail+=129;
         }
@@ -238,11 +311,12 @@ struct Forward {
             copy_n(branch,2,tail+4);
             tail+=6;
         }
-        w.floating.eval(ins[0],top+66,top,tail,tape.data());
+        auto slot=std::hash<double>{}(ins[0])%256;
+        w.floating.eval(ins[0],top+66,top,tail,tape.data(),cache.floating[slot]);
         tail+=w.floating.size;
-        w.integer.eval(ins[0],top+66,top,tail,tape.data());
+        w.integer.eval(ins[0],top+66,top,tail,tape.data(),cache.integer[slot]);
         double output[89];
-        if (prune) transition.eval(inputs.data(),output,tape.data());
+        if (prune) cache.transition.eval(inputs.data(),output,tape.data());
         else w.transition.eval(inputs.data(),output,tape.data());
         copy_n(output,14,s.control);
         if (!output[85]) return;  // atomic execute mask
@@ -283,10 +357,23 @@ struct Forward {
 };
 }  // namespace
 
-extern "C" int64_t neural_run(const Weights* weights, State* state, int64_t budget,
-                              uint8_t* bytes, int64_t* written, int prune) noexcept {
+extern "C" Cache* neural_cache(const Weights* weights, int specialize) noexcept {
+    try { return new Cache(*weights,specialize!=0); }
+    catch (...) { return nullptr; }
+}
+
+extern "C" void neural_release(Cache* cache) noexcept { delete cache; }
+
+extern "C" int64_t neural_run(const Weights* weights, Cache* cache, State* state, int64_t budget,
+                              uint8_t* bytes, int64_t* written, int prune, int specialize) noexcept {
     try {
-        Forward forward(*weights, prune != 0);
+        std::unique_ptr<Cache> temporary;
+        if (!cache) {
+            temporary = std::make_unique<Cache>(*weights,specialize!=0);
+            cache = temporary.get();
+        }
+        if (&cache->w != weights || cache->transition.specialize!=(specialize!=0)) return -1;
+        Forward forward(*cache, prune != 0);
         int64_t steps=0;
         *written=0;
         while (steps<budget && state->control[3]==0) {

@@ -8,7 +8,7 @@ suspends the raw state, including all frames; resume continues that same call.
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
-from threading import Lock
+from threading import Lock, RLock
 
 import torch
 
@@ -109,7 +109,7 @@ def run_kernel_state(model, state, max_steps=10_000, *, step_model=None):
     return KernelRun(status, ERROR[int(error_code)], steps, bytes(stdout), results, state, request)
 
 
-def validate_state(model, state):
+def validate_state(model, state, *, _integral=None):
     """Check externally restored raw state, without executing any instruction."""
     limits = model.limits
     shapes = [
@@ -125,6 +125,10 @@ def validate_state(model, state):
         raise ValueError("snapshot requires a neural state")
     if len(state.tensors()) != len(shapes):
         raise ValueError("snapshot memory presence differs from the model")
+    # A fused scan can additionally certify binary lanes or the upper
+    # bound on every packed cell. External restores use the PyTorch path.
+    memory_checked = False
+    word_fields = (state.operands, state.locals, state.globals)
     for tensor, shape in zip(state.tensors(), shapes, strict=True):
         if (
             not isinstance(tensor, torch.Tensor)
@@ -132,14 +136,28 @@ def validate_state(model, state):
             or tensor.dtype != torch.float64
             or tensor.device.type != "cpu"
             or tensor.layout != torch.strided
-            or not bool(torch.isfinite(tensor).all())
+        ):
+            raise ValueError("invalid raw neural state tensor")
+        is_word = any(tensor is field for field in word_fields)
+        if _integral is not None:
+            if tensor is state.memory:
+                max_cell = (1 << (8 * model.memory_module.layout.cell_bytes)) - 1
+                memory_checked = _integral(tensor, max_cell)
+                if memory_checked:
+                    continue
+            elif is_word and _integral(tensor, 1):
+                continue
+        if (
+            not bool(torch.isfinite(tensor).all())
             or not bool(torch.all(tensor == tensor.round()))
             or bool(torch.any(tensor < 0))
         ):
             raise ValueError("invalid raw neural state tensor")
-    for tensor in (state.operands, state.locals, state.globals, state.control[:, 5:]):
-        if not bool(torch.all((tensor == 0) | (tensor == 1))):
+        if is_word and not bool(torch.all((tensor == 0) | (tensor == 1))):
             raise ValueError("snapshot word and event fields must be binary")
+    events = state.control[:, 5:]
+    if not bool(torch.all((events == 0) | (events == 1))):
+        raise ValueError("snapshot word and event fields must be binary")
     pc, sp, depth, status, error = (int(value) for value in state.control[0, :5])
     if (
         not 0 <= sp <= limits.operand_values
@@ -188,9 +206,9 @@ def validate_state(model, state):
     if state.memory is not None:
         layout = model.memory_module.layout
         table, header = state.memory[:, : layout.rows], state.memory[:, layout.rows]
-        if bool(torch.any(table > (1 << (8 * layout.cell_bytes)) - 1)) or bool(
-            torch.any(header[:, 1:])
-        ):
+        if (
+            not memory_checked and bool(torch.any(table > (1 << (8 * layout.cell_bytes)) - 1))
+        ) or bool(torch.any(header[:, 1:])):
             raise ValueError("snapshot memory bytes/header are invalid")
         pages = int(header[0, 0])
         if not layout.initial_pages <= pages <= layout.maximum_pages:
@@ -206,7 +224,10 @@ class KernelSession:
         self.model = model
         self.model_sha256 = model_fingerprint(model)
         self._identity = model_fingerprint
+        self._validate_state = validate_state
+        self._clone_state = NeuralState.clone
         self.runner = runner
+        self._driver_lock = RLock()
         self._lock = Lock()
         self.state = None
         self._globals = model.initial_globals.unsqueeze(0).clone()
@@ -217,15 +238,33 @@ class KernelSession:
         )
 
     @contextmanager
-    def _idle(self):
-        if not self._lock.acquire(blocking=False):
-            raise RuntimeError("session is already executing an operation")
+    def _driver_access(self):
+        # A driver may perform many task and session operations on its own
+        # thread. Exclude operations already in flight before it installs
+        # temporary callbacks, and keep exclusivity through its final checks.
+        if not self._driver_lock.acquire(blocking=False):
+            raise RuntimeError("session is executing on another thread")
         try:
+            yield
+        finally:
+            self._driver_lock.release()
+
+    @contextmanager
+    def _operation(self, lock, name):
+        with self._driver_access():
+            if not lock.acquire(blocking=False):
+                raise RuntimeError(f"{name} is already executing an operation")
+            try:
+                yield
+            finally:
+                lock.release()
+
+    @contextmanager
+    def _idle(self):
+        with self._operation(self._lock, "session"):
             if self._identity(self.model) != self.model_sha256:
                 raise ValueError("session model weights or metadata changed")
             yield
-        finally:
-            self._lock.release()
 
     @torch.inference_mode()
     def call(self, entry="main", parameters=(), max_steps=10_000):
@@ -281,8 +320,8 @@ class KernelSession:
                 bits[0] = torch.tensor(_word(value, kind), dtype=torch.float64)
             elif response is not None:
                 raise ValueError("void host import cannot return a value")
-            validate_state(self.model, self.state)
-            state = self.state.clone()
+            self._validate_state(self.model, self.state)
+            state = self._clone_state(self.state)
             self._apply_memory_inputs(state, memory_inputs)
             state = self.model.resume_host(state, bits)
             result = self._run(state, max_steps)
@@ -346,7 +385,7 @@ class KernelSession:
         with self._idle():
             if self.state is None or self.state.control[0, 3].item() in (0, 5):
                 raise RuntimeError("external input requires a completed guest call")
-            validate_state(self.model, self.state)
+            self._validate_state(self.model, self.state)
             state = self.state.clone()
             self._apply_memory_inputs(state, memory_inputs)
             self.state, self._memory = state, state.memory

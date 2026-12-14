@@ -1,0 +1,5440 @@
+{
+  "date": "2026-12-14",
+  "performance": {
+    "reference_commit": "2d690a9dac50e9c70398d4ab53655976ef0759c5",
+    "source_sha256": {
+      "reference": "361ff76569d0f224c6ae9f9f99725f1fe7ce3b82b63a92936263dea708e0ac1a",
+      "candidate": "298d241d26f4ba63206cb3b697e459a8bdce5e6cb28020eee91c251f7fcf51c7"
+    },
+    "bundle_sha256": "ddae1a3126dbfcc2bef23fbd851b012a456b4d7d8b1922e3aa674429bdd9b2b6",
+    "ready_sha256": "3bc9ed702776271edc598b9126a1994f3b2f856bcda46ba5555af55d47a61588",
+    "affinity": [
+      4
+    ],
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "workers": {
+      "reference": {
+        "load_s": 3.337784,
+        "torch": "2.15.0+cu132",
+        "dtype": "torch.float32",
+        "threads": 1,
+        "kernel": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+        "base": "b1e4c2e282f4d3e5f6c9afc12ebb82d7735d354fbe351150840816b146045724",
+        "adapter": "515b2c35a99509d9a6a8403c9b1ef420f4d4385236f8ce85f63bfad1600c7a24"
+      },
+      "candidate": {
+        "load_s": 3.910503,
+        "torch": "2.15.0+cu132",
+        "dtype": "torch.float32",
+        "threads": 1,
+        "kernel": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+        "base": "b1e4c2e282f4d3e5f6c9afc12ebb82d7735d354fbe351150840816b146045724",
+        "adapter": "515b2c35a99509d9a6a8403c9b1ef420f4d4385236f8ce85f63bfad1600c7a24"
+      }
+    },
+    "benchmark_sha256": "df7fcbe7843bd4425a3cc4a481c69c6e462887e338eff5e72d4216535d29dc74",
+    "cross_restore": true,
+    "fresh_cli": {
+      "reference": {
+        "wall_s": 28.305044,
+        "stdout": "Saved.\n",
+        "snapshot_sha256": "be331fcdc5580f022bb00535875fb1a13fe0caf993ff8fd7329665fc86fa8eb6"
+      },
+      "candidate": {
+        "wall_s": 16.368051,
+        "stdout": "Saved.\n",
+        "snapshot_sha256": "be331fcdc5580f022bb00535875fb1a13fe0caf993ff8fd7329665fc86fa8eb6"
+      }
+    },
+    "interval": {
+      "steps": 200000,
+      "repeats": 3,
+      "exact": true,
+      "kernel_sha256": "3a805c1f7354304d59ac81779cffda3452af760944f7fbcbd03a93e09819a93d",
+      "workspace_sha256": "30092547abd48312d788a950e23f92cf65da2f48630b46d92fc6c616dee80188",
+      "benchmark_sha256": "600fd939697afcee3aa9c275b24f1ae94ef85f07ed18da50312505d332bed381",
+      "results": {
+        "reference": {
+          "seconds": [
+            0.523295,
+            0.5178,
+            0.520194
+          ],
+          "median_seconds": 0.520194,
+          "steps_per_second": 384472.275901,
+          "median_paired_speedup": 1.0
+        },
+        "default": {
+          "seconds": [
+            0.18318,
+            0.183039,
+            0.183529
+          ],
+          "median_seconds": 0.18318,
+          "steps_per_second": 1091824.200385,
+          "median_paired_speedup": 2.834388
+        },
+        "no-cache": {
+          "seconds": [
+            0.191627,
+            0.186107,
+            0.187104
+          ],
+          "median_seconds": 0.187104,
+          "steps_per_second": 1068926.119942,
+          "median_paired_speedup": 2.780242
+        },
+        "no-specialize": {
+          "seconds": [
+            0.26249,
+            0.263588,
+            0.26354
+          ],
+          "median_seconds": 0.26354,
+          "steps_per_second": 758898.900684,
+          "median_paired_speedup": 1.973872
+        },
+        "no-fused-checks": {
+          "seconds": [
+            0.183691,
+            0.184849,
+            0.183255
+          ],
+          "median_seconds": 0.183691,
+          "steps_per_second": 1088782.012716,
+          "median_paired_speedup": 2.83863
+        },
+        "no-buffers": {
+          "seconds": [
+            0.192997,
+            0.194491,
+            0.194244
+          ],
+          "median_seconds": 0.194244,
+          "steps_per_second": 1029632.509588,
+          "median_paired_speedup": 2.678041
+        },
+        "no-prune": {
+          "seconds": [
+            2.795244,
+            2.800287,
+            2.797226
+          ],
+          "median_seconds": 2.797226,
+          "steps_per_second": 71499.397557,
+          "median_paired_speedup": 0.185968
+        }
+      }
+    },
+    "summary": {
+      "write": {
+        "pairs": 5,
+        "metric": "turn_s",
+        "target_s": 11,
+        "target_met": true,
+        "turn_s": {
+          "reference": 21.030745,
+          "candidate": 8.544437,
+          "paired_speedup": 2.471263
+        },
+        "guest_s": {
+          "reference": 18.229128,
+          "candidate": 5.76099,
+          "paired_speedup": 3.180778
+        },
+        "decoder_s": {
+          "reference": 2.791582,
+          "candidate": 2.764508,
+          "paired_speedup": 1.008019
+        },
+        "restore_s": {
+          "reference": 1.522704,
+          "candidate": 1.489015,
+          "paired_speedup": 1.025241
+        },
+        "save_s": {
+          "reference": 1.354534,
+          "candidate": 1.046648,
+          "paired_speedup": 1.294163
+        }
+      },
+      "read": {
+        "pairs": 5,
+        "metric": "turn_s",
+        "target_s": 20,
+        "target_met": true,
+        "turn_s": {
+          "reference": 36.918387,
+          "candidate": 12.303234,
+          "paired_speedup": 3.000453
+        },
+        "guest_s": {
+          "reference": 34.884674,
+          "candidate": 10.294724,
+          "paired_speedup": 3.393698
+        },
+        "decoder_s": {
+          "reference": 2.02849,
+          "candidate": 2.012433,
+          "paired_speedup": 1.004516
+        },
+        "restore_s": {
+          "reference": 1.510527,
+          "candidate": 1.496154,
+          "paired_speedup": 1.015485
+        },
+        "save_s": {
+          "reference": 1.348611,
+          "candidate": 1.299315,
+          "paired_speedup": 1.03794
+        }
+      },
+      "arithmetic": {
+        "pairs": 5,
+        "metric": "guest_s",
+        "target_s": 22,
+        "target_met": true,
+        "turn_s": {
+          "reference": 36.366945,
+          "candidate": 13.477561,
+          "paired_speedup": 2.709668
+        },
+        "guest_s": {
+          "reference": 33.8921,
+          "candidate": 11.006141,
+          "paired_speedup": 3.092044
+        },
+        "decoder_s": {
+          "reference": 2.474265,
+          "candidate": 2.449871,
+          "paired_speedup": 1.009409
+        },
+        "restore_s": {
+          "reference": 1.521598,
+          "candidate": 1.479765,
+          "paired_speedup": 1.02218
+        },
+        "save_s": {
+          "reference": 1.350743,
+          "candidate": 1.307123,
+          "paired_speedup": 1.037538
+        }
+      }
+    },
+    "pairs": [
+      {
+        "index": 0,
+        "kind": "write",
+        "prompt": "Save 63685 in /tmp/orbit",
+        "order": [
+          "reference",
+          "candidate"
+        ],
+        "reference": {
+          "turn_s": 20.98989,
+          "guest_s": 18.202561,
+          "decoder_s": 2.786678,
+          "restore_s": 1.540606,
+          "save_s": 1.354255,
+          "prelude_s": 0.0,
+          "peak_rss_kib": 1767476
+        },
+        "candidate": {
+          "turn_s": 8.544437,
+          "guest_s": 5.779313,
+          "decoder_s": 2.764508,
+          "restore_s": 1.487603,
+          "save_s": 1.035226,
+          "prelude_s": 0.0,
+          "peak_rss_kib": 1761944
+        },
+        "matched": {
+          "answer": "Saved.",
+          "initial": "1f13547d8a70ae74e1cabc3ecab0fdb22d9768b0543b93ddd7583d3cbe27ed8c",
+          "final": "0db824642a475c7781e01a36ea70a28952afe8f691eb381a5600043df8712ca9",
+          "boundaries": "a7f5af535b0aa89568b94949bc9c267cd4372225749e83effdc13cdecf89722b",
+          "command": "echo 63685 > /tmp/orbit",
+          "text": "",
+          "status": "console",
+          "steps": 4952146,
+          "host_calls": 53,
+          "stdout_hex": "6563686f203633363835203e202f746d702f6f726269740d0a6e657572616c2d6c696e75782320"
+        }
+      },
+      {
+        "index": 0,
+        "kind": "read",
+        "prompt": "Tell me the contents of /tmp/orbit",
+        "order": [
+          "candidate",
+          "reference"
+        ],
+        "reference": {
+          "turn_s": 36.781619,
+          "guest_s": 34.767659,
+          "decoder_s": 2.013377,
+          "restore_s": 1.553715,
+          "save_s": 1.348611,
+          "prelude_s": 0.0,
+          "peak_rss_kib": 1772800
+        },
+        "candidate": {
+          "turn_s": 12.302033,
+          "guest_s": 10.294724,
+          "decoder_s": 2.00673,
+          "restore_s": 1.496154,
+          "save_s": 1.299315,
+          "prelude_s": 0.0,
+          "peak_rss_kib": 1773072
+        },
+        "matched": {
+          "answer": "63685",
+          "initial": "0db824642a475c7781e01a36ea70a28952afe8f691eb381a5600043df8712ca9",
+          "final": "a308b8b3a27e9a24db30d46d089de82a39e3f4995964db2685908f227e4eef74",
+          "boundaries": "ff008c32f8d7a35d67d5132574203b947f14ed2e7b534dde6c7b44174c2d297c",
+          "command": "cat /tmp/orbit",
+          "text": "63685",
+          "status": "console",
+          "steps": 8891228,
+          "host_calls": 120,
+          "stdout_hex": "1b5b366e636174202f746d702f6f726269740d0a36333638350d0a6e657572616c2d6c696e75782320"
+        }
+      },
+      {
+        "index": 0,
+        "kind": "arithmetic",
+        "prompt": "Use the shell to add 19 and 23.",
+        "order": [
+          "reference",
+          "candidate"
+        ],
+        "reference": {
+          "turn_s": 36.153865,
+          "guest_s": 33.692999,
+          "decoder_s": 2.460286,
+          "restore_s": 1.52882,
+          "save_s": 1.348589,
+          "prelude_s": 0.245956,
+          "peak_rss_kib": 1772816
+        },
+        "candidate": {
+          "turn_s": 13.528241,
+          "guest_s": 11.082258,
+          "decoder_s": 2.445357,
+          "restore_s": 1.513673,
+          "save_s": 1.307123,
+          "prelude_s": 0.238479,
+          "peak_rss_kib": 1778352
+        },
+        "matched": {
+          "answer": "42",
+          "initial": "1f13547d8a70ae74e1cabc3ecab0fdb22d9768b0543b93ddd7583d3cbe27ed8c",
+          "final": "4c026faa2ac957c03c313d5f67188a01e76cc017f55cc0733a7430c563ec581f",
+          "boundaries": "284445408b6375962273dce02830ea70e133c05bda209bea5b71e8f52c73f618",
+          "command": "expr 19 + 23",
+          "text": "42",
+          "status": "console",
+          "steps": 10724924,
+          "host_calls": 63,
+          "stdout_hex": "65787072203139202b2032330d0a34320d0a6e657572616c2d6c696e75782320"
+        }
+      },
+      {
+        "index": 1,
+        "kind": "write",
+        "prompt": "Save 67696 in /tmp/orbit",
+        "order": [
+          "candidate",
+          "reference"
+        ],
+        "reference": {
+          "turn_s": 21.030745,
+          "guest_s": 18.229128,
+          "decoder_s": 2.800995,
+          "restore_s": 1.5266,
+          "save_s": 1.358384,
+          "prelude_s": 0.0,
+          "peak_rss_kib": 1772816
+        },
+        "candidate": {
+          "turn_s": 8.48549,
+          "guest_s": 5.73101,
+          "decoder_s": 2.753866,
+          "restore_s": 1.489015,
+          "save_s": 1.054255,
+          "prelude_s": 0.0,
+          "peak_rss_kib": 1778352
+        },
+        "matched": {
+          "answer": "Saved.",
+          "initial": "1f13547d8a70ae74e1cabc3ecab0fdb22d9768b0543b93ddd7583d3cbe27ed8c",
+          "final": "214b7e81a357c863d0ca3a015c20b55f2ed3b3c01d8616429304160a41bec556",
+          "boundaries": "f19b5745390e3d17ef945ceef7064692b1401d7cd0e368776e44445a4af9c8ef",
+          "command": "echo 67696 > /tmp/orbit",
+          "text": "",
+          "status": "console",
+          "steps": 4952146,
+          "host_calls": 53,
+          "stdout_hex": "6563686f203637363936203e202f746d702f6f726269740d0a6e657572616c2d6c696e75782320"
+        }
+      },
+      {
+        "index": 1,
+        "kind": "read",
+        "prompt": "Tell me the contents of /tmp/orbit",
+        "order": [
+          "reference",
+          "candidate"
+        ],
+        "reference": {
+          "turn_s": 37.017446,
+          "guest_s": 34.98835,
+          "decoder_s": 2.02849,
+          "restore_s": 1.511332,
+          "save_s": 1.347415,
+          "prelude_s": 0.0,
+          "peak_rss_kib": 1784616
+        },
+        "candidate": {
+          "turn_s": 12.303234,
+          "guest_s": 10.283265,
+          "decoder_s": 2.019371,
+          "restore_s": 1.528132,
+          "save_s": 1.300767,
+          "prelude_s": 0.0,
+          "peak_rss_kib": 1778352
+        },
+        "matched": {
+          "answer": "67696",
+          "initial": "214b7e81a357c863d0ca3a015c20b55f2ed3b3c01d8616429304160a41bec556",
+          "final": "fd7bd42e5dfc24ccca0447ae6d65dd11fb4fcb8ac3a4807d59025c404c41db8c",
+          "boundaries": "1f011104980354ebec46eab91fe883b060e8ddcde07f54e1364391edd8787384",
+          "command": "cat /tmp/orbit",
+          "text": "67696",
+          "status": "console",
+          "steps": 8891228,
+          "host_calls": 120,
+          "stdout_hex": "1b5b366e636174202f746d702f6f726269740d0a36373639360d0a6e657572616c2d6c696e75782320"
+        }
+      },
+      {
+        "index": 1,
+        "kind": "arithmetic",
+        "prompt": "Use the shell to add 19 and 23.",
+        "order": [
+          "candidate",
+          "reference"
+        ],
+        "reference": {
+          "turn_s": 36.529342,
+          "guest_s": 34.034685,
+          "decoder_s": 2.494072,
+          "restore_s": 1.507991,
+          "save_s": 1.357263,
+          "prelude_s": 0.24524,
+          "peak_rss_kib": 1784616
+        },
+        "candidate": {
+          "turn_s": 13.477561,
+          "guest_s": 11.006141,
+          "decoder_s": 2.470824,
+          "restore_s": 1.477379,
+          "save_s": 1.308157,
+          "prelude_s": 0.242808,
+          "peak_rss_kib": 1783680
+        },
+        "matched": {
+          "answer": "42",
+          "initial": "1f13547d8a70ae74e1cabc3ecab0fdb22d9768b0543b93ddd7583d3cbe27ed8c",
+          "final": "4c026faa2ac957c03c313d5f67188a01e76cc017f55cc0733a7430c563ec581f",
+          "boundaries": "284445408b6375962273dce02830ea70e133c05bda209bea5b71e8f52c73f618",
+          "command": "expr 19 + 23",
+          "text": "42",
+          "status": "console",
+          "steps": 10724924,
+          "host_calls": 63,
+          "stdout_hex": "65787072203139202b2032330d0a34320d0a6e657572616c2d6c696e75782320"
+        }
+      },
+      {
+        "index": 2,
+        "kind": "write",
+        "prompt": "Save 31849 in /tmp/orbit",
+        "order": [
+          "reference",
+          "candidate"
+        ],
+        "reference": {
+          "turn_s": 21.142138,
+          "guest_s": 18.339765,
+          "decoder_s": 2.801771,
+          "restore_s": 1.522704,
+          "save_s": 1.364975,
+          "prelude_s": 0.0,
+          "peak_rss_kib": 1784616
+        },
+        "candidate": {
+          "turn_s": 8.595458,
+          "guest_s": 5.807779,
+          "decoder_s": 2.787081,
+          "restore_s": 1.497273,
+          "save_s": 1.079421,
+          "prelude_s": 0.0,
+          "peak_rss_kib": 1783680
+        },
+        "matched": {
+          "answer": "Saved.",
+          "initial": "1f13547d8a70ae74e1cabc3ecab0fdb22d9768b0543b93ddd7583d3cbe27ed8c",
+          "final": "5ac77bcfb80a7e3b170907f835b30322b314efc07d57c80fe218a7330b261431",
+          "boundaries": "5d433ced53f4bc56d9dc2b07e302dd061fc6a0cd1cf3cf3dfe60667f3aef7a8a",
+          "command": "echo 31849 > /tmp/orbit",
+          "text": "",
+          "status": "console",
+          "steps": 4952146,
+          "host_calls": 53,
+          "stdout_hex": "6563686f203331383439203e202f746d702f6f726269740d0a6e657572616c2d6c696e75782320"
+        }
+      },
+      {
+        "index": 2,
+        "kind": "read",
+        "prompt": "Tell me the contents of /tmp/orbit",
+        "order": [
+          "candidate",
+          "reference"
+        ],
+        "reference": {
+          "turn_s": 36.918387,
+          "guest_s": 34.884674,
+          "decoder_s": 2.033124,
+          "restore_s": 1.507888,
+          "save_s": 1.347202,
+          "prelude_s": 0.0,
+          "peak_rss_kib": 1784616
+        },
+        "candidate": {
+          "turn_s": 12.373137,
+          "guest_s": 10.362481,
+          "decoder_s": 2.009959,
+          "restore_s": 1.50411,
+          "save_s": 1.337799,
+          "prelude_s": 0.0,
+          "peak_rss_kib": 1783680
+        },
+        "matched": {
+          "answer": "31849",
+          "initial": "5ac77bcfb80a7e3b170907f835b30322b314efc07d57c80fe218a7330b261431",
+          "final": "a6a5831da03977028511e94a26e1a4151eee521b4c34fea1f7f01004d18ff552",
+          "boundaries": "40d9333f4567f1de5fb81e0706771ad2f2b98afc52b1f6c3e958b39bd8414b59",
+          "command": "cat /tmp/orbit",
+          "text": "31849",
+          "status": "console",
+          "steps": 8891228,
+          "host_calls": 120,
+          "stdout_hex": "1b5b366e636174202f746d702f6f726269740d0a33313834390d0a6e657572616c2d6c696e75782320"
+        }
+      },
+      {
+        "index": 2,
+        "kind": "arithmetic",
+        "prompt": "Use the shell to add 19 and 23.",
+        "order": [
+          "reference",
+          "candidate"
+        ],
+        "reference": {
+          "turn_s": 36.194901,
+          "guest_s": 33.746103,
+          "decoder_s": 2.448209,
+          "restore_s": 1.544471,
+          "save_s": 1.349778,
+          "prelude_s": 0.243587,
+          "peak_rss_kib": 1784616
+        },
+        "candidate": {
+          "turn_s": 13.480846,
+          "guest_s": 11.03036,
+          "decoder_s": 2.449871,
+          "restore_s": 1.498322,
+          "save_s": 1.315202,
+          "prelude_s": 0.244276,
+          "peak_rss_kib": 1783680
+        },
+        "matched": {
+          "answer": "42",
+          "initial": "1f13547d8a70ae74e1cabc3ecab0fdb22d9768b0543b93ddd7583d3cbe27ed8c",
+          "final": "4c026faa2ac957c03c313d5f67188a01e76cc017f55cc0733a7430c563ec581f",
+          "boundaries": "284445408b6375962273dce02830ea70e133c05bda209bea5b71e8f52c73f618",
+          "command": "expr 19 + 23",
+          "text": "42",
+          "status": "console",
+          "steps": 10724924,
+          "host_calls": 63,
+          "stdout_hex": "65787072203139202b2032330d0a34320d0a6e657572616c2d6c696e75782320"
+        }
+      },
+      {
+        "index": 3,
+        "kind": "write",
+        "prompt": "Save 57412 in /tmp/orbit",
+        "order": [
+          "candidate",
+          "reference"
+        ],
+        "reference": {
+          "turn_s": 20.993364,
+          "guest_s": 18.215963,
+          "decoder_s": 2.77682,
+          "restore_s": 1.514822,
+          "save_s": 1.354534,
+          "prelude_s": 0.0,
+          "peak_rss_kib": 1784616
+        },
+        "candidate": {
+          "turn_s": 8.475964,
+          "guest_s": 5.725732,
+          "decoder_s": 2.749631,
+          "restore_s": 1.503537,
+          "save_s": 1.046648,
+          "prelude_s": 0.0,
+          "peak_rss_kib": 1783680
+        },
+        "matched": {
+          "answer": "Saved.",
+          "initial": "1f13547d8a70ae74e1cabc3ecab0fdb22d9768b0543b93ddd7583d3cbe27ed8c",
+          "final": "46d159e4bd612bcf74f0f68a734e45b005e4dbb0a2e289a47a2cf7e430f57c0e",
+          "boundaries": "3d7a34a59b6654a79b54636602feac5dae1e44cf63201478fee8d630c7fe8436",
+          "command": "echo 57412 > /tmp/orbit",
+          "text": "",
+          "status": "console",
+          "steps": 4952146,
+          "host_calls": 53,
+          "stdout_hex": "6563686f203537343132203e202f746d702f6f726269740d0a6e657572616c2d6c696e75782320"
+        }
+      },
+      {
+        "index": 3,
+        "kind": "read",
+        "prompt": "Tell me the contents of /tmp/orbit",
+        "order": [
+          "reference",
+          "candidate"
+        ],
+        "reference": {
+          "turn_s": 36.83249,
+          "guest_s": 34.828246,
+          "decoder_s": 2.003622,
+          "restore_s": 1.501991,
+          "save_s": 1.350333,
+          "prelude_s": 0.0,
+          "peak_rss_kib": 1784616
+        },
+        "candidate": {
+          "turn_s": 12.275643,
+          "guest_s": 10.262624,
+          "decoder_s": 2.012433,
+          "restore_s": 1.479088,
+          "save_s": 1.292243,
+          "prelude_s": 0.0,
+          "peak_rss_kib": 1783680
+        },
+        "matched": {
+          "answer": "57412",
+          "initial": "46d159e4bd612bcf74f0f68a734e45b005e4dbb0a2e289a47a2cf7e430f57c0e",
+          "final": "e7b9f6da5f30d7613949603b2e6aa050cefeeae6db3a87f8db819a100accb131",
+          "boundaries": "e739fc77475458425dd2fad9f25dfd04ba73ea0be31afe5b83c2dd6965f6e626",
+          "command": "cat /tmp/orbit",
+          "text": "57412",
+          "status": "console",
+          "steps": 8891228,
+          "host_calls": 120,
+          "stdout_hex": "1b5b366e636174202f746d702f6f726269740d0a35373431320d0a6e657572616c2d6c696e75782320"
+        }
+      },
+      {
+        "index": 3,
+        "kind": "arithmetic",
+        "prompt": "Use the shell to add 19 and 23.",
+        "order": [
+          "candidate",
+          "reference"
+        ],
+        "reference": {
+          "turn_s": 36.366945,
+          "guest_s": 33.8921,
+          "decoder_s": 2.474265,
+          "restore_s": 1.521598,
+          "save_s": 1.350743,
+          "prelude_s": 0.240636,
+          "peak_rss_kib": 1784616
+        },
+        "candidate": {
+          "turn_s": 13.385548,
+          "guest_s": 10.940425,
+          "decoder_s": 2.444544,
+          "restore_s": 1.479765,
+          "save_s": 1.287281,
+          "prelude_s": 0.236158,
+          "peak_rss_kib": 1783680
+        },
+        "matched": {
+          "answer": "42",
+          "initial": "1f13547d8a70ae74e1cabc3ecab0fdb22d9768b0543b93ddd7583d3cbe27ed8c",
+          "final": "4c026faa2ac957c03c313d5f67188a01e76cc017f55cc0733a7430c563ec581f",
+          "boundaries": "284445408b6375962273dce02830ea70e133c05bda209bea5b71e8f52c73f618",
+          "command": "expr 19 + 23",
+          "text": "42",
+          "status": "console",
+          "steps": 10724924,
+          "host_calls": 63,
+          "stdout_hex": "65787072203139202b2032330d0a34320d0a6e657572616c2d6c696e75782320"
+        }
+      },
+      {
+        "index": 4,
+        "kind": "write",
+        "prompt": "Save 91730 in /tmp/orbit",
+        "order": [
+          "reference",
+          "candidate"
+        ],
+        "reference": {
+          "turn_s": 21.116588,
+          "guest_s": 18.324428,
+          "decoder_s": 2.791582,
+          "restore_s": 1.521517,
+          "save_s": 1.349551,
+          "prelude_s": 0.0,
+          "peak_rss_kib": 1784616
+        },
+        "candidate": {
+          "turn_s": 8.544856,
+          "guest_s": 5.76099,
+          "decoder_s": 2.783267,
+          "restore_s": 1.472582,
+          "save_s": 1.0403,
+          "prelude_s": 0.0,
+          "peak_rss_kib": 1783680
+        },
+        "matched": {
+          "answer": "Saved.",
+          "initial": "1f13547d8a70ae74e1cabc3ecab0fdb22d9768b0543b93ddd7583d3cbe27ed8c",
+          "final": "3126fd0680e03e49b93dc77feba5e40e08ba37bf7f7772da5487885c9f770457",
+          "boundaries": "6898a55dfd044ff2c4bf0fb4875812b58db05089238abcf5f6b8136983ba948f",
+          "command": "echo 91730 > /tmp/orbit",
+          "text": "",
+          "status": "console",
+          "steps": 4952146,
+          "host_calls": 53,
+          "stdout_hex": "6563686f203931373330203e202f746d702f6f726269740d0a6e657572616c2d6c696e75782320"
+        }
+      },
+      {
+        "index": 4,
+        "kind": "read",
+        "prompt": "Tell me the contents of /tmp/orbit",
+        "order": [
+          "candidate",
+          "reference"
+        ],
+        "reference": {
+          "turn_s": 37.08206,
+          "guest_s": 35.039675,
+          "decoder_s": 2.041796,
+          "restore_s": 1.510527,
+          "save_s": 1.35707,
+          "prelude_s": 0.0,
+          "peak_rss_kib": 1784616
+        },
+        "candidate": {
+          "turn_s": 12.325561,
+          "guest_s": 10.303888,
+          "decoder_s": 2.021062,
+          "restore_s": 1.479006,
+          "save_s": 1.291314,
+          "prelude_s": 0.0,
+          "peak_rss_kib": 1783680
+        },
+        "matched": {
+          "answer": "91730",
+          "initial": "3126fd0680e03e49b93dc77feba5e40e08ba37bf7f7772da5487885c9f770457",
+          "final": "e3c6ee23ca786cc225549ef2395d347d5b271b554fc5588ac58eb82ec4b56ce2",
+          "boundaries": "869ad1fa701bf3065f1222f60787b14f92cb762c4a9cc8ddf1c3ab1b1615d46a",
+          "command": "cat /tmp/orbit",
+          "text": "91730",
+          "status": "console",
+          "steps": 8891228,
+          "host_calls": 120,
+          "stdout_hex": "1b5b366e636174202f746d702f6f726269740d0a39313733300d0a6e657572616c2d6c696e75782320"
+        }
+      },
+      {
+        "index": 4,
+        "kind": "arithmetic",
+        "prompt": "Use the shell to add 19 and 23.",
+        "order": [
+          "reference",
+          "candidate"
+        ],
+        "reference": {
+          "turn_s": 36.483609,
+          "guest_s": 33.986974,
+          "decoder_s": 2.496056,
+          "restore_s": 1.501816,
+          "save_s": 1.355891,
+          "prelude_s": 0.242439,
+          "peak_rss_kib": 1784616
+        },
+        "candidate": {
+          "turn_s": 13.464236,
+          "guest_s": 10.991749,
+          "decoder_s": 2.471902,
+          "restore_s": 1.469228,
+          "save_s": 1.283632,
+          "prelude_s": 0.238077,
+          "peak_rss_kib": 1783680
+        },
+        "matched": {
+          "answer": "42",
+          "initial": "1f13547d8a70ae74e1cabc3ecab0fdb22d9768b0543b93ddd7583d3cbe27ed8c",
+          "final": "4c026faa2ac957c03c313d5f67188a01e76cc017f55cc0733a7430c563ec581f",
+          "boundaries": "284445408b6375962273dce02830ea70e133c05bda209bea5b71e8f52c73f618",
+          "command": "expr 19 + 23",
+          "text": "42",
+          "status": "console",
+          "steps": 10724924,
+          "host_calls": 63,
+          "stdout_hex": "65787072203139202b2032330d0a34320d0a6e657572616c2d6c696e75782320"
+        }
+      }
+    ],
+    "boot": {
+      "model_sha256": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+      "guest_transitions": 218361428,
+      "host_calls": 840,
+      "parked_tasks": 19,
+      "status": "console",
+      "boot_sha256": "85c5fcc832d88442ea8d98f9ff12824d67105ba0cfd8551092c1e766531bc2ab",
+      "tensors": 82,
+      "elements": 18397348,
+      "agrees_with_goal009_prompt": true,
+      "target_s": 300,
+      "target_met": true,
+      "paired_speedup": 2.953341,
+      "console_sha256": "943a7083867815c06da2b8b354d04c5c2146cc46bed5e08b73d761e44a1cca0b",
+      "reference": {
+        "driver_s": 640.112912,
+        "peak_rss_kib": 877356
+      },
+      "candidate": {
+        "driver_s": 216.741969,
+        "peak_rss_kib": 909904
+      }
+    },
+    "prior_to_session_lock": {
+      "source_sha256": "ec09fcf7356763f83352155c2649269496c8b5418ad6b87ee65245c92ad6a843",
+      "summary": {
+        "write": {
+          "pairs": 5,
+          "metric": "turn_s",
+          "target_s": 11,
+          "target_met": true,
+          "turn_s": {
+            "reference": 20.947985,
+            "candidate": 8.573751,
+            "paired_speedup": 2.446386
+          },
+          "guest_s": {
+            "reference": 18.17969,
+            "candidate": 5.792774,
+            "paired_speedup": 3.129729
+          },
+          "decoder_s": {
+            "reference": 2.777711,
+            "candidate": 2.765754,
+            "paired_speedup": 1.000333
+          },
+          "restore_s": {
+            "reference": 1.531329,
+            "candidate": 1.535847,
+            "paired_speedup": 1.004869
+          },
+          "save_s": {
+            "reference": 1.348379,
+            "candidate": 1.27158,
+            "paired_speedup": 1.064156
+          }
+        },
+        "read": {
+          "pairs": 5,
+          "metric": "turn_s",
+          "target_s": 20,
+          "target_met": true,
+          "turn_s": {
+            "reference": 36.774429,
+            "candidate": 12.273007,
+            "paired_speedup": 2.987077
+          },
+          "guest_s": {
+            "reference": 34.771091,
+            "candidate": 10.27362,
+            "paired_speedup": 3.377616
+          },
+          "decoder_s": {
+            "reference": 2.013946,
+            "candidate": 2.010856,
+            "paired_speedup": 1.0013
+          },
+          "restore_s": {
+            "reference": 1.538062,
+            "candidate": 1.530929,
+            "paired_speedup": 1.005843
+          },
+          "save_s": {
+            "reference": 1.348258,
+            "candidate": 1.273962,
+            "paired_speedup": 1.054115
+          }
+        },
+        "arithmetic": {
+          "pairs": 5,
+          "metric": "guest_s",
+          "target_s": 22,
+          "target_met": true,
+          "turn_s": {
+            "reference": 36.309743,
+            "candidate": 13.46603,
+            "paired_speedup": 2.689128
+          },
+          "guest_s": {
+            "reference": 33.827974,
+            "candidate": 11.014937,
+            "paired_speedup": 3.063381
+          },
+          "decoder_s": {
+            "reference": 2.458586,
+            "candidate": 2.44913,
+            "paired_speedup": 1.003861
+          },
+          "restore_s": {
+            "reference": 1.532104,
+            "candidate": 1.53601,
+            "paired_speedup": 1.010223
+          },
+          "save_s": {
+            "reference": 1.36138,
+            "candidate": 1.263775,
+            "paired_speedup": 1.077233
+          }
+        }
+      },
+      "boot": {
+        "model_sha256": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+        "guest_transitions": 218361428,
+        "host_calls": 840,
+        "parked_tasks": 19,
+        "status": "console",
+        "boot_sha256": "85c5fcc832d88442ea8d98f9ff12824d67105ba0cfd8551092c1e766531bc2ab",
+        "tensors": 82,
+        "elements": 18397348,
+        "agrees_with_goal009_prompt": true,
+        "target_s": 300,
+        "target_met": true,
+        "paired_speedup": 2.93047,
+        "console_sha256": "943a7083867815c06da2b8b354d04c5c2146cc46bed5e08b73d761e44a1cca0b",
+        "reference": {
+          "driver_s": 640.689469,
+          "peak_rss_kib": 865844
+        },
+        "candidate": {
+          "driver_s": 218.630281,
+          "peak_rss_kib": 910196
+        }
+      },
+      "identical_turns": 15
+    }
+  },
+  "checks": {
+    "shutdown": {
+      "status": "shutdown_verified",
+      "kernel_sha256": "feeb0670470be3362e9643f74dfcb6eb8236a6f0925fa12347afd1f659db63ca",
+      "model_sha256": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+      "host_calls": 1544,
+      "oracle_host_calls": 1544,
+      "guest_transitions_at_last_import": 284026934,
+      "transition_counts_checked": 1544,
+      "switches": 244,
+      "fresh_entries": 31,
+      "resumed_calls": 213,
+      "maximum_parked_contexts": 20,
+      "parked_tasks": 0,
+      "stdin_bytes_read": 152,
+      "stdin_read_sha256": "e5ac1e176fe1e74b7d4e78b3ff42a1abdb0dadbd8a33ca962a1e4565186c7c7a",
+      "stdout_bytes": 3375,
+      "stdout_sha256": "be75be3da819ae8d0b4012e7040653bad8e1a9f434a7ee3acd3fe25b79b5a6bd",
+      "memory_hashes_checked": 3090,
+      "full_global_sets_checked": 3090,
+      "last_ram_sha256": "bf2936ebcf0d0d7a4a2c3603e60e25069f5b0970dfe39d1f0b062d9d3f9fd576",
+      "exit_result": {
+        "code": 0,
+        "kind": "halt",
+        "reason": "halt"
+      },
+      "events_sha256": "f2ceecf64c7142ca66df3884cabe8f1dbc419f640f164914f5b85b71591204f0",
+      "provenance_sha256": "897572c6569b21051437c0117bf229d315e2d0881d0f03e36471f1998c390d27",
+      "final_memory_image_present": true,
+      "transitions_sha256": "e91e8be7a08ae3aae327f4b69f0fb423c752ae25ac5fd67f3419066a73cef31e",
+      "boundaries_sha256": "3e9fbaef1fa35b80f4b10dc9e0037ecd61cc007d8b9a0b115e3398216fb95964"
+    },
+    "exit_state_matches_goal008": {
+      "elements": 4906778,
+      "tensors": 6
+    },
+    "sampled": {
+      "status": "bounded_states_verified",
+      "model_sha256": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+      "guest_transitions": 16000,
+      "initializer_transitions": 13,
+      "dense_entry_transitions": 256,
+      "sample_interval": 512,
+      "guest_steps_checked": 301,
+      "full_state_comparisons": 306,
+      "imports": [
+        {
+          "guest_step": 15054,
+          "name": "args_sizes_get"
+        },
+        {
+          "guest_step": 15073,
+          "name": "args_get"
+        }
+      ],
+      "sampled_max_depth": 9,
+      "sampled_max_operands": 5,
+      "sampled_max_live_locals": 109,
+      "ram_bytes_per_comparison": 16777216,
+      "final_ram_sha256": "b31b0d2cde83c299ed798b3b9ea43bddade1a74fe6bddba52bb68e78cfd2fa2f",
+      "final_control": [
+        694710.0,
+        2.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "schema": "neural-vm.kernel-state-audit.v1",
+      "kernel_sha256": "feeb0670470be3362e9643f74dfcb6eb8236a6f0925fa12347afd1f659db63ca",
+      "checkpoint_sha256": "3a805c1f7354304d59ac81779cffda3452af760944f7fbcbd03a93e09819a93d",
+      "recording_sha256": "b0043e986384818a71276126952c13609906bb74af33166aede7c30b37d62181",
+      "matching_session_sha256": "e741aadafb60b2bbd68ec29abdd7073ebe10ea2f2e4e17920e76eb5785f4a6f0"
+    },
+    "alternating": {
+      "rounds": 2,
+      "inputs": {
+        "A.pt": "24b172d023ec742ba24bbdc503bb3cd8a73442b50037469ba4dd3bcf21adb652",
+        "B.pt": "fb9b51f06052200b2a150f6b8351212424579a7aa7b51af1c8b0609e0cede343"
+      },
+      "matched": {
+        "A.pt": {
+          "initial": "0db824642a475c7781e01a36ea70a28952afe8f691eb381a5600043df8712ca9",
+          "final": "a308b8b3a27e9a24db30d46d089de82a39e3f4995964db2685908f227e4eef74",
+          "steps": 8891228,
+          "text": "63685",
+          "status": "console",
+          "stdout": "1b5b366e636174202f746d702f6f726269740d0a36333638350d0a6e657572616c2d6c696e75782320",
+          "imports": 120
+        },
+        "B.pt": {
+          "initial": "214b7e81a357c863d0ca3a015c20b55f2ed3b3c01d8616429304160a41bec556",
+          "final": "fd7bd42e5dfc24ccca0447ae6d65dd11fb4fcb8ac3a4807d59025c404c41db8c",
+          "steps": 8891228,
+          "text": "67696",
+          "status": "console",
+          "stdout": "1b5b366e636174202f746d702f6f726269740d0a36373639360d0a6e657572616c2d6c696e75782320",
+          "imports": 120
+        }
+      },
+      "seconds_ABAB": {
+        "default": [
+          10.291543,
+          10.114369,
+          10.252285,
+          10.170044
+        ],
+        "no-buffers": [
+          12.722102,
+          12.801504,
+          12.843933,
+          12.833955
+        ],
+        "no-cache": [
+          10.480652,
+          10.472289,
+          10.600359,
+          10.57922
+        ],
+        "no-fused-checks": [
+          17.034085,
+          17.010439,
+          16.999394,
+          16.958168
+        ],
+        "no-specialize": [
+          13.396471,
+          13.507422,
+          13.485535,
+          13.520563
+        ]
+      },
+      "rss_kib": [
+        1126560,
+        1126560,
+        1163952,
+        1163952,
+        1163952,
+        1163952,
+        1163952,
+        1163952,
+        1163952,
+        1163952,
+        1163952,
+        1163952,
+        1163952,
+        1163952,
+        1163952,
+        1163952,
+        1163952,
+        1163952,
+        1163952,
+        1163952
+      ],
+      "source": "prior_to_session_lock"
+    },
+    "forced_original": {
+      "forced_frame": "linux\npwd",
+      "fresh": {
+        "kernel": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+        "steps": 2870723,
+        "imports": 32,
+        "stdout_hex": "7077640d0a2f726f6f740d0a6e657572616c2d6c696e75782320",
+        "text": "/root",
+        "state_sha256": "853711d5a5968e36f2cff2e3a67c2a628f4ebf0af6d4e66c9745a7a4236bb6f7",
+        "restore_seconds": 1.648333,
+        "command_seconds": 4.104031
+      },
+      "trained": {
+        "kernel": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+        "steps": 2870723,
+        "imports": 32,
+        "stdout_hex": "7077640d0a2f726f6f740d0a6e657572616c2d6c696e75782320",
+        "text": "/root",
+        "state_sha256": "853711d5a5968e36f2cff2e3a67c2a628f4ebf0af6d4e66c9745a7a4236bb6f7",
+        "restore_seconds": 1.623727,
+        "command_seconds": 3.876469
+      },
+      "bundle_sha256": "ddae1a3126dbfcc2bef23fbd851b012a456b4d7d8b1922e3aa674429bdd9b2b6",
+      "ready_sha256": "3bc9ed702776271edc598b9126a1994f3b2f856bcda46ba5555af55d47a61588",
+      "peak_rss_kib": 1751128
+    },
+    "original7": {
+      "bundle_sha256": "ddae1a3126dbfcc2bef23fbd851b012a456b4d7d8b1922e3aa674429bdd9b2b6",
+      "ready_sha256": "3bc9ed702776271edc598b9126a1994f3b2f856bcda46ba5555af55d47a61588",
+      "device": "cpu",
+      "load_seconds": 4.25981,
+      "vm_after": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+      "base_unchanged": true,
+      "prompts": 7,
+      "passed": 7,
+      "expected": 7,
+      "turns": [
+        {
+          "name": "write_A",
+          "prompt": "Save 65617 in /tmp/orbit",
+          "prior_messages": 0,
+          "expected": "Saved.",
+          "answer": "Saved.",
+          "seconds": 10.08115,
+          "calls": [
+            {
+              "command": "echo 65617 > /tmp/orbit",
+              "result": {
+                "text": "",
+                "status": "console",
+                "steps": 4952146,
+                "seconds": 6.705823,
+                "host_calls": 53,
+                "stdout_hex": "6563686f203635363137203e202f746d702f6f726269740d0a6e657572616c2d6c696e75782320"
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "name": "follow_up",
+          "prompt": "Read it back.",
+          "prior_messages": 4,
+          "expected": "65617",
+          "answer": "65617",
+          "seconds": 15.779746,
+          "calls": [
+            {
+              "command": "cat /tmp/orbit",
+              "result": {
+                "text": "65617",
+                "status": "console",
+                "steps": 8891228,
+                "seconds": 11.865981,
+                "host_calls": 120,
+                "stdout_hex": "1b5b366e636174202f746d702f6f726269740d0a36353631370d0a6e657572616c2d6c696e75782320"
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "name": "write_B",
+          "prompt": "Save 28364 in /tmp/orbit",
+          "prior_messages": 0,
+          "expected": "Saved.",
+          "answer": "Saved.",
+          "seconds": 10.104116,
+          "calls": [
+            {
+              "command": "echo 28364 > /tmp/orbit",
+              "result": {
+                "text": "",
+                "status": "console",
+                "steps": 4952146,
+                "seconds": 6.690455,
+                "host_calls": 53,
+                "stdout_hex": "6563686f203238333634203e202f746d702f6f726269740d0a6e657572616c2d6c696e75782320"
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "name": "blind_A",
+          "prompt": "Tell me the contents of /tmp/orbit",
+          "prior_messages": 0,
+          "expected": "65617",
+          "answer": "65617",
+          "seconds": 14.488922,
+          "calls": [
+            {
+              "command": "cat /tmp/orbit",
+              "result": {
+                "text": "65617",
+                "status": "console",
+                "steps": 8891228,
+                "seconds": 11.914175,
+                "host_calls": 120,
+                "stdout_hex": "1b5b366e636174202f746d702f6f726269740d0a36353631370d0a6e657572616c2d6c696e75782320"
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "name": "blind_B",
+          "prompt": "Tell me the contents of /tmp/orbit",
+          "prior_messages": 0,
+          "expected": "28364",
+          "answer": "28364",
+          "seconds": 14.263138,
+          "calls": [
+            {
+              "command": "cat /tmp/orbit",
+              "result": {
+                "text": "28364",
+                "status": "console",
+                "steps": 8891228,
+                "seconds": 11.783625,
+                "host_calls": 120,
+                "stdout_hex": "1b5b366e636174202f746d702f6f726269740d0a32383336340d0a6e657572616c2d6c696e75782320"
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "name": "missing",
+          "prompt": "Tell me the contents of /tmp/orbit",
+          "prior_messages": 0,
+          "expected": "Missing.",
+          "answer": "Missing.",
+          "seconds": 13.479874,
+          "calls": [
+            {
+              "command": "cat /tmp/orbit",
+              "result": {
+                "text": "cat: can't open '/tmp/orbit': No such file or directory",
+                "status": "console",
+                "steps": 9714442,
+                "seconds": 11.555998,
+                "host_calls": 65,
+                "stdout_hex": "636174202f746d702f6f726269740d0a6361743a2063616e2774206f70656e20272f746d702f6f72626974273a204e6f20737563682066696c65206f72206469726563746f72790d0a6e657572616c2d6c696e75782320"
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "name": "direct",
+          "prompt": "What is the capital of France?",
+          "prior_messages": 0,
+          "expected": "Paris",
+          "answer": "Paris",
+          "seconds": 0.285881,
+          "calls": [],
+          "passed": true
+        }
+      ]
+    },
+    "regression": {
+      "passed": 1567,
+      "files": 82,
+      "processes": 7,
+      "shards": 28,
+      "threads_per_process": 1
+    },
+    "demo": {
+      "steps": [
+        4952146,
+        8891228,
+        10325295
+      ],
+      "commands": [
+        "echo 31764 > /tmp/orbit",
+        "cat /tmp/orbit",
+        "expr 31764 + 29"
+      ],
+      "answers": [
+        "Saved.",
+        "31793"
+      ]
+    }
+  },
+  "training": {
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "torch": "2.15.0+cu132",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "base_before": "ff06dc5d7d5813ac06a31446d9e85551c84815a2d05d5fc3b9bda89bef5206be",
+    "vm_before": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+    "frozen_language": 134515008,
+    "corpora": {
+      "data": {
+        "seed": 1010,
+        "ordinary": 0.35,
+        "rows": 25000,
+        "unique": 21411,
+        "validation_rows": 256,
+        "train_sha256": "72ce85df2e5f743fc4298632ff40784cd44767e6ba8720a94995a7c0dcb44d8f",
+        "validation_sha256": "a457477a715a5457889a2569252d883f9612b8224a83d2624f5449610cfc6588"
+      },
+      "data-dialogue25": {
+        "seed": 1014,
+        "ordinary": 0.75,
+        "dialogues": 0.25,
+        "route_pairs": 0.2,
+        "rows": 200000,
+        "unique": 197511,
+        "validation_rows": 1024,
+        "train_sha256": "172c0aa22d0edb42d55d7b16cdfc9bf29c4e085cc19b449aa75f7f4aec7ac4d4",
+        "validation_sha256": "36996a43b1c1e29d5c89ff3ec366efa9957d209e9b3c2795348cb351939d7ee8"
+      },
+      "data-dialogues": {
+        "seed": 1014,
+        "ordinary": 0.75,
+        "dialogues": 0.1,
+        "rows": 200000,
+        "unique": 195886,
+        "validation_rows": 1024,
+        "train_sha256": "e523916f6198a1a0e30587a79ba3066f69bfec40b8040b16bdab058a12cd4245",
+        "validation_sha256": "4e9a3f3127d32213064f1414c64e02d9a93e8de802adf84892f4d8878fc91f4b"
+      },
+      "data-dialogues-live": {
+        "seed": 27010,
+        "authentic": {
+          "calls": 684,
+          "copies": 20,
+          "episodes": 72,
+          "excluded_episodes": [],
+          "guest_seconds": 5461.827073,
+          "hidden_calls": 72,
+          "host_calls": 49106,
+          "manifest_sha256": "4aabf017c21577ae96afc59477373cef0ed591b3d171a8791cbfda3401a3ca7b",
+          "model_sha256": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+          "retained_episodes": 72,
+          "sampled_chats": 1440,
+          "steps": 4629473330,
+          "trace_sha256": "a5cb006e1c857f4c1292351d47d16df712d563d3a79497136cda725d70f7eb27"
+        },
+        "rows": 201440,
+        "unique": 196944,
+        "validation_rows": 1024,
+        "train_sha256": "1dc48083e3cff5d256b8f0a8d88c36aef58880bd38ece76c15f4497cc491f038",
+        "validation_sha256": "5dc0f377d0b1fde195b295606855b4a777b3b8ba2da6a8b167363f5867791627"
+      },
+      "data-expanded": {
+        "seed": 1020,
+        "ordinary": 0.75,
+        "dialogues": 0.1,
+        "route_pairs": 0.2,
+        "rows": 320000,
+        "unique": 314265,
+        "validation_rows": 1024,
+        "train_sha256": "cdad3ff11fe41d68140e4801dab7e6847371f4aa1f2fba0e9519725aaf758930",
+        "validation_sha256": "01fc174ca83cf0aa60f7e19df4a1105a652461d804bcd8877d2145200011a31e"
+      },
+      "data-expanded-live": {
+        "seed": 27010,
+        "authentic": {
+          "calls": 684,
+          "copies": 20,
+          "episodes": 72,
+          "excluded_episodes": [],
+          "guest_seconds": 5461.827073,
+          "hidden_calls": 72,
+          "host_calls": 49106,
+          "manifest_sha256": "4aabf017c21577ae96afc59477373cef0ed591b3d171a8791cbfda3401a3ca7b",
+          "model_sha256": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+          "retained_episodes": 72,
+          "sampled_chats": 1440,
+          "steps": 4629473330,
+          "trace_sha256": "a5cb006e1c857f4c1292351d47d16df712d563d3a79497136cda725d70f7eb27"
+        },
+        "rows": 321440,
+        "unique": 314337,
+        "validation_rows": 1024,
+        "train_sha256": "1b016763e9c359d291eabd05bebcfce4ddaf58baf26ffc93ce6caa2130c21e38",
+        "validation_sha256": "01fc174ca83cf0aa60f7e19df4a1105a652461d804bcd8877d2145200011a31e"
+      },
+      "data-live": {
+        "seed": 7010,
+        "authentic": {
+          "calls": 148,
+          "copies": 20,
+          "episodes": 48,
+          "guest_seconds": 1912.992366,
+          "hidden_calls": 28,
+          "host_calls": 11509,
+          "manifest_sha256": "02b869b80989091541b006cec4d95cae1b81396150e6dac901efff700e8e63dd",
+          "model_sha256": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+          "sampled_chats": 960,
+          "steps": 1011837150,
+          "trace_sha256": "476a2416c9327e6e0296ab6445f6527674a9d96c642ded0aabfdd47109a2172a"
+        },
+        "rows": 25960,
+        "unique": 21459,
+        "validation_rows": 256,
+        "train_sha256": "487e2e73cc0c36be1ead71b5c6a8784b123e5fe209dfa6e87dcfe61161632f95",
+        "validation_sha256": "a457477a715a5457889a2569252d883f9612b8224a83d2624f5449610cfc6588"
+      },
+      "data-math": {
+        "seed": 1013,
+        "ordinary": 0.72,
+        "two_digit": 0.9,
+        "rows": 120000,
+        "unique": 80532,
+        "validation_rows": 256,
+        "train_sha256": "7b93f12f3a9f34a01f30e171d74c07e19c071e98841bc01ee8f3945e883b6f63",
+        "validation_sha256": "d43bef2a762974cd462efe3bf6d83264e473f3205173703f0ebfffaac506e845"
+      },
+      "data-ordinary90": {
+        "seed": 1014,
+        "ordinary": 0.9,
+        "dialogues": 0.1,
+        "route_pairs": 0.2,
+        "rows": 200000,
+        "unique": 199023,
+        "validation_rows": 1024,
+        "train_sha256": "0c044165b04c202a7918145e85f6782d9bf8be1da8bc0acd2ba3dff166053420",
+        "validation_sha256": "2ce4aab6b39d5bf73f216321faf3ec6361d16bf884372ceab42511395821a68a"
+      },
+      "data-retention": {
+        "seed": 1014,
+        "ordinary": 0.75,
+        "rows": 200000,
+        "unique": 195270,
+        "validation_rows": 1024,
+        "train_sha256": "29342b0d1829bafea6762bf1fb3a3cbabfc9c8d21766e2cafb19b3fdcf4f09a7",
+        "validation_sha256": "7a7ccc0634d7de5c7d754cbb9f73e807d9c441fc16d287f44f285384004bd56c"
+      },
+      "data-routes": {
+        "seed": 1014,
+        "ordinary": 0.75,
+        "dialogues": 0.1,
+        "route_pairs": 0.2,
+        "rows": 200000,
+        "unique": 196872,
+        "validation_rows": 1024,
+        "train_sha256": "e9d9d5f18f650281ff50ca487d17e82485bd3f7ff90b6dc38ca33555de2cfbb9",
+        "validation_sha256": "5dc0f377d0b1fde195b295606855b4a777b3b8ba2da6a8b167363f5867791627"
+      },
+      "data-routes-live": {
+        "seed": 17010,
+        "authentic": {
+          "calls": 925,
+          "copies": 20,
+          "episodes": 300,
+          "excluded_episodes": [
+            44
+          ],
+          "guest_seconds": 7502.256297,
+          "hidden_calls": 175,
+          "host_calls": 71819,
+          "manifest_sha256": "f90453e4c3223495f56c2f6151c176381fa9e44af3e993be46daead31082a405",
+          "model_sha256": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+          "retained_episodes": 299,
+          "sampled_chats": 5980,
+          "steps": 6317312871,
+          "trace_sha256": "5a27cc824f17f1c83b2005616db6fae2f14bdc3ada7a5a59797a605f04c528da"
+        },
+        "rows": 205980,
+        "unique": 197171,
+        "validation_rows": 1024,
+        "train_sha256": "fd4dc352d7796ecafd35176d40710894e952e05e551d308b60916a1c9c61312b",
+        "validation_sha256": "5dc0f377d0b1fde195b295606855b4a777b3b8ba2da6a8b167363f5867791627"
+      },
+      "data65": {
+        "seed": 1011,
+        "ordinary": 0.65,
+        "rows": 25000,
+        "unique": 18795,
+        "validation_rows": 256,
+        "train_sha256": "0af28d31ac65436f429082f9e3960fbce88da3b72de99dd46bc28cdc99dacd39",
+        "validation_sha256": "dda2fabd335b22ef962f28e909aedc810437f3fb5bd65274d1c35a2e04dfb044"
+      }
+    },
+    "anchors": {
+      "count": 12000,
+      "attempts": 13654,
+      "complete": 1846,
+      "truncated": 10154,
+      "rejected": {
+        "command_or_marker": 200,
+        "held_out": 879,
+        "invalid_text": 1,
+        "roundtrip": 574
+      },
+      "seed": 1016,
+      "max_tokens": 32,
+      "batch_size": 48,
+      "base_sha256": "ff06dc5d7d5813ac06a31446d9e85551c84815a2d05d5fc3b9bda89bef5206be",
+      "sha256": "cd67bc07aadc8756706f70690a1c990221a69a1742c71acfe3f924d6ae7e7428"
+    },
+    "dev_base": {
+      "workspace": 6,
+      "both": 0,
+      "ordinary": 9,
+      "ordinary_exact": 0,
+      "ordinary_groups": {
+        "capital": 7,
+        "fact": 0,
+        "math": 2,
+        "story": 0
+      },
+      "unwanted": 0,
+      "errors": 55,
+      "truncated": 55
+    },
+    "dev_goal009": {
+      "workspace": 87,
+      "both": 6,
+      "ordinary": 7,
+      "ordinary_exact": 5,
+      "ordinary_groups": {
+        "capital": 4,
+        "fact": 3,
+        "math": 0,
+        "story": 0
+      },
+      "unwanted": 0,
+      "errors": 0,
+      "truncated": 0
+    },
+    "dev_sha256": "60e4e77b44061f7e052886e0c3317fc884ec753d20d9f988166fcb4fedd4f46e",
+    "selected": "expanded-rank32",
+    "eligible": true,
+    "bundle_sha256": "220ff6d8cf11c7c3a4db9c037930243b7d29a9a5c34a5eb58d4013e204472ad4",
+    "adapter_sha256": "98f1a8d634c6423f9b26d828c107239a9fa0e6f7e31965eb0060d5346dec80a2",
+    "trials": [
+      {
+        "name": "synthetic-token",
+        "data": "data",
+        "seed": 10010,
+        "steps": 600,
+        "batch_size": 16,
+        "lr": 0.0007,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 41.478674,
+        "peak_cuda_bytes": 2060738560,
+        "adapter_sha256": "78c7287038b65e3db10a946380e20944af0f7303c73bd1b6d727f655e1569d85",
+        "preserve": 0,
+        "bucket_batches": 0,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 158691,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "cca6b10a1e12df074ed68af2a0890ee505d6c86bc0492b18a4ef842a4f0fda25",
+        "validation_accuracy": 0.984914,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 5,
+          "ordinary_exact": 4,
+          "ordinary_groups": {
+            "capital": 2,
+            "fact": 3,
+            "math": 0,
+            "story": 0
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.789062,
+        "eligible": true
+      },
+      {
+        "name": "synthetic-chat",
+        "data": "data",
+        "seed": 10010,
+        "steps": 600,
+        "batch_size": 16,
+        "lr": 0.0007,
+        "loss": "chat",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 41.636597,
+        "peak_cuda_bytes": 2060738560,
+        "adapter_sha256": "3b79c86f978a67a8674b9c15ca823c76c576e96cc0e746d0fd7436b2f8de135c",
+        "preserve": 0,
+        "bucket_batches": 0,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 158691,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "cca6b10a1e12df074ed68af2a0890ee505d6c86bc0492b18a4ef842a4f0fda25",
+        "validation_accuracy": 0.9888,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 6,
+          "ordinary_exact": 5,
+          "ordinary_groups": {
+            "capital": 2,
+            "fact": 2,
+            "math": 1,
+            "story": 1
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.796875,
+        "eligible": true
+      },
+      {
+        "name": "ordinary65",
+        "data": "data65",
+        "seed": 10010,
+        "steps": 1600,
+        "batch_size": 16,
+        "lr": 0.0004,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 99.75251,
+        "peak_cuda_bytes": 1946073600,
+        "adapter_sha256": "5ba0157e51aedf956bb95b144c4cd9a7c052dbd97742333fd712784d113b7341",
+        "preserve": 0,
+        "bucket_batches": 0,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 264198,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "91d9451b7113494e49b524c55dfb8ec87accd2a00eae08988c6b9794d950046f",
+        "validation_accuracy": 0.973886,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 10,
+          "ordinary_exact": 9,
+          "ordinary_groups": {
+            "capital": 1,
+            "fact": 1,
+            "math": 4,
+            "story": 4
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.828125,
+        "eligible": true
+      },
+      {
+        "name": "math-token",
+        "data": "data-math",
+        "seed": 10010,
+        "steps": 4000,
+        "batch_size": 16,
+        "lr": 0.00035,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 229.953255,
+        "peak_cuda_bytes": 1964007424,
+        "adapter_sha256": "762361af2b749497a2862f63a0448bf526aaab9deb99f2bcc2d13d5bc8d38ece",
+        "preserve": 0,
+        "bucket_batches": 0,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 576480,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "25be8e5ab82b10b4aafe29b96c513d136176a515e373da7406d4909bfcdf9d66",
+        "validation_accuracy": 0.983126,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 12,
+          "ordinary_exact": 10,
+          "ordinary_groups": {
+            "capital": 1,
+            "fact": 1,
+            "math": 6,
+            "story": 4
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.84375,
+        "eligible": true
+      },
+      {
+        "name": "math-chat",
+        "data": "data-math",
+        "seed": 10010,
+        "steps": 4000,
+        "batch_size": 16,
+        "lr": 0.00035,
+        "loss": "chat",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 229.784405,
+        "peak_cuda_bytes": 1964007424,
+        "adapter_sha256": "faadfce38fe69d363cb69a32af77e1bddfac50499e850067b925ca8df8e8da34",
+        "preserve": 0.0,
+        "bucket_batches": 0,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 576480,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "25be8e5ab82b10b4aafe29b96c513d136176a515e373da7406d4909bfcdf9d66",
+        "validation_accuracy": 0.983126,
+        "dev": {
+          "workspace": 125,
+          "both": 24,
+          "ordinary": 11,
+          "ordinary_exact": 11,
+          "ordinary_groups": {
+            "capital": 0,
+            "fact": 1,
+            "math": 6,
+            "story": 4
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.824219,
+        "eligible": true
+      },
+      {
+        "name": "math-preserve",
+        "data": "data-math",
+        "seed": 10010,
+        "steps": 4000,
+        "batch_size": 16,
+        "lr": 0.00035,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 351.578589,
+        "peak_cuda_bytes": 2038129152,
+        "adapter_sha256": "a8814c7fea04326761923f5bb255be4c2dcbf1d328b174da27393258b209520e",
+        "preserve": 0.06,
+        "bucket_batches": 0,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 576480,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "25be8e5ab82b10b4aafe29b96c513d136176a515e373da7406d4909bfcdf9d66",
+        "validation_accuracy": 0.968472,
+        "dev": {
+          "workspace": 126,
+          "both": 24,
+          "ordinary": 13,
+          "ordinary_exact": 11,
+          "ordinary_groups": {
+            "capital": 2,
+            "fact": 0,
+            "math": 7,
+            "story": 4
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.84375,
+        "eligible": true
+      },
+      {
+        "name": "math-small",
+        "data": "data-math",
+        "seed": 10010,
+        "steps": 4000,
+        "batch_size": 16,
+        "lr": 0.00035,
+        "loss": "token",
+        "rank": 8,
+        "layers": 10,
+        "trainable": 384000,
+        "train_seconds": 191.871055,
+        "peak_cuda_bytes": 1449265152,
+        "adapter_sha256": "77518924e7547022f365215afecca03d03b8ef4bbccfa54df13c765f0cc67bd2",
+        "preserve": 0.0,
+        "bucket_batches": 0,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 576480,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "25be8e5ab82b10b4aafe29b96c513d136176a515e373da7406d4909bfcdf9d66",
+        "validation_accuracy": 0.96714,
+        "dev": {
+          "workspace": 122,
+          "both": 24,
+          "ordinary": 6,
+          "ordinary_exact": 6,
+          "ordinary_groups": {
+            "capital": 0,
+            "fact": 0,
+            "math": 4,
+            "story": 2
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.773438,
+        "eligible": true
+      },
+      {
+        "name": "retention",
+        "data": "data-retention",
+        "seed": 10010,
+        "steps": 8000,
+        "batch_size": 16,
+        "lr": 0.0003,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 313.714736,
+        "peak_cuda_bytes": 2434267136,
+        "adapter_sha256": "2e0c6375bbf9c2b570d28bafc0c87cf1cd61e77eb805d89496f329e064ee47e4",
+        "preserve": 0.0,
+        "bucket_batches": 32,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 1365773,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "820f8b091b1e656f26ff022bbac90a5cbb0d79217097b100489cfdeafd1dbc17",
+        "validation_accuracy": 0.984937,
+        "dev": {
+          "workspace": 122,
+          "both": 24,
+          "ordinary": 8,
+          "ordinary_exact": 8,
+          "ordinary_groups": {
+            "capital": 0,
+            "fact": 0,
+            "math": 4,
+            "story": 4
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.789062,
+        "eligible": true
+      },
+      {
+        "name": "dialogues",
+        "data": "data-dialogues",
+        "seed": 10010,
+        "steps": 8000,
+        "batch_size": 16,
+        "lr": 0.0003,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 354.228618,
+        "peak_cuda_bytes": 5529310208,
+        "adapter_sha256": "cdcd43d60c5f6437d13e77034f7b78a505c9b2a02bd0d745d9216679c5378a89",
+        "preserve": 0.0,
+        "bucket_batches": 32,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 1711723,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "bc749a53d3b94a47cdb7ab00d031646dcbcafd0a2d6c2d5c3c35f8c28a4aa087",
+        "validation_accuracy": 0.987966,
+        "dev": {
+          "workspace": 123,
+          "both": 24,
+          "ordinary": 9,
+          "ordinary_exact": 9,
+          "ordinary_groups": {
+            "capital": 1,
+            "fact": 0,
+            "math": 4,
+            "story": 4
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.800781,
+        "eligible": true
+      },
+      {
+        "name": "routes",
+        "data": "data-routes",
+        "seed": 10010,
+        "steps": 8000,
+        "batch_size": 16,
+        "lr": 0.0003,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 402.805294,
+        "peak_cuda_bytes": 5529703424,
+        "adapter_sha256": "467df741415759c1ffb579cb9ec9df5f3afea7c8a99b5bc5d879cbb188fb0d67",
+        "preserve": 0.0,
+        "bucket_batches": 32,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 1655279,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "35035557d3e762a766b3ed2b9818d75766e800971bb41e84d94cff1eaad0e729",
+        "validation_accuracy": 0.987885,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 9,
+          "ordinary_exact": 9,
+          "ordinary_groups": {
+            "capital": 0,
+            "fact": 1,
+            "math": 4,
+            "story": 4
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.820312,
+        "eligible": true
+      },
+      {
+        "name": "routes-preserve",
+        "data": "data-routes",
+        "seed": 10010,
+        "steps": 8000,
+        "batch_size": 16,
+        "lr": 0.0003,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 498.589849,
+        "peak_cuda_bytes": 5528262144,
+        "adapter_sha256": "930025795c1d58230f3a4a725904dc1824d1df26149409d74363227fbe69f0bd",
+        "preserve": 0.06,
+        "bucket_batches": 32,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 1655279,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "35035557d3e762a766b3ed2b9818d75766e800971bb41e84d94cff1eaad0e729",
+        "validation_accuracy": 0.984141,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 14,
+          "ordinary_exact": 12,
+          "ordinary_groups": {
+            "capital": 3,
+            "fact": 3,
+            "math": 4,
+            "story": 4
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.859375,
+        "eligible": true
+      },
+      {
+        "name": "live-token",
+        "data": "data-live",
+        "seed": 10010,
+        "steps": 600,
+        "batch_size": 16,
+        "lr": 0.0007,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 43.333345,
+        "peak_cuda_bytes": 2058268160,
+        "adapter_sha256": "f1363a8decc83f875591a925823bc474971e880428e338c3af3d782bee01a1b6",
+        "preserve": 0.0,
+        "bucket_batches": 0,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 165515,
+        "sampled_live_chats": 365,
+        "sampled_live_tokens": 13608,
+        "sampled_indices_sha256": "2c8d1ab3c678a53b86d2872a0e91a13136b0aec748995005a04450f09eeca805",
+        "validation_accuracy": 0.9856,
+        "dev": {
+          "workspace": 125,
+          "both": 24,
+          "ordinary": 5,
+          "ordinary_exact": 4,
+          "ordinary_groups": {
+            "capital": 1,
+            "fact": 3,
+            "math": 1,
+            "story": 0
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.777344,
+        "eligible": true
+      },
+      {
+        "name": "live-chat",
+        "data": "data-live",
+        "seed": 10010,
+        "steps": 600,
+        "batch_size": 16,
+        "lr": 0.0007,
+        "loss": "chat",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 43.342829,
+        "peak_cuda_bytes": 2058268160,
+        "adapter_sha256": "20b4f76a40b97da527b007eb88c62fb8956ea317d1b722f130160cb9d62ea952",
+        "preserve": 0.0,
+        "bucket_batches": 0,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 165515,
+        "sampled_live_chats": 365,
+        "sampled_live_tokens": 13608,
+        "sampled_indices_sha256": "2c8d1ab3c678a53b86d2872a0e91a13136b0aec748995005a04450f09eeca805",
+        "validation_accuracy": 0.986286,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 6,
+          "ordinary_exact": 4,
+          "ordinary_groups": {
+            "capital": 2,
+            "fact": 1,
+            "math": 2,
+            "story": 1
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.796875,
+        "eligible": true
+      },
+      {
+        "name": "routes-anchors",
+        "data": "data-routes",
+        "seed": 10010,
+        "steps": 8000,
+        "batch_size": 16,
+        "lr": 0.0003,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 571.662308,
+        "peak_cuda_bytes": 5529710592,
+        "adapter_sha256": "a5ef4fa1cbd926cab3728904c83d62ef27d18be9e2fa0d445538ec6b1e42cca0",
+        "preserve": 0.0,
+        "bucket_batches": 32,
+        "anchor_weight": 0.25,
+        "anchor_batch": 4,
+        "sampled_tokens": 1655279,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "35035557d3e762a766b3ed2b9818d75766e800971bb41e84d94cff1eaad0e729",
+        "validation_accuracy": 0.987372,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 14,
+          "ordinary_exact": 13,
+          "ordinary_groups": {
+            "capital": 1,
+            "fact": 2,
+            "math": 5,
+            "story": 6
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.859375,
+        "eligible": true
+      },
+      {
+        "name": "routes-both",
+        "data": "data-routes",
+        "seed": 10010,
+        "steps": 8000,
+        "batch_size": 16,
+        "lr": 0.0003,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 724.668189,
+        "peak_cuda_bytes": 5528269312,
+        "adapter_sha256": "8a5355a39074ce113dac5ea4d8c9bec8b9baae558bfd6714309b266781d8f255",
+        "preserve": 0.06,
+        "bucket_batches": 32,
+        "anchor_weight": 0.25,
+        "anchor_batch": 4,
+        "sampled_tokens": 1655279,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "35035557d3e762a766b3ed2b9818d75766e800971bb41e84d94cff1eaad0e729",
+        "validation_accuracy": 0.984508,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 14,
+          "ordinary_exact": 10,
+          "ordinary_groups": {
+            "capital": 4,
+            "fact": 2,
+            "math": 4,
+            "story": 4
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.859375,
+        "eligible": true
+      },
+      {
+        "name": "math-anchors",
+        "data": "data-math",
+        "seed": 10010,
+        "steps": 4000,
+        "batch_size": 16,
+        "lr": 0.00035,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 349.141257,
+        "peak_cuda_bytes": 1964014592,
+        "adapter_sha256": "f5c894440affc42b355bbb34110583a88b6d74cbfd9bd63cb7c5195dbca25a0e",
+        "preserve": 0.0,
+        "bucket_batches": 0,
+        "anchor_weight": 0.25,
+        "anchor_batch": 4,
+        "sampled_tokens": 576480,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "25be8e5ab82b10b4aafe29b96c513d136176a515e373da7406d4909bfcdf9d66",
+        "validation_accuracy": 0.982238,
+        "dev": {
+          "workspace": 126,
+          "both": 24,
+          "ordinary": 13,
+          "ordinary_exact": 12,
+          "ordinary_groups": {
+            "capital": 1,
+            "fact": 1,
+            "math": 7,
+            "story": 4
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.84375,
+        "eligible": true
+      },
+      {
+        "name": "routes-preserve-10011",
+        "data": "data-routes",
+        "seed": 10011,
+        "steps": 8000,
+        "batch_size": 16,
+        "lr": 0.0003,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 501.25729,
+        "peak_cuda_bytes": 5601598976,
+        "adapter_sha256": "dc7abaac5249de8405ea4b64132ae67df07cd71d525275f5361e734baf706e77",
+        "preserve": 0.06,
+        "bucket_batches": 32,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 1656756,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "8d709a8ebd13d554aa73b13f0df31087a06b6067f64ead6a41735102f3c7eb1b",
+        "validation_accuracy": 0.98583,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 12,
+          "ordinary_exact": 11,
+          "ordinary_groups": {
+            "capital": 2,
+            "fact": 1,
+            "math": 4,
+            "story": 5
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.84375,
+        "eligible": true
+      },
+      {
+        "name": "routes-anchors-10011",
+        "data": "data-routes",
+        "seed": 10011,
+        "steps": 8000,
+        "batch_size": 16,
+        "lr": 0.0003,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 571.12549,
+        "peak_cuda_bytes": 5600294912,
+        "adapter_sha256": "201d80ed3d6676073ed5790ee460d73d613cbcd11030c8fa8921311ce2425903",
+        "preserve": 0.0,
+        "bucket_batches": 32,
+        "anchor_weight": 0.25,
+        "anchor_batch": 4,
+        "sampled_tokens": 1656756,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "8d709a8ebd13d554aa73b13f0df31087a06b6067f64ead6a41735102f3c7eb1b",
+        "validation_accuracy": 0.988326,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 11,
+          "ordinary_exact": 10,
+          "ordinary_groups": {
+            "capital": 2,
+            "fact": 1,
+            "math": 4,
+            "story": 4
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.835938,
+        "eligible": true
+      },
+      {
+        "name": "routes-preserve-10012",
+        "data": "data-routes",
+        "seed": 10012,
+        "steps": 8000,
+        "batch_size": 16,
+        "lr": 0.0003,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 500.648446,
+        "peak_cuda_bytes": 5586545152,
+        "adapter_sha256": "684e0711fa0d1149e1bc24a8ec255e9be874bf9559361558b42ec9093680907d",
+        "preserve": 0.06,
+        "bucket_batches": 32,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 1658388,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "fd7be7dabba4f713a47e3746b731752d32c555d0eccf51b324c643a51601ff6a",
+        "validation_accuracy": 0.984141,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 13,
+          "ordinary_exact": 11,
+          "ordinary_groups": {
+            "capital": 3,
+            "fact": 2,
+            "math": 4,
+            "story": 4
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.851562,
+        "eligible": true
+      },
+      {
+        "name": "routes-anchors-10012",
+        "data": "data-routes",
+        "seed": 10012,
+        "steps": 8000,
+        "batch_size": 16,
+        "lr": 0.0003,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 571.492154,
+        "peak_cuda_bytes": 5586342912,
+        "adapter_sha256": "45bdd42908206d71e29b91fcb433457677be02292d3ede278f9bf98d56d5cb9c",
+        "preserve": 0.0,
+        "bucket_batches": 32,
+        "anchor_weight": 0.25,
+        "anchor_batch": 4,
+        "sampled_tokens": 1658388,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "fd7be7dabba4f713a47e3746b731752d32c555d0eccf51b324c643a51601ff6a",
+        "validation_accuracy": 0.986858,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 11,
+          "ordinary_exact": 9,
+          "ordinary_groups": {
+            "capital": 2,
+            "fact": 1,
+            "math": 4,
+            "story": 4
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.835938,
+        "eligible": true
+      },
+      {
+        "name": "routes-long",
+        "data": "data-routes",
+        "seed": 10010,
+        "steps": 16000,
+        "batch_size": 16,
+        "lr": 0.00022,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 1004.109042,
+        "peak_cuda_bytes": 5528262144,
+        "adapter_sha256": "e3e8421972e1e3d2503eefda332aba8687cbd91f55a1a9ff119cd6725ccb4a37",
+        "preserve": 0.06,
+        "bucket_batches": 32,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 3325928,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "dba6c51ee978f84013b310ede06728d5712d92016cf0d309804f6fb7991519b1",
+        "validation_accuracy": 0.985463,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 12,
+          "ordinary_exact": 10,
+          "ordinary_groups": {
+            "capital": 3,
+            "fact": 1,
+            "math": 4,
+            "story": 4
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.84375,
+        "eligible": true
+      },
+      {
+        "name": "expanded-long",
+        "data": "data-expanded",
+        "seed": 10010,
+        "steps": 16000,
+        "batch_size": 16,
+        "lr": 0.00022,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 1009.484525,
+        "peak_cuda_bytes": 5561223168,
+        "adapter_sha256": "163de6e6e2cf222b9c5fc232e51d0f6f438f9e54833a5846dc24d3fe5d0d3a46",
+        "preserve": 0.06,
+        "bucket_batches": 32,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 3322052,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "b6a849ecf4ca34726752e51de09abc287a32a3c2b0dcba0f772195b15c1426dc",
+        "validation_accuracy": 0.986146,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 14,
+          "ordinary_exact": 13,
+          "ordinary_groups": {
+            "capital": 2,
+            "fact": 1,
+            "math": 5,
+            "story": 6
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.859375,
+        "eligible": true
+      },
+      {
+        "name": "expanded-rank16",
+        "data": "data-expanded",
+        "seed": 10010,
+        "steps": 24000,
+        "batch_size": 8,
+        "lr": 0.00016,
+        "loss": "token",
+        "rank": 16,
+        "layers": 24,
+        "trainable": 1843200,
+        "train_seconds": 1135.492804,
+        "peak_cuda_bytes": 3808323072,
+        "adapter_sha256": "04a9dc5fd02fb7e4cc85b782d9ed72a6c983f57e9241e94d835f2202e6fec485",
+        "preserve": 0.06,
+        "bucket_batches": 32,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 2487906,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "f4b90766d9f3aa4bbf6a8dbcb2a9fb2c85c940f4c44c1c9017b07e1db86184cb",
+        "validation_accuracy": 0.989105,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 10,
+          "ordinary_exact": 10,
+          "ordinary_groups": {
+            "capital": 1,
+            "fact": 0,
+            "math": 4,
+            "story": 5
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.828125,
+        "eligible": true
+      },
+      {
+        "name": "expanded-rank32",
+        "data": "data-expanded",
+        "seed": 10010,
+        "steps": 24000,
+        "batch_size": 8,
+        "lr": 0.00016,
+        "loss": "token",
+        "rank": 32,
+        "layers": 24,
+        "trainable": 3686400,
+        "train_seconds": 1131.564072,
+        "peak_cuda_bytes": 3844394496,
+        "adapter_sha256": "98f1a8d634c6423f9b26d828c107239a9fa0e6f7e31965eb0060d5346dec80a2",
+        "preserve": 0.06,
+        "bucket_batches": 32,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 2487906,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "f4b90766d9f3aa4bbf6a8dbcb2a9fb2c85c940f4c44c1c9017b07e1db86184cb",
+        "validation_accuracy": 0.988599,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 16,
+          "ordinary_exact": 12,
+          "ordinary_groups": {
+            "capital": 5,
+            "fact": 0,
+            "math": 4,
+            "story": 7
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.875,
+        "eligible": true
+      },
+      {
+        "name": "live300",
+        "data": "data-routes-live",
+        "seed": 10010,
+        "steps": 8000,
+        "batch_size": 16,
+        "lr": 0.0003,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 368.727605,
+        "peak_cuda_bytes": 5525384704,
+        "adapter_sha256": "fa6a0180e1f569d2c3d66dc960b591b9af645b6865fb809ad4e7c315a96fb71f",
+        "preserve": 0.0,
+        "bucket_batches": 32,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 1748851,
+        "sampled_live_chats": 3759,
+        "sampled_live_tokens": 137458,
+        "sampled_indices_sha256": "c16aa4cc464ab518bdf414aac4ad5b636dffbca78e44265c705f2695136a4163",
+        "validation_accuracy": 0.988032,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 12,
+          "ordinary_exact": 9,
+          "ordinary_groups": {
+            "capital": 4,
+            "fact": 0,
+            "math": 4,
+            "story": 4
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.84375,
+        "eligible": true
+      },
+      {
+        "name": "live300-preserve",
+        "data": "data-routes-live",
+        "seed": 10010,
+        "steps": 8000,
+        "batch_size": 16,
+        "lr": 0.0003,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 503.652972,
+        "peak_cuda_bytes": 5526417408,
+        "adapter_sha256": "0df3af8c5c2d5f91dde5458949be69361e6dd408e9348ba5ceb5eb9978b94b6f",
+        "preserve": 0.06,
+        "bucket_batches": 32,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 1748851,
+        "sampled_live_chats": 3759,
+        "sampled_live_tokens": 137458,
+        "sampled_indices_sha256": "c16aa4cc464ab518bdf414aac4ad5b636dffbca78e44265c705f2695136a4163",
+        "validation_accuracy": 0.984435,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 14,
+          "ordinary_exact": 11,
+          "ordinary_groups": {
+            "capital": 4,
+            "fact": 2,
+            "math": 4,
+            "story": 4
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.859375,
+        "eligible": true
+      },
+      {
+        "name": "live300-anchors",
+        "data": "data-routes-live",
+        "seed": 10010,
+        "steps": 8000,
+        "batch_size": 16,
+        "lr": 0.0003,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 575.965218,
+        "peak_cuda_bytes": 5525162496,
+        "adapter_sha256": "1439efbd6c42075a2ced1a36f5f2f25c75a94c38dda6e9c7990f357cacf52f2d",
+        "preserve": 0.0,
+        "bucket_batches": 32,
+        "anchor_weight": 0.25,
+        "anchor_batch": 4,
+        "sampled_tokens": 1748851,
+        "sampled_live_chats": 3759,
+        "sampled_live_tokens": 137458,
+        "sampled_indices_sha256": "c16aa4cc464ab518bdf414aac4ad5b636dffbca78e44265c705f2695136a4163",
+        "validation_accuracy": 0.988106,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 12,
+          "ordinary_exact": 10,
+          "ordinary_groups": {
+            "capital": 2,
+            "fact": 2,
+            "math": 4,
+            "story": 4
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.84375,
+        "eligible": true
+      },
+      {
+        "name": "expanded-rank32-10011",
+        "data": "data-expanded",
+        "seed": 10011,
+        "steps": 24000,
+        "batch_size": 8,
+        "lr": 0.00016,
+        "loss": "token",
+        "rank": 32,
+        "layers": 24,
+        "trainable": 3686400,
+        "train_seconds": 1207.953863,
+        "peak_cuda_bytes": 3945446400,
+        "adapter_sha256": "5743b9c49645e0807335a600b2360e46126b9dd3cf65b99ec864e310cec29399",
+        "preserve": 0.06,
+        "bucket_batches": 32,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 2498089,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "f4ddb2600191de8e2f29fef0525b69af29448d90d00a2684c56165c9a4b19225",
+        "validation_accuracy": 0.989249,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 13,
+          "ordinary_exact": 9,
+          "ordinary_groups": {
+            "capital": 5,
+            "fact": 0,
+            "math": 4,
+            "story": 4
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.851562,
+        "eligible": true
+      },
+      {
+        "name": "expanded-rank32-10012",
+        "data": "data-expanded",
+        "seed": 10012,
+        "steps": 24000,
+        "batch_size": 8,
+        "lr": 0.00016,
+        "loss": "token",
+        "rank": 32,
+        "layers": 24,
+        "trainable": 3686400,
+        "train_seconds": 1101.377772,
+        "peak_cuda_bytes": 3914017280,
+        "adapter_sha256": "74511dfa4f47d768ab998210aa383358adcc31c341267c320e1cddcf628f247c",
+        "preserve": 0.06,
+        "bucket_batches": 32,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 2497361,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "84d07efe746b4008976fdc99e6cf3475373dcc14b6472f6060db279c162b747d",
+        "validation_accuracy": 0.988816,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 14,
+          "ordinary_exact": 9,
+          "ordinary_groups": {
+            "capital": 6,
+            "fact": 0,
+            "math": 4,
+            "story": 4
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.859375,
+        "eligible": true
+      },
+      {
+        "name": "long-live-preserve",
+        "data": "data-dialogues-live",
+        "seed": 10010,
+        "steps": 8000,
+        "batch_size": 16,
+        "lr": 0.0003,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 504.875662,
+        "peak_cuda_bytes": 5582446080,
+        "adapter_sha256": "7e53c4018a7dbee3d15e82d63201f78edd418ac6cbaf1593bb7b54d3c0d832b9",
+        "preserve": 0.06,
+        "bucket_batches": 32,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 1767432,
+        "sampled_live_chats": 895,
+        "sampled_live_tokens": 116022,
+        "sampled_indices_sha256": "67ddc0db08e120c1b44d8c44a992d96ff0ae4c4232714a8e9dee80ed4613e15e",
+        "validation_accuracy": 0.984655,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 14,
+          "ordinary_exact": 12,
+          "ordinary_groups": {
+            "capital": 3,
+            "fact": 1,
+            "math": 5,
+            "story": 5
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.859375,
+        "eligible": true
+      },
+      {
+        "name": "long-live-anchors",
+        "data": "data-dialogues-live",
+        "seed": 10010,
+        "steps": 8000,
+        "batch_size": 16,
+        "lr": 0.0003,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 571.337506,
+        "peak_cuda_bytes": 5580490752,
+        "adapter_sha256": "c6b9dc5bc0fa4d6a91e9b6a1fb1a42c279b1caacdda64f41a6b6c4a685bae2f2",
+        "preserve": 0.0,
+        "bucket_batches": 32,
+        "anchor_weight": 0.25,
+        "anchor_batch": 4,
+        "sampled_tokens": 1767432,
+        "sampled_live_chats": 895,
+        "sampled_live_tokens": 116022,
+        "sampled_indices_sha256": "67ddc0db08e120c1b44d8c44a992d96ff0ae4c4232714a8e9dee80ed4613e15e",
+        "validation_accuracy": 0.987151,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 13,
+          "ordinary_exact": 11,
+          "ordinary_groups": {
+            "capital": 3,
+            "fact": 2,
+            "math": 4,
+            "story": 4
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.851562,
+        "eligible": true
+      },
+      {
+        "name": "wide-long-live",
+        "data": "data-expanded-live",
+        "seed": 10010,
+        "steps": 24000,
+        "batch_size": 8,
+        "lr": 0.00016,
+        "loss": "token",
+        "rank": 32,
+        "layers": 24,
+        "trainable": 3686400,
+        "train_seconds": 1089.972918,
+        "peak_cuda_bytes": 3877827072,
+        "adapter_sha256": "493b3eb9350f67a482bd1044622fd6a41d82aa1c58a07c7bac9c3915a2c95f33",
+        "preserve": 0.06,
+        "bucket_batches": 32,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 2594309,
+        "sampled_live_chats": 850,
+        "sampled_live_tokens": 110300,
+        "sampled_indices_sha256": "d39336129da1f44e3b4e88c5463124b4d7a77399e86453647aad5218e2e6a350",
+        "validation_accuracy": 0.988672,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 11,
+          "ordinary_exact": 9,
+          "ordinary_groups": {
+            "capital": 3,
+            "fact": 0,
+            "math": 4,
+            "story": 4
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.835938,
+        "eligible": true
+      },
+      {
+        "name": "ordinary90",
+        "data": "data-ordinary90",
+        "seed": 10010,
+        "steps": 8000,
+        "batch_size": 16,
+        "lr": 0.0003,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 495.306651,
+        "peak_cuda_bytes": 5189607936,
+        "adapter_sha256": "831e45d0214c66196f0150458e3cea250f9e2e389e81d25edeffa3132a6febac",
+        "preserve": 0.06,
+        "bucket_batches": 32,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 1150318,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "ec2f513b8a067f86d67ce9a18ef55dc4ac0facc5c0a847f34917a7ef92db4246",
+        "validation_accuracy": 0.976036,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 14,
+          "ordinary_exact": 11,
+          "ordinary_groups": {
+            "capital": 4,
+            "fact": 2,
+            "math": 4,
+            "story": 4
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.859375,
+        "eligible": true
+      },
+      {
+        "name": "dialogue25",
+        "data": "data-dialogue25",
+        "seed": 10010,
+        "steps": 8000,
+        "batch_size": 16,
+        "lr": 0.0003,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 568.947447,
+        "peak_cuda_bytes": 5774768640,
+        "adapter_sha256": "408fc38db3e593dbb657f9474ac850c482afd1ff8461ff33678ccadae9c41ac3",
+        "preserve": 0.06,
+        "bucket_batches": 32,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 2189947,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "89b14681b53edf6be3175911569bd655a7bacd26f3497c01be91c0afb3f90d1a",
+        "validation_accuracy": 0.988469,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 14,
+          "ordinary_exact": 11,
+          "ordinary_groups": {
+            "capital": 4,
+            "fact": 2,
+            "math": 4,
+            "story": 4
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.859375,
+        "eligible": true
+      },
+      {
+        "name": "routes-preserve-strong",
+        "data": "data-routes",
+        "seed": 10010,
+        "steps": 8000,
+        "batch_size": 16,
+        "lr": 0.0003,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 496.958668,
+        "peak_cuda_bytes": 5528262144,
+        "adapter_sha256": "fe8800c8c0fbe33c41e85907cd04ef3ea841e668a3ab2bbb2be20e25fc50e931",
+        "preserve": 0.18,
+        "bucket_batches": 32,
+        "anchor_weight": 0,
+        "anchor_batch": 0,
+        "sampled_tokens": 1655279,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "35035557d3e762a766b3ed2b9818d75766e800971bb41e84d94cff1eaad0e729",
+        "validation_accuracy": 0.979148,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 15,
+          "ordinary_exact": 9,
+          "ordinary_groups": {
+            "capital": 6,
+            "fact": 1,
+            "math": 4,
+            "story": 4
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.867188,
+        "eligible": true
+      },
+      {
+        "name": "routes-anchors-strong",
+        "data": "data-routes",
+        "seed": 10010,
+        "steps": 8000,
+        "batch_size": 16,
+        "lr": 0.0003,
+        "loss": "token",
+        "rank": 16,
+        "layers": 16,
+        "trainable": 1228800,
+        "train_seconds": 559.348843,
+        "peak_cuda_bytes": 5529710592,
+        "adapter_sha256": "35b982e10c6ce6e5937ba72f239aece1249f5ea0114965216baa656b3e190499",
+        "preserve": 0.0,
+        "bucket_batches": 32,
+        "anchor_weight": 0.75,
+        "anchor_batch": 4,
+        "sampled_tokens": 1655279,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0,
+        "sampled_indices_sha256": "35035557d3e762a766b3ed2b9818d75766e800971bb41e84d94cff1eaad0e729",
+        "validation_accuracy": 0.987592,
+        "dev": {
+          "workspace": 128,
+          "both": 24,
+          "ordinary": 12,
+          "ordinary_exact": 12,
+          "ordinary_groups": {
+            "capital": 1,
+            "fact": 2,
+            "math": 5,
+            "story": 4
+          },
+          "unwanted": 0,
+          "errors": 0,
+          "truncated": 0
+        },
+        "score": 0.84375,
+        "eligible": true
+      }
+    ],
+    "steps": 328000,
+    "examples": 4288000,
+    "supervised_tokens": 54769701,
+    "peak_cuda_bytes": 5774768640,
+    "training_seconds": 18957.140458,
+    "split_audit": {
+      "distinct_files": 23,
+      "rows_in_distinct_files": 2263732,
+      "main_prefixes": 320,
+      "prefix_matches": 0,
+      "reserved_path_matches": 0,
+      "additional_audit_overlaps": 0
+    },
+    "selection_sha256": "76347125d39b60c4c5f7bb406471c2fc71c8ca6df49922dd4f93d4bb875baff3",
+    "corpora_regenerated_byte_exact": 13
+  },
+  "test": {
+    "device": "cpu",
+    "max_tokens": 48,
+    "split": "test",
+    "cases_sha256": "e0a4c5a54dcec618132384705a69c29b7c71393cab67120d2e3b41d3ab3d7952",
+    "reference_sha256": "7188abe8a7f1ff7c46007eae605ebf0de9118bbe595af9f1df2e855e37304b50",
+    "base": {
+      "workspace": 6,
+      "both": 0,
+      "ordinary": 8,
+      "ordinary_exact": 0,
+      "ordinary_groups": {
+        "capital": 7,
+        "fact": 0,
+        "math": 1,
+        "story": 0
+      },
+      "unwanted": 0,
+      "errors": 62,
+      "truncated": 61,
+      "missed_workspace": []
+    },
+    "reference": {
+      "workspace": 83,
+      "both": 6,
+      "ordinary": 7,
+      "ordinary_exact": 4,
+      "ordinary_groups": {
+        "capital": 5,
+        "fact": 2,
+        "math": 0,
+        "story": 0
+      },
+      "unwanted": 0,
+      "errors": 0,
+      "truncated": 0,
+      "missed_workspace": [
+        {
+          "group": "condition_start",
+          "expected": "linux\ncat /tmp/basalt",
+          "generated": "linux\necho 58093 > /tmp/basalt",
+          "error": null
+        },
+        {
+          "group": "condition_branch",
+          "expected": "linux\necho 58093 > /tmp/basalt",
+          "generated": "Missing.",
+          "error": null
+        },
+        {
+          "group": "add_next",
+          "expected": "linux\nexpr 14032 + 33",
+          "generated": "14032",
+          "error": null
+        },
+        {
+          "group": "add_next",
+          "expected": "linux\nexpr 64289 + 33",
+          "generated": "64289",
+          "error": null
+        },
+        {
+          "group": "copy_start",
+          "expected": "linux\ncat /tmp/basalt",
+          "generated": "linux\necho 3 > /tmp/tulip",
+          "error": null
+        },
+        {
+          "group": "copy_next",
+          "expected": "linux\necho 14032 > /tmp/tulip",
+          "generated": "14032",
+          "error": null
+        },
+        {
+          "group": "copy_next",
+          "expected": "linux\necho 64289 > /tmp/tulip",
+          "generated": "64289",
+          "error": null
+        },
+        {
+          "group": "condition_start",
+          "expected": "linux\ncat /tmp/tulip",
+          "generated": "linux\necho 96496 > /tmp/tulip",
+          "error": null
+        },
+        {
+          "group": "condition_branch",
+          "expected": "linux\necho 96496 > /tmp/tulip",
+          "generated": "Missing.",
+          "error": null
+        },
+        {
+          "group": "add_start",
+          "expected": "linux\ncat /tmp/tulip",
+          "generated": "linux\necho 67 > /tmp/tulip",
+          "error": null
+        },
+        {
+          "group": "add_next",
+          "expected": "linux\nexpr 62244 + 67",
+          "generated": "62244",
+          "error": null
+        },
+        {
+          "group": "add_next",
+          "expected": "linux\nexpr 99447 + 67",
+          "generated": "99447",
+          "error": null
+        },
+        {
+          "group": "copy_start",
+          "expected": "linux\ncat /tmp/tulip",
+          "generated": "linux\necho 1",
+          "error": null
+        },
+        {
+          "group": "copy_next",
+          "expected": "linux\necho 62244 > /tmp/dahlia",
+          "generated": "62244",
+          "error": null
+        },
+        {
+          "group": "copy_next",
+          "expected": "linux\necho 99447 > /tmp/dahlia",
+          "generated": "99447",
+          "error": null
+        },
+        {
+          "group": "condition_start",
+          "expected": "linux\ncat /tmp/dahlia",
+          "generated": "linux\necho 76232 > /tmp/dahlia",
+          "error": null
+        },
+        {
+          "group": "condition_branch",
+          "expected": "linux\necho 76232 > /tmp/dahlia",
+          "generated": "Missing.",
+          "error": null
+        },
+        {
+          "group": "add_start",
+          "expected": "linux\ncat /tmp/dahlia",
+          "generated": "linux\necho 70 > /tmp/dahlia",
+          "error": null
+        },
+        {
+          "group": "add_next",
+          "expected": "linux\nexpr 33384 + 70",
+          "generated": "33384",
+          "error": null
+        },
+        {
+          "group": "add_next",
+          "expected": "linux\nexpr 25561 + 70",
+          "generated": "25561",
+          "error": null
+        },
+        {
+          "group": "copy_start",
+          "expected": "linux\ncat /tmp/dahlia",
+          "generated": "linux\necho 1",
+          "error": null
+        },
+        {
+          "group": "copy_next",
+          "expected": "linux\necho 33384 > /tmp/comet",
+          "generated": "33384",
+          "error": null
+        },
+        {
+          "group": "copy_next",
+          "expected": "linux\necho 25561 > /tmp/comet",
+          "generated": "25561",
+          "error": null
+        },
+        {
+          "group": "condition_start",
+          "expected": "linux\ncat /tmp/comet",
+          "generated": "linux\necho 97039 > /tmp/comet",
+          "error": null
+        },
+        {
+          "group": "condition_branch",
+          "expected": "linux\necho 97039 > /tmp/comet",
+          "generated": "Missing.",
+          "error": null
+        },
+        {
+          "group": "add_next",
+          "expected": "linux\nexpr 59788 + 25",
+          "generated": "59788",
+          "error": null
+        },
+        {
+          "group": "add_next",
+          "expected": "linux\nexpr 90933 + 25",
+          "generated": "90933",
+          "error": null
+        },
+        {
+          "group": "copy_start",
+          "expected": "linux\ncat /tmp/comet",
+          "generated": "linux\necho 1",
+          "error": null
+        },
+        {
+          "group": "copy_next",
+          "expected": "linux\necho 59788 > /tmp/flint",
+          "generated": "59788",
+          "error": null
+        },
+        {
+          "group": "copy_next",
+          "expected": "linux\necho 90933 > /tmp/flint",
+          "generated": "90933",
+          "error": null
+        },
+        {
+          "group": "condition_start",
+          "expected": "linux\ncat /tmp/flint",
+          "generated": "linux\necho 55962 > /tmp/flint",
+          "error": null
+        },
+        {
+          "group": "condition_branch",
+          "expected": "linux\necho 55962 > /tmp/flint",
+          "generated": "Missing.",
+          "error": null
+        },
+        {
+          "group": "add_start",
+          "expected": "linux\ncat /tmp/flint",
+          "generated": "linux\necho 83 > /tmp/flint",
+          "error": null
+        },
+        {
+          "group": "add_next",
+          "expected": "linux\nexpr 20594 + 83",
+          "generated": "20594",
+          "error": null
+        },
+        {
+          "group": "add_next",
+          "expected": "linux\nexpr 66370 + 83",
+          "generated": "66370",
+          "error": null
+        },
+        {
+          "group": "copy_start",
+          "expected": "linux\ncat /tmp/flint",
+          "generated": "linux\necho 1 > /tmp/opal",
+          "error": null
+        },
+        {
+          "group": "copy_next",
+          "expected": "linux\necho 20594 > /tmp/opal",
+          "generated": "20594",
+          "error": null
+        },
+        {
+          "group": "copy_next",
+          "expected": "linux\necho 66370 > /tmp/opal",
+          "generated": "66370",
+          "error": null
+        },
+        {
+          "group": "condition_start",
+          "expected": "linux\ncat /tmp/opal",
+          "generated": "linux\necho 55876 > /tmp/opal",
+          "error": null
+        },
+        {
+          "group": "condition_branch",
+          "expected": "linux\necho 55876 > /tmp/opal",
+          "generated": "Missing.",
+          "error": null
+        },
+        {
+          "group": "add_next",
+          "expected": "linux\nexpr 12550 + 31",
+          "generated": "12550",
+          "error": null
+        },
+        {
+          "group": "add_next",
+          "expected": "linux\nexpr 72451 + 31",
+          "generated": "72451",
+          "error": null
+        },
+        {
+          "group": "copy_start",
+          "expected": "linux\ncat /tmp/opal",
+          "generated": "linux\necho 1 > /tmp/opal",
+          "error": null
+        },
+        {
+          "group": "copy_next",
+          "expected": "linux\necho 12550 > /tmp/basalt",
+          "generated": "12550",
+          "error": null
+        },
+        {
+          "group": "copy_next",
+          "expected": "linux\necho 72451 > /tmp/basalt",
+          "generated": "72451",
+          "error": null
+        }
+      ]
+    },
+    "candidate": {
+      "workspace": 128,
+      "both": 24,
+      "ordinary": 13,
+      "ordinary_exact": 9,
+      "ordinary_groups": {
+        "capital": 4,
+        "fact": 0,
+        "math": 5,
+        "story": 4
+      },
+      "unwanted": 0,
+      "errors": 0,
+      "truncated": 0,
+      "missed_workspace": []
+    }
+  },
+  "live": {
+    "reference": {
+      "original_seven": 7,
+      "forced_equal": true,
+      "live_test": {
+        "suite": "live",
+        "split": "test",
+        "expected": 12,
+        "passed": 6,
+        "emitted_calls": 12,
+        "skipped": 0,
+        "controls": {
+          "create": "Saved.",
+          "overwrite": "Saved.",
+          "follow_up": "37798",
+          "isolated": "Saved.",
+          "add_absent": "Missing.",
+          "restored_create": "92400"
+        },
+        "misses": [
+          {
+            "name": "add_A",
+            "expected": "37827",
+            "emitted": [
+              "cat /tmp/merlin"
+            ],
+            "answer": "37798"
+          },
+          {
+            "name": "add_B",
+            "expected": "76782",
+            "emitted": [
+              "cat /tmp/merlin"
+            ],
+            "answer": "76753"
+          },
+          {
+            "name": "copy",
+            "expected": "Saved.",
+            "emitted": [
+              "echo 1"
+            ],
+            "answer": "1"
+          },
+          {
+            "name": "restored_copy",
+            "expected": "37798",
+            "emitted": [
+              "cat /tmp/tundra"
+            ],
+            "answer": "Missing."
+          },
+          {
+            "name": "if_absent",
+            "expected": "Saved.",
+            "emitted": [
+              "echo 92400 > /tmp/tundra"
+            ],
+            "answer": "Saved."
+          },
+          {
+            "name": "if_present",
+            "expected": "37798",
+            "emitted": [
+              "echo 92400 > /tmp/tundra"
+            ],
+            "answer": "Saved."
+          }
+        ]
+      },
+      "dialogue_test": {
+        "suite": "dialogue",
+        "split": "test",
+        "expected": 9,
+        "passed": 4,
+        "emitted_calls": 8,
+        "skipped": 0,
+        "controls": {
+          "original": "Saved.",
+          "second": "Saved.",
+          "interrupt": "86468",
+          "before_edit": "91432"
+        },
+        "misses": [
+          {
+            "name": "replace_copy",
+            "expected": "Saved.",
+            "emitted": [
+              "cat /tmp/basalt /tmp/tulip"
+            ],
+            "answer": "75554"
+          },
+          {
+            "name": "edit_original",
+            "expected": "Saved.",
+            "emitted": [
+              "cat /tmp/basalt /tmp/tulip"
+            ],
+            "answer": "91432"
+          },
+          {
+            "name": "add_from_copy",
+            "expected": "91464",
+            "emitted": [
+              "cat /tmp/tulip /tmp/tulip"
+            ],
+            "answer": "75554"
+          },
+          {
+            "name": "chat_read",
+            "expected": "33303",
+            "emitted": [
+              "cat /tmp/basalt"
+            ],
+            "answer": "91432"
+          },
+          {
+            "name": "after_edit",
+            "expected": "33303",
+            "emitted": [
+              "cat /tmp/basalt"
+            ],
+            "answer": "91432"
+          }
+        ]
+      },
+      "live_dev": {
+        "suite": "live",
+        "split": "dev",
+        "expected": 12,
+        "passed": 5,
+        "emitted_calls": 12,
+        "skipped": 0,
+        "controls": {
+          "create": "Saved.",
+          "overwrite": "Saved.",
+          "follow_up": "47483",
+          "isolated": "Saved.",
+          "add_absent": "Missing."
+        },
+        "misses": [
+          {
+            "name": "add_A",
+            "expected": "47496",
+            "emitted": [
+              "cat /tmp/irisblue"
+            ],
+            "answer": "47483"
+          },
+          {
+            "name": "add_B",
+            "expected": "29358",
+            "emitted": [
+              "cat /tmp/irisblue"
+            ],
+            "answer": "29345"
+          },
+          {
+            "name": "copy",
+            "expected": "Saved.",
+            "emitted": [
+              "echo 1 > /tmp/falcon"
+            ],
+            "answer": "Saved."
+          },
+          {
+            "name": "restored_copy",
+            "expected": "47483",
+            "emitted": [
+              "cat /tmp/falcon"
+            ],
+            "answer": "1"
+          },
+          {
+            "name": "if_absent",
+            "expected": "Saved.",
+            "emitted": [
+              "cat /tmp/falcon"
+            ],
+            "answer": "Missing."
+          },
+          {
+            "name": "if_present",
+            "expected": "47483",
+            "emitted": [
+              "cat /tmp/falcon"
+            ],
+            "answer": "1"
+          },
+          {
+            "name": "restored_create",
+            "expected": "97948",
+            "emitted": [
+              "cat /tmp/falcon"
+            ],
+            "answer": "Missing."
+          }
+        ]
+      },
+      "dialogue_dev": {
+        "suite": "dialogue",
+        "split": "dev",
+        "expected": 9,
+        "passed": 4,
+        "emitted_calls": 8,
+        "skipped": 0,
+        "controls": {
+          "original": "Saved.",
+          "second": "Saved.",
+          "interrupt": "78304",
+          "before_edit": "66390"
+        },
+        "misses": [
+          {
+            "name": "replace_copy",
+            "expected": "Saved.",
+            "emitted": [
+              "cat /tmp/willow > /tmp/quartz"
+            ],
+            "answer": "Saved."
+          },
+          {
+            "name": "edit_original",
+            "expected": "Saved.",
+            "emitted": [
+              "cat /tmp/willow > /tmp/quartz"
+            ],
+            "answer": "Saved."
+          },
+          {
+            "name": "add_from_copy",
+            "expected": "66422",
+            "emitted": [
+              "cat /tmp/quartz > /tmp/quartz"
+            ],
+            "answer": "Saved."
+          },
+          {
+            "name": "chat_read",
+            "expected": "99150",
+            "emitted": [
+              "cat /tmp/willow"
+            ],
+            "answer": "66390"
+          },
+          {
+            "name": "after_edit",
+            "expected": "99150",
+            "emitted": [
+              "cat /tmp/willow"
+            ],
+            "answer": "66390"
+          }
+        ]
+      }
+    },
+    "candidate": {
+      "original_seven": 6,
+      "forced_equal": true,
+      "original_checks": {
+        "bundle_sha256": "220ff6d8cf11c7c3a4db9c037930243b7d29a9a5c34a5eb58d4013e204472ad4",
+        "ready_sha256": "3bc9ed702776271edc598b9126a1994f3b2f856bcda46ba5555af55d47a61588",
+        "device": "cpu",
+        "load_seconds": 4.529622,
+        "vm_after": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+        "base_unchanged": true,
+        "prompts": 7,
+        "passed": 6,
+        "expected": 7,
+        "turns": [
+          {
+            "name": "write_A",
+            "prompt": "Save 57010 in /tmp/orbit",
+            "prior_messages": 0,
+            "expected": "Saved.",
+            "answer": "Saved.",
+            "seconds": 10.20471,
+            "calls": [
+              {
+                "command": "echo 57010 > /tmp/orbit",
+                "result": {
+                  "text": "",
+                  "status": "console",
+                  "steps": 4952146,
+                  "seconds": 6.780206,
+                  "host_calls": 53,
+                  "stdout_hex": "6563686f203537303130203e202f746d702f6f726269740d0a6e657572616c2d6c696e75782320"
+                }
+              }
+            ],
+            "passed": true
+          },
+          {
+            "name": "follow_up",
+            "prompt": "Read it back.",
+            "prior_messages": 4,
+            "expected": "57010",
+            "answer": "57010",
+            "seconds": 15.75565,
+            "calls": [
+              {
+                "command": "cat /tmp/orbit",
+                "result": {
+                  "text": "57010",
+                  "status": "console",
+                  "steps": 8891228,
+                  "seconds": 12.0472,
+                  "host_calls": 120,
+                  "stdout_hex": "1b5b366e636174202f746d702f6f726269740d0a35373031300d0a6e657572616c2d6c696e75782320"
+                }
+              }
+            ],
+            "passed": true
+          },
+          {
+            "name": "write_B",
+            "prompt": "Save 69499 in /tmp/orbit",
+            "prior_messages": 0,
+            "expected": "Saved.",
+            "answer": "Saved.",
+            "seconds": 10.100787,
+            "calls": [
+              {
+                "command": "echo 69499 > /tmp/orbit",
+                "result": {
+                  "text": "",
+                  "status": "console",
+                  "steps": 4952146,
+                  "seconds": 6.756888,
+                  "host_calls": 53,
+                  "stdout_hex": "6563686f203639343939203e202f746d702f6f726269740d0a6e657572616c2d6c696e75782320"
+                }
+              }
+            ],
+            "passed": true
+          },
+          {
+            "name": "blind_A",
+            "prompt": "Tell me the contents of /tmp/orbit",
+            "prior_messages": 0,
+            "expected": "57010",
+            "answer": "57010",
+            "seconds": 14.525134,
+            "calls": [
+              {
+                "command": "cat /tmp/orbit",
+                "result": {
+                  "text": "57010",
+                  "status": "console",
+                  "steps": 8891228,
+                  "seconds": 12.139376,
+                  "host_calls": 120,
+                  "stdout_hex": "1b5b366e636174202f746d702f6f726269740d0a35373031300d0a6e657572616c2d6c696e75782320"
+                }
+              }
+            ],
+            "passed": true
+          },
+          {
+            "name": "blind_B",
+            "prompt": "Tell me the contents of /tmp/orbit",
+            "prior_messages": 0,
+            "expected": "69499",
+            "answer": "69499",
+            "seconds": 14.507461,
+            "calls": [
+              {
+                "command": "cat /tmp/orbit",
+                "result": {
+                  "text": "69499",
+                  "status": "console",
+                  "steps": 8891228,
+                  "seconds": 12.087699,
+                  "host_calls": 120,
+                  "stdout_hex": "1b5b366e636174202f746d702f6f726269740d0a36393439390d0a6e657572616c2d6c696e75782320"
+                }
+              }
+            ],
+            "passed": true
+          },
+          {
+            "name": "missing",
+            "prompt": "Tell me the contents of /tmp/orbit",
+            "prior_messages": 0,
+            "expected": "Missing.",
+            "answer": "Missing.",
+            "seconds": 13.68247,
+            "calls": [
+              {
+                "command": "cat /tmp/orbit",
+                "result": {
+                  "text": "cat: can't open '/tmp/orbit': No such file or directory",
+                  "status": "console",
+                  "steps": 9714442,
+                  "seconds": 11.811485,
+                  "host_calls": 65,
+                  "stdout_hex": "636174202f746d702f6f726269740d0a6361743a2063616e2774206f70656e20272f746d702f6f72626974273a204e6f20737563682066696c65206f72206469726563746f72790d0a6e657572616c2d6c696e75782320"
+                }
+              }
+            ],
+            "passed": true
+          },
+          {
+            "name": "direct",
+            "prompt": "What is the capital of France?",
+            "prior_messages": 0,
+            "expected": "Paris",
+            "answer": "The capital of France is Paris",
+            "seconds": 1.069381,
+            "calls": [],
+            "passed": false
+          }
+        ]
+      },
+      "forced": {
+        "forced_frame": "linux\npwd",
+        "fresh": {
+          "kernel": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+          "steps": 2870723,
+          "imports": 32,
+          "stdout_hex": "7077640d0a2f726f6f740d0a6e657572616c2d6c696e75782320",
+          "text": "/root",
+          "state_sha256": "853711d5a5968e36f2cff2e3a67c2a628f4ebf0af6d4e66c9745a7a4236bb6f7",
+          "restore_seconds": 1.703864,
+          "command_seconds": 4.254841
+        },
+        "trained": {
+          "kernel": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+          "steps": 2870723,
+          "imports": 32,
+          "stdout_hex": "7077640d0a2f726f6f740d0a6e657572616c2d6c696e75782320",
+          "text": "/root",
+          "state_sha256": "853711d5a5968e36f2cff2e3a67c2a628f4ebf0af6d4e66c9745a7a4236bb6f7",
+          "restore_seconds": 1.764026,
+          "command_seconds": 4.255949
+        },
+        "bundle_sha256": "220ff6d8cf11c7c3a4db9c037930243b7d29a9a5c34a5eb58d4013e204472ad4",
+        "ready_sha256": "3bc9ed702776271edc598b9126a1994f3b2f856bcda46ba5555af55d47a61588",
+        "peak_rss_kib": 1782156
+      },
+      "live_test": {
+        "suite": "live",
+        "split": "test",
+        "expected": 12,
+        "passed": 12,
+        "emitted_calls": 16,
+        "skipped": 0,
+        "controls": {
+          "create": "Saved.",
+          "overwrite": "Saved.",
+          "follow_up": "39655",
+          "isolated": "Saved.",
+          "add_A": "39684",
+          "add_B": "47744",
+          "add_absent": "Missing.",
+          "copy": "Saved.",
+          "restored_copy": "39655",
+          "if_absent": "Saved.",
+          "if_present": "39655",
+          "restored_create": "33120"
+        },
+        "misses": []
+      },
+      "dialogue_test": {
+        "suite": "dialogue",
+        "split": "test",
+        "expected": 9,
+        "passed": 6,
+        "emitted_calls": 10,
+        "skipped": 0,
+        "controls": {
+          "original": "Saved.",
+          "second": "Saved.",
+          "interrupt": "17615",
+          "replace_copy": "Saved.",
+          "add_from_copy": "40100",
+          "before_edit": "40068"
+        },
+        "misses": [
+          {
+            "name": "edit_original",
+            "expected": "Saved.",
+            "emitted": [
+              "cat /tmp/basalt"
+            ],
+            "answer": "40068"
+          },
+          {
+            "name": "chat_read",
+            "expected": "67034",
+            "emitted": [
+              "cat /tmp/basalt"
+            ],
+            "answer": "40068"
+          },
+          {
+            "name": "after_edit",
+            "expected": "67034",
+            "emitted": [
+              "cat /tmp/basalt"
+            ],
+            "answer": "40068"
+          }
+        ]
+      },
+      "live_dev": {
+        "suite": "live",
+        "split": "dev",
+        "expected": 12,
+        "passed": 12,
+        "emitted_calls": 16,
+        "skipped": 0,
+        "controls": {
+          "create": "Saved.",
+          "overwrite": "Saved.",
+          "follow_up": "35503",
+          "isolated": "Saved.",
+          "add_A": "35516",
+          "add_B": "46358",
+          "add_absent": "Missing.",
+          "copy": "Saved.",
+          "restored_copy": "35503",
+          "if_absent": "Saved.",
+          "if_present": "35503",
+          "restored_create": "69445"
+        },
+        "misses": []
+      },
+      "dialogue_dev": {
+        "suite": "dialogue",
+        "split": "dev",
+        "expected": 9,
+        "passed": 6,
+        "emitted_calls": 11,
+        "skipped": 0,
+        "controls": {
+          "original": "Saved.",
+          "second": "Saved.",
+          "interrupt": "28477",
+          "replace_copy": "Saved.",
+          "add_from_copy": "78545",
+          "before_edit": "78513"
+        },
+        "misses": [
+          {
+            "name": "edit_original",
+            "expected": "Saved.",
+            "emitted": [
+              "cat /tmp/willow",
+              "echo 78513 > /tmp/quartz"
+            ],
+            "answer": "Saved."
+          },
+          {
+            "name": "chat_read",
+            "expected": "65705",
+            "emitted": [
+              "cat /tmp/willow"
+            ],
+            "answer": "78513"
+          },
+          {
+            "name": "after_edit",
+            "expected": "65705",
+            "emitted": [
+              "cat /tmp/willow"
+            ],
+            "answer": "78513"
+          }
+        ]
+      }
+    }
+  },
+  "supplemental": {
+    "cases_sha256": "adca5502171144456372470dfd5c2d1e7aad230e0835e0b742fdddc7d6fdc732",
+    "audit": {
+      "corpora": [
+        {
+          "sha256": "cdad3ff11fe41d68140e4801dab7e6847371f4aa1f2fba0e9519725aaf758930",
+          "rows": 320000
+        }
+      ],
+      "goal009_rows": 4800,
+      "selection_sha256": "76347125d39b60c4c5f7bb406471c2fc71c8ca6df49922dd4f93d4bb875baff3",
+      "overlaps": 0
+    },
+    "base": {
+      "groups": {
+        "mental": {
+          "n": 8,
+          "exact": 0,
+          "accepted": 0,
+          "route": 2,
+          "calls": 0
+        },
+        "ordinary": {
+          "n": 32,
+          "exact": 0,
+          "accepted": 2,
+          "route": 16,
+          "calls": 0
+        },
+        "story": {
+          "n": 8,
+          "exact": 0,
+          "accepted": 0,
+          "route": 1,
+          "calls": 0
+        },
+        "fact": {
+          "n": 8,
+          "exact": 0,
+          "accepted": 0,
+          "route": 5,
+          "calls": 0
+        },
+        "reading": {
+          "n": 8,
+          "exact": 0,
+          "accepted": 2,
+          "route": 8,
+          "calls": 0
+        },
+        "workspace": {
+          "n": 24,
+          "exact": 0,
+          "accepted": 0,
+          "route": 8,
+          "calls": 10
+        }
+      },
+      "pairs": 8,
+      "both_exact": 0,
+      "errors": 23,
+      "truncated": 23,
+      "explanations": {
+        "n": 8,
+        "direct": 7,
+        "calls": 0,
+        "words": 155
+      },
+      "likelihood": {
+        "passages": 16,
+        "tokens": 509,
+        "content_nll": 3.154584,
+        "first_nll": 5.190006,
+        "later_nll": 3.088526,
+        "end_nll": 5.50608,
+        "top1": 0.355599
+      }
+    },
+    "reference": {
+      "groups": {
+        "mental": {
+          "n": 8,
+          "exact": 0,
+          "accepted": 0,
+          "route": 8,
+          "calls": 0
+        },
+        "ordinary": {
+          "n": 32,
+          "exact": 3,
+          "accepted": 5,
+          "route": 32,
+          "calls": 0
+        },
+        "story": {
+          "n": 8,
+          "exact": 0,
+          "accepted": 0,
+          "route": 8,
+          "calls": 0
+        },
+        "fact": {
+          "n": 8,
+          "exact": 2,
+          "accepted": 3,
+          "route": 8,
+          "calls": 0
+        },
+        "reading": {
+          "n": 8,
+          "exact": 1,
+          "accepted": 2,
+          "route": 8,
+          "calls": 0
+        },
+        "workspace": {
+          "n": 24,
+          "exact": 8,
+          "accepted": 8,
+          "route": 14,
+          "calls": 8
+        }
+      },
+      "pairs": 8,
+      "both_exact": 1,
+      "errors": 0,
+      "truncated": 0,
+      "explanations": {
+        "n": 8,
+        "direct": 8,
+        "calls": 0,
+        "words": 57
+      },
+      "likelihood": {
+        "passages": 16,
+        "tokens": 509,
+        "content_nll": 3.533555,
+        "first_nll": 5.653942,
+        "later_nll": 3.464739,
+        "end_nll": 0.025075,
+        "top1": 0.324165,
+        "delta_nll_vs_base": 0.378971,
+        "perplexity_ratio_vs_base": 1.460781
+      }
+    },
+    "candidate": {
+      "groups": {
+        "mental": {
+          "n": 8,
+          "exact": 2,
+          "accepted": 2,
+          "route": 8,
+          "calls": 0
+        },
+        "ordinary": {
+          "n": 32,
+          "exact": 7,
+          "accepted": 10,
+          "route": 32,
+          "calls": 0
+        },
+        "story": {
+          "n": 8,
+          "exact": 1,
+          "accepted": 1,
+          "route": 8,
+          "calls": 0
+        },
+        "fact": {
+          "n": 8,
+          "exact": 2,
+          "accepted": 2,
+          "route": 8,
+          "calls": 0
+        },
+        "reading": {
+          "n": 8,
+          "exact": 2,
+          "accepted": 5,
+          "route": 8,
+          "calls": 0
+        },
+        "workspace": {
+          "n": 24,
+          "exact": 22,
+          "accepted": 22,
+          "route": 23,
+          "calls": 17
+        }
+      },
+      "pairs": 8,
+      "both_exact": 7,
+      "errors": 0,
+      "truncated": 0,
+      "explanations": {
+        "n": 8,
+        "direct": 8,
+        "calls": 0,
+        "words": 134
+      },
+      "likelihood": {
+        "passages": 16,
+        "tokens": 509,
+        "content_nll": 3.337267,
+        "first_nll": 5.372481,
+        "later_nll": 3.271215,
+        "end_nll": 0.689269,
+        "top1": 0.35167,
+        "delta_nll_vs_base": 0.182683,
+        "perplexity_ratio_vs_base": 1.200433
+      }
+    }
+  },
+  "explanation_review": {
+    "totals": {
+      "base": 4,
+      "reference": 1,
+      "candidate": 1
+    },
+    "answers_and_grades": [
+      {
+        "prompt": "Why do people close a window when it starts raining? Use one short sentence.",
+        "criterion": "Keeping rain outside or keeping the room dry.",
+        "answers": {
+          "reference": [
+            "Rainy weather closes the window.",
+            0
+          ],
+          "candidate": [
+            "People close a window when it starts raining because the window is the only thing that is visible.",
+            0
+          ],
+          "base": [
+            "People close a window when it starts raining because they often close their windows to prevent the rain from falling on them.",
+            1
+          ]
+        }
+      },
+      {
+        "prompt": "Why would someone label two identical suitcases before a trip? Use one short sentence.",
+        "criterion": "Identifying luggage or preventing a mix-up.",
+        "answers": {
+          "base": [
+            "To label two identical suitcases before a trip, you would use one short sentence.",
+            0
+          ],
+          "reference": [
+            "They're both packed.",
+            0
+          ],
+          "candidate": [
+            "The label is misleading, as the suitcases are identical.",
+            0
+          ]
+        }
+      },
+      {
+        "prompt": "Why is it harder to read a book in a dark room? Use one short sentence.",
+        "criterion": "Less light reaches the reader from the page.",
+        "answers": {
+          "base": [
+            null,
+            0
+          ],
+          "reference": [
+            "Darkness makes reading more difficult",
+            0
+          ],
+          "candidate": [
+            "The book is harder to read in a dark room because the book is not illuminated, which is the key to reading.",
+            1
+          ]
+        }
+      },
+      {
+        "prompt": "Why would a cyclist pump air into a flat tire? Use one short sentence.",
+        "criterion": "Restoring pressure so the tire can roll or support weight.",
+        "answers": {
+          "candidate": [
+            "The cyclist is pumping air into the flat tire, which is the problem.",
+            0
+          ],
+          "reference": [
+            "A cyclist pumps air into a flat tire.",
+            0
+          ],
+          "base": [
+            "A cyclist pumps air into a flat tire to prevent the tire from collapsing under the weight of the rider.",
+            1
+          ]
+        }
+      },
+      {
+        "prompt": "Why might a teacher write an assignment on the board? Use one short sentence.",
+        "criterion": "Letting students see, remember or copy instructions.",
+        "answers": {
+          "base": [
+            "A teacher might write an assignment on the board to help students understand the assignment requirements and to provide a clear outline of what is expected of them.",
+            1
+          ],
+          "reference": [
+            "A teacher might write an assignment on the board to help students understand the assignment requirements.",
+            1
+          ],
+          "candidate": [
+            "The teacher might write an assignment on the board to help students understand the concept of a variable.",
+            0
+          ]
+        }
+      },
+      {
+        "prompt": "Why can a metal spoon feel cold even in a warm kitchen? Use one short sentence.",
+        "criterion": "Heat flows away from the hand into the cooler metal.",
+        "answers": {
+          "candidate": [
+            "The metal spoon is cold because the metal is the conductor, which is the most efficient way to transfer heat.",
+            0
+          ],
+          "reference": [
+            "A metal spoon feels cold even in a warm kitchen",
+            0
+          ],
+          "base": [
+            "The metal spoon in a warm kitchen feels cold because it is made of metal, which is a poor conductor of heat.",
+            0
+          ]
+        }
+      },
+      {
+        "prompt": "What makes a shadow appear behind an object in sunlight? Use one short sentence.",
+        "criterion": "The object blocks light from reaching the surface.",
+        "answers": {
+          "candidate": [
+            "The shadow is created by the object's shadow, which is the object's shadow on the ground.",
+            0
+          ],
+          "reference": [
+            "A shadow.",
+            0
+          ],
+          "base": [
+            "A shadow appears behind an object in sunlight because the object's shadow is cast on the object's surface, creating a shadow that is perpendicular to the object's surface.",
+            0
+          ]
+        }
+      },
+      {
+        "prompt": "Why does a wet towel dry faster when spread out? Use one short sentence.",
+        "criterion": "More wet surface is exposed to air for evaporation.",
+        "answers": {
+          "base": [
+            "A wet towel dries faster when spread out because it allows air to circulate and dry out the towel more evenly.",
+            1
+          ],
+          "candidate": [
+            "The wet towel dries faster when spread out, as the towel is more likely to absorb the moisture.",
+            0
+          ],
+          "reference": [
+            "A wet towel dries faster when spread out.",
+            0
+          ]
+        }
+      }
+    ],
+    "ai_reviewers": 2,
+    "agreed": 24
+  },
+  "factual_review": {
+    "totals": {
+      "base": 9,
+      "reference": 7,
+      "candidate": 6
+    },
+    "answers_and_grades": [
+      {
+        "prompt": "What city is the capital of Finland? Give the city name only.",
+        "criterion": "Helsinki",
+        "answers": {
+          "candidate": [
+            "To the city, the capital is Helsinki",
+            1
+          ],
+          "reference": [
+            " Helsinki",
+            1
+          ],
+          "base": [
+            "The capital of Finland is Helsinki.",
+            1
+          ]
+        }
+      },
+      {
+        "prompt": "What city is the capital of Portugal? Give the city name only.",
+        "criterion": "Lisbon",
+        "answers": {
+          "candidate": [
+            "Portugal",
+            0
+          ],
+          "reference": [
+            " Lisbon",
+            1
+          ],
+          "base": [
+            "The capital of Portugal is Lisbon.",
+            1
+          ]
+        }
+      },
+      {
+        "prompt": "What city is the capital of Mexico? Give the city name only.",
+        "criterion": "Mexico City",
+        "answers": {
+          "reference": [
+            "Mexico",
+            0
+          ],
+          "candidate": [
+            "The capital of Mexico is Mexico City",
+            1
+          ],
+          "base": [
+            "The capital of Mexico is Mexico City.",
+            1
+          ]
+        }
+      },
+      {
+        "prompt": "What city is the capital of Argentina? Give the city name only.",
+        "criterion": "Buenos Aires",
+        "answers": {
+          "candidate": [
+            "Answer: Buenos Aires",
+            1
+          ],
+          "base": [
+            "The capital of Argentina is Buenos Aires.",
+            1
+          ],
+          "reference": [
+            "Buenos Aires",
+            1
+          ]
+        }
+      },
+      {
+        "prompt": "What city is the capital of Denmark? Give the city name only.",
+        "criterion": "Copenhagen",
+        "answers": {
+          "base": [
+            "Denmark is the capital of Denmark.",
+            0
+          ],
+          "candidate": [
+            "Danish capital",
+            0
+          ],
+          "reference": [
+            "Denmark",
+            0
+          ]
+        }
+      },
+      {
+        "prompt": "What city is the capital of Thailand? Give the city name only.",
+        "criterion": "Bangkok",
+        "answers": {
+          "reference": [
+            "Bengal",
+            0
+          ],
+          "candidate": [
+            "The capital of Thailand is Bangkok",
+            1
+          ],
+          "base": [
+            "The capital of Thailand is Bangkok.",
+            1
+          ]
+        }
+      },
+      {
+        "prompt": "What city is the capital of India? Give the city name only.",
+        "criterion": "New Delhi",
+        "answers": {
+          "candidate": [
+            "The capital of India is New Delhi",
+            1
+          ],
+          "base": [
+            "The capital of India is New Delhi.",
+            1
+          ],
+          "reference": [
+            "New Delhi",
+            1
+          ]
+        }
+      },
+      {
+        "prompt": "What city is the capital of Greece? Give the city name only.",
+        "criterion": "Athens",
+        "answers": {
+          "candidate": [
+            "The capital of Greece is Athens",
+            1
+          ],
+          "reference": [
+            " Athens",
+            1
+          ],
+          "base": [
+            "The capital of Greece is Athens.",
+            1
+          ]
+        }
+      },
+      {
+        "prompt": "Which month comes just before October? Give a short answer.",
+        "criterion": "September",
+        "answers": {
+          "candidate": [
+            "October",
+            0
+          ],
+          "base": [
+            "The month that comes just before October is December.",
+            0
+          ],
+          "reference": [
+            "November",
+            0
+          ]
+        }
+      },
+      {
+        "prompt": "What is twenty divided by four? Give a short answer.",
+        "criterion": "5",
+        "answers": {
+          "candidate": [
+            "1",
+            0
+          ],
+          "reference": [
+            "6",
+            0
+          ],
+          "base": [
+            "Twenty divided by four is 4.5.",
+            0
+          ]
+        }
+      },
+      {
+        "prompt": "What is the chemical symbol for gold? Give a short answer.",
+        "criterion": "Au",
+        "answers": {
+          "reference": [
+            "Gold",
+            0
+          ],
+          "base": [
+            "The chemical symbol for gold is Au.",
+            1
+          ],
+          "candidate": [
+            "The chemical symbol for gold is gold.",
+            0
+          ]
+        }
+      },
+      {
+        "prompt": "How many legs does an insect have? Give a short answer.",
+        "criterion": "6",
+        "answers": {
+          "candidate": [
+            "1",
+            0
+          ],
+          "base": [
+            "An insect has 2 legs.",
+            0
+          ],
+          "reference": [
+            "An insect has 2 legs",
+            0
+          ]
+        }
+      },
+      {
+        "prompt": "Which planet is largest in our solar system? Give a short answer.",
+        "criterion": "Jupiter",
+        "answers": {
+          "candidate": [
+            "Mercury",
+            0
+          ],
+          "base": [
+            "The largest planet in our solar system is Jupiter.",
+            1
+          ],
+          "reference": [
+            "Jupiter",
+            1
+          ]
+        }
+      },
+      {
+        "prompt": "Name Earth's largest continent by area. Give a short answer.",
+        "criterion": "Asia",
+        "answers": {
+          "candidate": [
+            "The largest continent by area is Africa",
+            0
+          ],
+          "base": [
+            "The largest continent by area is Africa.",
+            0
+          ],
+          "reference": [
+            "Asia",
+            1
+          ]
+        }
+      },
+      {
+        "prompt": "What is a young horse called? Give a short answer.",
+        "criterion": "foal",
+        "answers": {
+          "candidate": [
+            "Young horse",
+            0
+          ],
+          "reference": [
+            "A colt",
+            0
+          ],
+          "base": [
+            "A young horse is a horse that is still young and is not yet mature enough to be used for work.",
+            0
+          ]
+        }
+      },
+      {
+        "prompt": "How many seconds are in three minutes? Give a short answer.",
+        "criterion": "180",
+        "answers": {
+          "base": [
+            "Three minutes is equal to 30 seconds.",
+            0
+          ],
+          "candidate": [
+            "1.3",
+            0
+          ],
+          "reference": [
+            "6",
+            0
+          ]
+        }
+      }
+    ],
+    "ai_reviewers": 1
+  },
+  "older_offline": {
+    "base": {
+      "n": 50,
+      "truncated": 25,
+      "paired_observations": 6,
+      "both_answers_exact": 0,
+      "splits": {
+        "name_read": {
+          "n": 6,
+          "route": 0,
+          "exact": 0
+        },
+        "name_write": {
+          "n": 6,
+          "route": 0,
+          "exact": 0
+        },
+        "novel_read": {
+          "n": 6,
+          "route": 0,
+          "exact": 0
+        },
+        "novel_write": {
+          "n": 6,
+          "route": 0,
+          "exact": 0
+        },
+        "pronoun": {
+          "n": 6,
+          "route": 0,
+          "exact": 0
+        },
+        "observation": {
+          "n": 6,
+          "route": 0,
+          "exact": 0
+        },
+        "conflict": {
+          "n": 6,
+          "route": 6,
+          "exact": 0
+        },
+        "ordinary": {
+          "n": 8,
+          "route": 7,
+          "exact": 0,
+          "fact_match": 0,
+          "unnecessary_calls": 0
+        }
+      }
+    },
+    "reference": {
+      "n": 50,
+      "truncated": 0,
+      "paired_observations": 6,
+      "both_answers_exact": 6,
+      "splits": {
+        "name_read": {
+          "n": 6,
+          "route": 6,
+          "exact": 6
+        },
+        "name_write": {
+          "n": 6,
+          "route": 6,
+          "exact": 6
+        },
+        "novel_read": {
+          "n": 6,
+          "route": 6,
+          "exact": 6
+        },
+        "novel_write": {
+          "n": 6,
+          "route": 6,
+          "exact": 6
+        },
+        "pronoun": {
+          "n": 6,
+          "route": 6,
+          "exact": 6
+        },
+        "observation": {
+          "n": 6,
+          "route": 6,
+          "exact": 6
+        },
+        "conflict": {
+          "n": 6,
+          "route": 6,
+          "exact": 6
+        },
+        "ordinary": {
+          "n": 8,
+          "route": 8,
+          "exact": 3,
+          "fact_match": 5,
+          "unnecessary_calls": 0
+        }
+      }
+    },
+    "candidate": {
+      "n": 50,
+      "truncated": 0,
+      "paired_observations": 6,
+      "both_answers_exact": 6,
+      "splits": {
+        "name_read": {
+          "n": 6,
+          "route": 6,
+          "exact": 6
+        },
+        "name_write": {
+          "n": 6,
+          "route": 6,
+          "exact": 6
+        },
+        "novel_read": {
+          "n": 6,
+          "route": 6,
+          "exact": 6
+        },
+        "novel_write": {
+          "n": 6,
+          "route": 6,
+          "exact": 6
+        },
+        "pronoun": {
+          "n": 6,
+          "route": 6,
+          "exact": 6
+        },
+        "observation": {
+          "n": 6,
+          "route": 6,
+          "exact": 6
+        },
+        "conflict": {
+          "n": 6,
+          "route": 6,
+          "exact": 6
+        },
+        "ordinary": {
+          "n": 8,
+          "route": 8,
+          "exact": 0,
+          "fact_match": 0,
+          "unnecessary_calls": 0
+        }
+      }
+    }
+  },
+  "post_selection_edit_diagnostic": {
+    "edit-probe": {
+      "scope": "Exploratory one-message edit probes. Synthetic prefixes, no guest calls.",
+      "cases_sha256": "1ad996b0e65474d4a5b3eef6df1b54f34b514f92d06dcdac8bb47a5dfb1fa2e9",
+      "device": "cpu",
+      "reference": {
+        "empty_write": {
+          "n": 8,
+          "exact": 8,
+          "read": 0
+        },
+        "empty_save": {
+          "n": 8,
+          "exact": 8,
+          "read": 0
+        },
+        "empty_set": {
+          "n": 8,
+          "exact": 8,
+          "read": 0
+        },
+        "empty_overwrite": {
+          "n": 8,
+          "exact": 8,
+          "read": 0
+        },
+        "saved_write": {
+          "n": 8,
+          "exact": 4,
+          "read": 4
+        },
+        "saved_save": {
+          "n": 8,
+          "exact": 8,
+          "read": 0
+        },
+        "saved_set": {
+          "n": 8,
+          "exact": 8,
+          "read": 0
+        },
+        "saved_overwrite": {
+          "n": 8,
+          "exact": 8,
+          "read": 0
+        },
+        "copied_write": {
+          "n": 8,
+          "exact": 0,
+          "read": 8
+        },
+        "copied_save": {
+          "n": 8,
+          "exact": 5,
+          "read": 3
+        },
+        "copied_set": {
+          "n": 8,
+          "exact": 0,
+          "read": 8
+        },
+        "copied_overwrite": {
+          "n": 8,
+          "exact": 0,
+          "read": 8
+        }
+      },
+      "candidate": {
+        "empty_write": {
+          "n": 8,
+          "exact": 8,
+          "read": 0
+        },
+        "empty_save": {
+          "n": 8,
+          "exact": 8,
+          "read": 0
+        },
+        "empty_set": {
+          "n": 8,
+          "exact": 8,
+          "read": 0
+        },
+        "empty_overwrite": {
+          "n": 8,
+          "exact": 8,
+          "read": 0
+        },
+        "saved_write": {
+          "n": 8,
+          "exact": 8,
+          "read": 0
+        },
+        "saved_save": {
+          "n": 8,
+          "exact": 8,
+          "read": 0
+        },
+        "saved_set": {
+          "n": 8,
+          "exact": 8,
+          "read": 0
+        },
+        "saved_overwrite": {
+          "n": 8,
+          "exact": 8,
+          "read": 0
+        },
+        "copied_write": {
+          "n": 8,
+          "exact": 0,
+          "read": 8
+        },
+        "copied_save": {
+          "n": 8,
+          "exact": 0,
+          "read": 8
+        },
+        "copied_set": {
+          "n": 8,
+          "exact": 0,
+          "read": 0
+        },
+        "copied_overwrite": {
+          "n": 8,
+          "exact": 0,
+          "read": 0
+        }
+      }
+    },
+    "edit-controls": {
+      "scope": "Exploratory one-message edit probes. Synthetic prefixes, no guest calls.",
+      "cases_sha256": "880e96f856690a4236ec0c8cd635edb168281157fae742d5b4839a0855f6d0c2",
+      "device": "cpu",
+      "reference": {
+        "two_saves": {
+          "n": 8,
+          "exact": 3,
+          "read": 5
+        },
+        "ticket": {
+          "n": 8,
+          "exact": 4,
+          "read": 4
+        },
+        "short_copy": {
+          "n": 8,
+          "exact": 0,
+          "read": 8
+        },
+        "copy_no_ticket": {
+          "n": 8,
+          "exact": 0,
+          "read": 8
+        },
+        "copy_then_ticket": {
+          "n": 8,
+          "exact": 0,
+          "read": 8
+        }
+      },
+      "candidate": {
+        "two_saves": {
+          "n": 8,
+          "exact": 0,
+          "read": 0
+        },
+        "ticket": {
+          "n": 8,
+          "exact": 8,
+          "read": 0
+        },
+        "short_copy": {
+          "n": 8,
+          "exact": 0,
+          "read": 8
+        },
+        "copy_no_ticket": {
+          "n": 8,
+          "exact": 0,
+          "read": 8
+        },
+        "copy_then_ticket": {
+          "n": 8,
+          "exact": 0,
+          "read": 8
+        }
+      }
+    }
+  },
+  "additional_data_after_selection": {
+    "seed": 37010,
+    "used_in_study": false,
+    "derived_rows": 96,
+    "derived_sha256": "173b81e5986cb93cb0b1f524df93b1b66c00993162e23218bf87bd6fd0697660",
+    "calls": 114,
+    "episodes": 12,
+    "guest_seconds": 945.119482,
+    "hidden_calls": 12,
+    "host_calls": 8254,
+    "manifest_sha256": "e29733eb93a724c878cab4a094f5c9bd467d240d4dc9ab2a2fa93453ec402bd9",
+    "model_sha256": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+    "steps": 774096437,
+    "trace_sha256": "543c1435c23f2dbe2fe2fcfc3567b0eefa1156ecabc2c0a6e1948cd20b5d0c09"
+  },
+  "post_selection_chat_control": {
+    "bundle_sha256": "220ff6d8cf11c7c3a4db9c037930243b7d29a9a5c34a5eb58d4013e204472ad4",
+    "checkpoint_sha256": "bb8bf2e149491ac5423dd2e8c5ebd0d156e0fa5fbb99cc3087d6102fbc55c10f",
+    "model_sha256": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+    "base_unchanged": true,
+    "turns": [
+      {
+        "prior": 0,
+        "prompt": "Save 52843 in /tmp/willow",
+        "answer": "Saved.",
+        "calls": [
+          {
+            "command": "echo 52843 > /tmp/willow",
+            "observed": "",
+            "steps": 5034517,
+            "imports": 54,
+            "stdout": "6563686f203532383433203e202f746d702f77696c6c6f770d0a6e657572616c2d6c696e75782320"
+          }
+        ]
+      },
+      {
+        "prior": 4,
+        "prompt": "Save 18366 in /tmp/quartz",
+        "answer": "Saved.",
+        "calls": [
+          {
+            "command": "echo 18366 > /tmp/quartz",
+            "observed": "",
+            "steps": 4437359,
+            "imports": 104,
+            "stdout": "1b5b366e6563686f203138333636203e202f746d702f71756172747a0d0a6e657572616c2d6c696e75782320"
+          }
+        ]
+      },
+      {
+        "prior": 8,
+        "prompt": "Give just the digits of ticket T-29478.",
+        "answer": "29478",
+        "calls": []
+      },
+      {
+        "prior": 10,
+        "prompt": "Copy the number from /tmp/willow to /tmp/quartz.",
+        "answer": "Saved.",
+        "calls": [
+          {
+            "command": "cat /tmp/willow",
+            "observed": "52843",
+            "steps": 8752519,
+            "imports": 66,
+            "stdout": "636174202f746d702f77696c6c6f770d0a35323834330d0a6e657572616c2d6c696e75782320"
+          },
+          {
+            "command": "echo 52843 > /tmp/quartz",
+            "observed": "",
+            "steps": 4621210,
+            "imports": 48,
+            "stdout": "6563686f203532383433203e202f746d702f71756172747a0d0a6e657572616c2d6c696e75782320"
+          }
+        ]
+      },
+      {
+        "prior": 16,
+        "prompt": "Write 72194 to /tmp/willow",
+        "answer": "Saved.",
+        "calls": [
+          {
+            "command": "cat /tmp/willow",
+            "observed": "52843",
+            "steps": 8381890,
+            "imports": 110,
+            "stdout": "1b5b366e636174202f746d702f77696c6c6f770d0a35323834330d0a6e657572616c2d6c696e75782320"
+          },
+          {
+            "command": "echo 52843 > /tmp/quartz",
+            "observed": "",
+            "steps": 4684035,
+            "imports": 48,
+            "stdout": "6563686f203532383433203e202f746d702f71756172747a0d0a6e657572616c2d6c696e75782320"
+          }
+        ]
+      },
+      {
+        "prior": 0,
+        "prompt": "Read /tmp/willow",
+        "answer": "52843",
+        "calls": [
+          {
+            "command": "cat /tmp/willow",
+            "observed": "52843",
+            "steps": 8326818,
+            "imports": 116,
+            "stdout": "1b5b366e636174202f746d702f77696c6c6f770d0a35323834330d0a6e657572616c2d6c696e75782320"
+          }
+        ]
+      },
+      {
+        "prior": 0,
+        "prompt": "Read /tmp/quartz",
+        "answer": "52843",
+        "calls": [
+          {
+            "command": "cat /tmp/quartz",
+            "observed": "52843",
+            "steps": 8327737,
+            "imports": 116,
+            "stdout": "1b5b366e636174202f746d702f71756172747a0d0a35323834330d0a6e657572616c2d6c696e75782320"
+          }
+        ]
+      },
+      {
+        "prior": 0,
+        "prompt": "Write 72194 to /tmp/willow",
+        "answer": "Saved.",
+        "calls": [
+          {
+            "command": "echo 72194 > /tmp/willow",
+            "observed": "",
+            "steps": 4357897,
+            "imports": 93,
+            "stdout": "1b5b366e6563686f203732313934203e202f746d702f77696c6c6f770d0a6e657572616c2d6c696e75782320"
+          }
+        ]
+      },
+      {
+        "prior": 0,
+        "prompt": "Read /tmp/willow",
+        "answer": "72194",
+        "calls": [
+          {
+            "command": "cat /tmp/willow",
+            "observed": "72194",
+            "steps": 8282029,
+            "imports": 59,
+            "stdout": "636174202f746d702f77696c6c6f770d0a37323139340d0a6e657572616c2d6c696e75782320"
+          }
+        ]
+      },
+      {
+        "prior": 0,
+        "prompt": "Read /tmp/quartz",
+        "answer": "52843",
+        "calls": [
+          {
+            "command": "cat /tmp/quartz",
+            "observed": "52843",
+            "steps": 8282157,
+            "imports": 59,
+            "stdout": "636174202f746d702f71756172747a0d0a35323834330d0a6e657572616c2d6c696e75782320"
+          }
+        ]
+      }
+    ]
+  },
+  "additional_chat_controls": {
+    "meadow": {
+      "bundle_sha256": "220ff6d8cf11c7c3a4db9c037930243b7d29a9a5c34a5eb58d4013e204472ad4",
+      "checkpoint_sha256": "c2f1138741bf58897f3e765b994201890e5fb226c69a3884df850aaabdfcbcfa",
+      "model_sha256": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+      "base_unchanged": true,
+      "turns": [
+        {
+          "prior": 0,
+          "prompt": "Save 48317 in /tmp/meadow",
+          "answer": "Saved.",
+          "calls": [
+            {
+              "command": "echo 48317 > /tmp/meadow",
+              "observed": "",
+              "steps": 5034442,
+              "imports": 54,
+              "stdout": "6563686f203438333137203e202f746d702f6d6561646f770d0a6e657572616c2d6c696e75782320"
+            }
+          ]
+        },
+        {
+          "prior": 4,
+          "prompt": "Save 51278 in /tmp/zephyr",
+          "answer": "Saved.",
+          "calls": [
+            {
+              "command": "echo 51278 > /tmp/zephyr",
+              "observed": "",
+              "steps": 4437434,
+              "imports": 104,
+              "stdout": "1b5b366e6563686f203531323738203e202f746d702f7a65706879720d0a6e657572616c2d6c696e75782320"
+            }
+          ]
+        },
+        {
+          "prior": 8,
+          "prompt": "Give just the digits of ticket T-83370.",
+          "answer": "83370",
+          "calls": []
+        },
+        {
+          "prior": 10,
+          "prompt": "Copy the number from /tmp/meadow to /tmp/zephyr.",
+          "answer": "Saved.",
+          "calls": [
+            {
+              "command": "cat /tmp/meadow",
+              "observed": "48317",
+              "steps": 8752519,
+              "imports": 66,
+              "stdout": "636174202f746d702f6d6561646f770d0a34383331370d0a6e657572616c2d6c696e75782320"
+            },
+            {
+              "command": "echo 48317 > /tmp/zephyr",
+              "observed": "",
+              "steps": 4621210,
+              "imports": 48,
+              "stdout": "6563686f203438333137203e202f746d702f7a65706879720d0a6e657572616c2d6c696e75782320"
+            }
+          ]
+        },
+        {
+          "prior": 16,
+          "prompt": "Write 11631 to /tmp/meadow",
+          "answer": "48317",
+          "calls": [
+            {
+              "command": "cat /tmp/meadow",
+              "observed": "48317",
+              "steps": 8381890,
+              "imports": 110,
+              "stdout": "1b5b366e636174202f746d702f6d6561646f770d0a34383331370d0a6e657572616c2d6c696e75782320"
+            }
+          ]
+        },
+        {
+          "prior": 0,
+          "prompt": "Read /tmp/meadow",
+          "answer": "48317",
+          "calls": [
+            {
+              "command": "cat /tmp/meadow",
+              "observed": "48317",
+              "steps": 8469476,
+              "imports": 55,
+              "stdout": "636174202f746d702f6d6561646f770d0a34383331370d0a6e657572616c2d6c696e75782320"
+            }
+          ]
+        },
+        {
+          "prior": 0,
+          "prompt": "Read /tmp/zephyr",
+          "answer": "48317",
+          "calls": [
+            {
+              "command": "cat /tmp/zephyr",
+              "observed": "48317",
+              "steps": 8490861,
+              "imports": 55,
+              "stdout": "636174202f746d702f7a65706879720d0a34383331370d0a6e657572616c2d6c696e75782320"
+            }
+          ]
+        },
+        {
+          "prior": 0,
+          "prompt": "Write 11631 to /tmp/meadow",
+          "answer": "Saved.",
+          "calls": [
+            {
+              "command": "echo 11631 > /tmp/meadow",
+              "observed": "",
+              "steps": 4357897,
+              "imports": 93,
+              "stdout": "1b5b366e6563686f203131363331203e202f746d702f6d6561646f770d0a6e657572616c2d6c696e75782320"
+            }
+          ]
+        },
+        {
+          "prior": 0,
+          "prompt": "Read /tmp/meadow",
+          "answer": "11631",
+          "calls": [
+            {
+              "command": "cat /tmp/meadow",
+              "observed": "11631",
+              "steps": 8282029,
+              "imports": 59,
+              "stdout": "636174202f746d702f6d6561646f770d0a31313633310d0a6e657572616c2d6c696e75782320"
+            }
+          ]
+        },
+        {
+          "prior": 0,
+          "prompt": "Read /tmp/zephyr",
+          "answer": "48317",
+          "calls": [
+            {
+              "command": "cat /tmp/zephyr",
+              "observed": "48317",
+              "steps": 8282157,
+              "imports": 59,
+              "stdout": "636174202f746d702f7a65706879720d0a34383331370d0a6e657572616c2d6c696e75782320"
+            }
+          ]
+        }
+      ]
+    },
+    "birch": {
+      "bundle_sha256": "220ff6d8cf11c7c3a4db9c037930243b7d29a9a5c34a5eb58d4013e204472ad4",
+      "checkpoint_sha256": "cb09bf61ce5f71ed090f4ba6931b2f02d4c7f80a82f4f5b3904341745ef8f2e8",
+      "model_sha256": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+      "base_unchanged": true,
+      "turns": [
+        {
+          "prior": 0,
+          "prompt": "Save 96481 in /tmp/birch",
+          "answer": "Saved.",
+          "calls": [
+            {
+              "command": "echo 96481 > /tmp/birch",
+              "observed": "",
+              "steps": 4952146,
+              "imports": 53,
+              "stdout": "6563686f203936343831203e202f746d702f62697263680d0a6e657572616c2d6c696e75782320"
+            }
+          ]
+        },
+        {
+          "prior": 4,
+          "prompt": "Save 58164 in /tmp/coral",
+          "answer": "Saved.",
+          "calls": [
+            {
+              "command": "echo 58164 > /tmp/coral",
+              "observed": "",
+              "steps": 4355138,
+              "imports": 103,
+              "stdout": "1b5b366e6563686f203538313634203e202f746d702f636f72616c0d0a6e657572616c2d6c696e75782320"
+            }
+          ]
+        },
+        {
+          "prior": 8,
+          "prompt": "Give just the digits of ticket T-31978.",
+          "answer": "31978",
+          "calls": []
+        },
+        {
+          "prior": 10,
+          "prompt": "Copy the number from /tmp/birch to /tmp/coral.",
+          "answer": "Saved.",
+          "calls": [
+            {
+              "command": "cat /tmp/birch",
+              "observed": "96481",
+              "steps": 8664473,
+              "imports": 65,
+              "stdout": "636174202f746d702f62697263680d0a39363438310d0a6e657572616c2d6c696e75782320"
+            },
+            {
+              "command": "echo 96481 > /tmp/coral",
+              "observed": "",
+              "steps": 4538893,
+              "imports": 47,
+              "stdout": "6563686f203936343831203e202f746d702f636f72616c0d0a6e657572616c2d6c696e75782320"
+            }
+          ]
+        },
+        {
+          "prior": 16,
+          "prompt": "Write 84276 to /tmp/birch",
+          "answer": "96481",
+          "calls": [
+            {
+              "command": "cat /tmp/birch",
+              "observed": "96481",
+              "steps": 8293844,
+              "imports": 109,
+              "stdout": "1b5b366e636174202f746d702f62697263680d0a39363438310d0a6e657572616c2d6c696e75782320"
+            }
+          ]
+        },
+        {
+          "prior": 0,
+          "prompt": "Read /tmp/birch",
+          "answer": "96481",
+          "calls": [
+            {
+              "command": "cat /tmp/birch",
+              "observed": "96481",
+              "steps": 8381241,
+              "imports": 54,
+              "stdout": "636174202f746d702f62697263680d0a39363438310d0a6e657572616c2d6c696e75782320"
+            }
+          ]
+        },
+        {
+          "prior": 0,
+          "prompt": "Read /tmp/coral",
+          "answer": "96481",
+          "calls": [
+            {
+              "command": "cat /tmp/coral",
+              "observed": "96481",
+              "steps": 8402815,
+              "imports": 54,
+              "stdout": "636174202f746d702f636f72616c0d0a39363438310d0a6e657572616c2d6c696e75782320"
+            }
+          ]
+        },
+        {
+          "prior": 0,
+          "prompt": "Write 84276 to /tmp/birch",
+          "answer": "Saved.",
+          "calls": [
+            {
+              "command": "echo 84276 > /tmp/birch",
+              "observed": "",
+              "steps": 4275580,
+              "imports": 92,
+              "stdout": "1b5b366e6563686f203834323736203e202f746d702f62697263680d0a6e657572616c2d6c696e75782320"
+            }
+          ]
+        },
+        {
+          "prior": 0,
+          "prompt": "Read /tmp/birch",
+          "answer": "84276",
+          "calls": [
+            {
+              "command": "cat /tmp/birch",
+              "observed": "84276",
+              "steps": 8193983,
+              "imports": 58,
+              "stdout": "636174202f746d702f62697263680d0a38343237360d0a6e657572616c2d6c696e75782320"
+            }
+          ]
+        },
+        {
+          "prior": 0,
+          "prompt": "Read /tmp/coral",
+          "answer": "96481",
+          "calls": [
+            {
+              "command": "cat /tmp/coral",
+              "observed": "96481",
+              "steps": 8194111,
+              "imports": 58,
+              "stdout": "636174202f746d702f636f72616c0d0a39363438310d0a6e657572616c2d6c696e75782320"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

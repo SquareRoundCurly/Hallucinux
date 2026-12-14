@@ -110,14 +110,10 @@ class KernelTasks(KernelSession):
 
     @contextmanager
     def _task_idle(self, *, allow_terminated=False):
-        if not self._task_lock.acquire(blocking=False):
-            raise RuntimeError("task workspace is already executing an operation")
-        try:
+        with self._operation(self._task_lock, "task workspace"):
             if self.terminated is not None and not allow_terminated:
                 raise RuntimeError(f"task workspace terminated: {self.terminated}")
             yield
-        finally:
-            self._task_lock.release()
 
     def _ret_from_fork(self):
         index = self.model.exports.get("ret_from_fork")
@@ -154,7 +150,7 @@ class KernelTasks(KernelSession):
             if self.active_task is not None or self._fresh_entry or self._parked:
                 raise TaskProtocolError("idle workspace contains task contexts")
             return
-        validate_state(self.model, self.state)
+        self._validate_state(self.model, self.state)
         if self.active_task is not None:
             _identity(self.active_task)
             if self.active_task in self._parked:
@@ -233,7 +229,7 @@ class KernelTasks(KernelSession):
                 raise TaskProtocolError("switch prev differs from the active task identity")
             if prev in self._parked:
                 raise TaskProtocolError("previous task already has a parked continuation")
-            shared = self.state.clone() if memory_inputs else self.state
+            shared = self._clone_state(self.state) if memory_inputs else self.state
             self._apply_memory_inputs(shared, memory_inputs)
             parked = dict(self._parked)
             if not prev_dead:
@@ -250,7 +246,7 @@ class KernelTasks(KernelSession):
                     raise TaskProtocolError("switch to unknown task")
                 continuation = parked.pop(next_)
                 candidate = continuation.activate(shared.globals, shared.memory)
-                validate_state(self.model, candidate)
+                self._validate_state(self.model, candidate)
                 if self._switch_request(candidate)[0] != next_:
                     raise TaskProtocolError("parked request has the wrong task identity")
                 response = torch.tensor([_word(prev, "i64")], dtype=torch.float64)

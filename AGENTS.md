@@ -43,3 +43,9 @@ Goal 008 VM into a small pretrained decoder. Keep language training isolated
 from the exact FP64 kernel. Distinguish forced calls and synthetic training
 examples from autonomous live guest runs. Never infer the command from user
 text outside the decoder or invent console results.
+
+[Goal 010](docs/goals/010-neural-linux-latency.md) compares the original
+Goal 009 bundle against commit `2d690a9` on identical prompts and complete
+workspace states. Keep performance measurements separate from language
+training. Choose adapters on development results before opening the test
+split. Preserve the original bundle, snapshots and independent Linux checks.

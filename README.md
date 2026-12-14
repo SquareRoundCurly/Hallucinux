@@ -18,9 +18,38 @@ PYTHONPATH=src artifacts/unkernel/cuda-env/bin/python scripts/chat_graft.py \
 Try `Save 12345 in /tmp/orbit`, then `Read it back.` Use `/clear` and ask
 `Tell me the contents of /tmp/orbit` to test the guest without the chat.
 `/quit` exits. Run the same command again to restore the saved guest.
-Warm turns took about 22 seconds for a write and 38–39 seconds for a read.
+On the experiment laptop, [paired measurements](docs/experiments/010-results.md)
+with this same model gave median warm turns of 8.54 seconds for a write and
+12.30 seconds for a blind read. A fresh process also pays setup and save costs.
 The prototype focuses on short numeric files under BusyBox `/bin/sh`.
 It can emit incorrect commands and answers. Use disposable guest data.
+
+### Try the Goal 010 adapter
+
+The [separate experimental bundle](docs/experiments/010-results.md) can
+read a file, choose the next command from the observed value, then report
+the result. After copying a file, an edit can target the wrong path. In
+[three paired checks](docs/experiments/010-results.md#changing-only-the-chat-in-a-live-workspace)
+clearing the chat before naming the file again helped. Use `/clear` and
+verify both files.
+
+With the new bundle on this laptop, try two independent processes.
+
+```sh
+export PYTHONPATH=src
+py=artifacts/unkernel/cuda-env/bin/python
+model=artifacts/goal010/selected/linux-135m.nvm
+session=artifacts/goal010/my-demo.pt
+"$py" scripts/chat_graft.py --bundle "$model" --session "$session" \
+  --ask 'Save 31764 in /tmp/orbit'
+"$py" scripts/chat_graft.py --bundle "$model" --session "$session" \
+  --ask 'Read /tmp/orbit and add 29 in the shell.'
+```
+
+With a fresh session the second process read `31764`, issued
+`expr 31764 + 29` and answered `31793`. Omit `--ask` to chat interactively.
+For a new checkout, follow the [training](docs/experiments/010-training-data.md)
+and [packaging](docs/experiments/010-skills.md) instructions first.
 
 ## How the project started
 
@@ -278,6 +307,7 @@ runner and independent verification without changing the earlier byte experiment
 - [Unkernel compatibility and scaling feasibility](docs/goals/007-unkernel-feasibility.md)
 - [Complete minimal unkernel compilation into model weights](docs/goals/008-unkernel-model-weights.md)
 - [Grafted Linux language model](docs/goals/009-grafted-linux-language-model.md)
+- [Faster Linux turns and multi-turn language training](docs/goals/010-neural-linux-latency.md)
 - [Initial idea and research context](docs/initial%20idea.md)
 
 See the [live runs and language controls](docs/experiments/009-grafted-linux.md)
