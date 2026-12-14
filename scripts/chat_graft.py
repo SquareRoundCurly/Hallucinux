@@ -7,13 +7,17 @@ from pathlib import Path
 
 import torch
 
-from neural_vm.graft import MAX_CALLS, GraftedLinux
+from neural_vm import graft_python_pins as micro
+from neural_vm.graft import DEFAULT_MAX_STEPS, MAX_CALLS, GraftedLinux
+from neural_vm.graft_bundle import READY
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundle", type=Path, default=Path("artifacts/graft/linux-135m.nvm"))
-    parser.add_argument("--ready", type=Path, default=Path("artifacts/unkernel/driver/ready.pt"))
+    parser.add_argument(
+        "--ready", type=Path, help="override the clean shell snapshot for this bundle's kernel"
+    )
     parser.add_argument(
         "--device", choices=("cpu", "cuda"), default="cpu", help="language branch only"
     )
@@ -31,12 +35,22 @@ def main():
         choices=range(MAX_CALLS + 1),
         help=f"guest calls per turn (0–{MAX_CALLS}, default {MAX_CALLS} for Qwen, 2 for SmolLM)",
     )
-    parser.add_argument("--max-steps", type=int, default=30000000)
+    parser.add_argument(
+        "--max-steps",
+        type=int,
+        help=(
+            "maximum neural CPU transitions per command "
+            f"(default {micro.DEFAULT_MAX_STEPS:,} for Goal 014, "
+            f"{DEFAULT_MAX_STEPS:,} for earlier kernels)"
+        ),
+    )
     args = parser.parse_args()
-    if args.max_steps < 1:
+    if args.max_steps is not None and args.max_steps < 1:
         parser.error("max-steps must be positive")
     if args.session and any(
-        args.session.resolve() == p.resolve() for p in (args.bundle, args.ready)
+        args.session.resolve() == p.resolve()
+        for p in (args.bundle, args.ready, READY, micro.READY)
+        if p is not None
     ):
         parser.error("use a separate session file")
     torch.set_num_threads(1)

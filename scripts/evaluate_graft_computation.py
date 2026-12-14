@@ -1,9 +1,10 @@
-"""Goal 013 matched gold-prefix or autonomous Linux evaluation and shard verification."""
+"""Matched gold-prefix or autonomous Linux and Python evaluation with shard verification."""
 
 import argparse
 import hashlib
 import json
 import os
+import re
 import subprocess
 from dataclasses import asdict
 from pathlib import Path
@@ -34,6 +35,7 @@ from merge_graft_scenarios import (
     sha,
 )
 
+from neural_vm import graft_python_eval, graft_python_pins
 from neural_vm.graft import MAX_CALLS, VM, GraftedLinux, load_decoder, uses_qwen
 from neural_vm.graft_computation_eval import RESERVED, answer_matches, trials
 from neural_vm.graft_language import CALL, QWEN_SYSTEM, digest
@@ -49,6 +51,30 @@ SCOPES = {
 def _operands(command):
     _, left, _, right = command.split()
     return tuple(sorted((int(left), int(right))))
+
+
+def audit_python(path):
+    """Reserve prompts and paths throughout the mix and literals in Python tasks."""
+    prompts = {
+        c.turns[0].prompt.casefold() for s in ("dev", "test") for c in graft_python_eval.trials(s)
+    }
+    paths = {fields[-1] for fields in graft_python_eval.INPUTS.values()}
+    numbers = {str(n) for fields in graft_python_eval.INPUTS.values() for n in fields[:-1]}
+    count = 0
+    with path.open(encoding="utf-8") as data:
+        for count, line in enumerate(data, 1):
+            for role, text in json.loads(line)["chat"]:
+                if any(name in text for name in paths):
+                    raise ValueError(f"held-out path in training row {count}")
+                if role == "user" and text.strip().casefold() in prompts:
+                    raise ValueError(f"held-out prompt in training row {count}")
+                if role == "assistant" and text.startswith(
+                    (CALL + "python ", CALL + "micropython ")
+                ):
+                    if numbers.intersection(re.findall(r"\d+", text)):
+                        raise ValueError(f"held-out Python input in training row {count}")
+    require(count, "empty training file")
+    return dict(rows=count, sha256=digest(path), held_out_hits=0)
 
 
 def audit_training(path):
@@ -218,11 +244,15 @@ def validate(report):
     for audit in cfg["training"]:
         sha(audit["sha256"])
         require(audit["rows"] > 0 and audit["held_out_hits"] == 0, "training overlaps evaluation")
+    python = cfg.get("suite") == "python"
+    require(cfg.get("suite", "computation") in ("python", "computation"), "invalid suite")
     if mode == "live" or "bundle_sha256" in cfg:
         sha(cfg["bundle_sha256"])
         sha(cfg["ready_sha256"])
-        require(cfg["vm"] == VM, "kernel fingerprint mismatch")
-    cases = trials(cfg["split"])
+        require(
+            cfg["vm"] == (graft_python_pins.VM if python else VM), "kernel fingerprint mismatch"
+        )
+    cases = graft_python_eval.trials(cfg["split"]) if python else trials(cfg["split"])
     start, count = cfg["start"], cfg["count"]
     require(
         type(start) is int and type(count) is int and 0 <= start < start + count <= len(cases),
@@ -297,6 +327,8 @@ def merge(paths, *, split=None):
 
 def run(args, cases):
     mode = "live" if args.live else "greedy"
+    python = getattr(args, "python", False)
+    audit = audit_python if python else audit_training
     config = dict(
         mode=mode,
         split=args.split,
@@ -309,8 +341,10 @@ def run(args, cases):
         max_tokens=MAX_TOKENS,
         max_calls=args.max_calls,
         cases_sha256=cases_digest(cases),
-        training=[audit_training(path) for path in args.training],
+        training=[audit(path) for path in args.training],
     )
+    if python:
+        config["suite"] = "python"
     if args.bundle:
         model = GraftedLinux.load(args.bundle, args.ready, device=args.device)
         language = model.language
@@ -366,7 +400,8 @@ def main():
     source.add_argument("--bundle", type=Path, help="offline or live model")
     source.add_argument("--merge", type=Path, nargs="+", help="complete disjoint JSON reports")
     parser.add_argument("--base", type=Path, default=Path("artifacts/goal012/base"))
-    parser.add_argument("--ready", type=Path, default=Path("artifacts/unkernel/driver/ready.pt"))
+    parser.add_argument("--ready", type=Path)
+    parser.add_argument("--python", action="store_true", help="Goal 014 MicroPython challenges")
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--split", choices=("dev", "test"), default="dev")
     parser.add_argument("--training", action="append", type=Path, default=[], help="JSONL to audit")
@@ -380,7 +415,11 @@ def main():
         parser.error("--live requires --bundle")
     if args.output.exists() or args.output.is_symlink():
         parser.error("use a new report file")
-    cases = trials(args.split)
+    if args.ready is None:
+        args.ready = (
+            graft_python_pins.READY if args.python else Path("artifacts/unkernel/driver/ready.pt")
+        )
+    cases = graft_python_eval.trials(args.split) if args.python else trials(args.split)
     end = args.start + args.count if args.count is not None else len(cases)
     if not 0 <= args.start < end <= len(cases):
         parser.error("invalid --start and --count")
@@ -389,6 +428,7 @@ def main():
             parser.error("--merge requires whole-suite coverage and uses the recorded data audits")
         try:
             report = merge(args.merge, split=args.split)
+            require((report["config"].get("suite") == "python") == args.python, "unexpected suite")
         except (ValueError, OSError) as exc:
             parser.error(str(exc))
         args.output.parent.mkdir(exist_ok=True, parents=True)

@@ -1,0 +1,31 @@
+{
+  "mode": "gated",
+  "inputs": {
+    "parent": "e2bf67b8a6a4e2343307764ff15db328373897206265a697cb96942e01d2995c",
+    "workspace": "5ca93ead8b2a552e1960f88d90b4158bb0f8c901910596248badc4210125e5dd",
+    "gate": "ff37e6e379580ae52cfaf8f41c309e8e5b903f4a8bbcf2af4d6a23a9b3e52c40"
+  },
+  "vm": "3300002d16490d4e779f80ed7ba5347580c353d0fb1c4302f4803b8cef26d58a",
+  "base_cpu": "59c3a98afaee0246b4d40dc98267576ab85e2d14106e447c4d93eaa75781fdef",
+  "bundle_sha256": "c7462b6b50887b83a1c38d39325d9b9b60a6345dc44db7490ace6493829611fe",
+  "bundle_bytes": 1220917977,
+  "manifest_date_time": [
+    2026,
+    12,
+    14,
+    20,
+    40,
+    8
+  ],
+  "adapter_sha256": "bc572a5c3809fef8b65376603f33aad06787859727b87aac1e84d896e79a9444",
+  "base_sha256": {
+    "config.json": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+    "model.safetensors": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+  },
+  "format": "neural-vm.linux-graft.v1",
+  "kernel_sha256": "d153461e0f215a7d1b3333417df1682c65f3d560dc1997ec78ac1dca3eb3d0e9",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+}

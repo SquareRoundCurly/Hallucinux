@@ -65,3 +65,9 @@ sixteen internal Linux calls per Qwen turn. Preserve the selected weights,
 keep command traces opt-in and separate forced setup from model decisions.
 Compare matched prompts with and without execution. Report fully specified
 arithmetic separately from questions that require hidden guest data.
+
+[Goal 014](docs/goals/014-python-inside-hallucinux.md) embeds the same
+MicroPython executable under `micropython` and `python` in the guest.
+Keep its kernel and snapshots separate from earlier models. Python generated
+by Qwen must execute inside neural Linux. Distinguish direct guest probes
+from autonomous turns and keep previous models reproducible.

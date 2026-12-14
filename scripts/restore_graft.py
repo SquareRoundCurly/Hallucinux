@@ -3,6 +3,7 @@
 import argparse
 from pathlib import Path
 
+from neural_vm import graft_python_pins as micro
 from neural_vm.graft_bundle import restore_bundle
 
 CHECKPOINTS = Path(__file__).resolve().parents[1] / "models"
@@ -15,21 +16,25 @@ def main():
     selection.add_argument(
         "--goal013", action="store_true", help="restore the selected Goal 013 Qwen"
     )
-    parser.add_argument("--base", type=Path)
-    parser.add_argument(
-        "--kernel", type=Path, default=Path("artifacts/unkernel/full-model/compact.pt")
+    selection.add_argument(
+        "--goal014", action="store_true", help="restore Qwen with the frozen MicroPython guest"
     )
+    parser.add_argument("--base", type=Path)
+    parser.add_argument("--kernel", type=Path)
     parser.add_argument("--output", type=Path, help="new .nvm file to create")
     args = parser.parse_args()
-    candidate = "selected" if args.goal013 else args.candidate
-    goal = {"selected": "013", "gated3": "012"}.get(candidate, "011")
-    qwen = goal in ("012", "013")
+    candidate = args.candidate or "selected"
+    goal = "014" if args.goal014 else {"selected": "013", "gated3": "012"}.get(candidate, "011")
+    qwen = goal != "011"
+    kernel = args.kernel or (
+        micro.KERNEL if args.goal014 else Path("artifacts/unkernel/full-model/compact.pt")
+    )
     filename = "linux-0.5b.nvm" if qwen else "linux-135m.nvm"
     base = args.base or Path("artifacts/goal012/base" if qwen else "artifacts/graft/base")
     path = args.output or Path(f"artifacts/goal{goal}/restored") / candidate / filename
     directory = CHECKPOINTS / f"goal-{goal}" / candidate
     try:
-        sha = restore_bundle(path, base, args.kernel, directory)
+        sha = restore_bundle(path, base, kernel, directory)
     except FileExistsError:
         parser.error(f"{path} already exists. Choose an unused --output path.")
     except (OSError, ValueError) as exc:

@@ -9,6 +9,8 @@ from unittest.mock import Mock
 import pytest
 from torch import nn
 
+from neural_vm import graft_bundle as bundle
+from neural_vm import graft_python_pins as micro
 from neural_vm.graft import GraftedLinux, Session
 from neural_vm.graft_workspace import WorkspaceResult
 
@@ -76,6 +78,53 @@ def test_no_guest_budget_prints_direct_answers_but_never_runs_or_traces_calls(ch
     assert "turn limit" in err and "pwd" not in err
     chat.model.engine.execute.assert_not_called()
     chat.session.workspace.discard.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "vm, expected",
+    [(None, 30_000_000), (bundle.VM, 30_000_000), (micro.VM, 100_000_000)],
+)
+def test_default_step_budget_follows_the_kernel_for_chat_and_forced_calls(chat, vm, expected):
+    if vm is not None:
+        chat.model._vm = vm
+    chat.model.language.generate.side_effect = ["linux\npwd", "/tmp"]
+    chat.model.engine.execute.return_value = reply("/tmp")
+    assert chat.run("--ask", "Where?") == 0
+    execute = chat.model.engine.execute
+    execute.assert_called_once_with(chat.session.workspace, "pwd", max_steps=expected)
+    chat.model.invoke(chat.session, "linux\nls")
+    execute.assert_called_with(chat.session.workspace, "ls", max_steps=expected)
+    chat.model.invoke(chat.session, "linux\nls", max_steps=1234)
+    execute.assert_called_with(chat.session.workspace, "ls", max_steps=1234)
+
+
+@pytest.mark.parametrize("vm", [bundle.VM, micro.VM])
+def test_guest_budget_and_clean_shell_override(chat, tmp_path, vm):
+    ready = tmp_path / "ready.pt"
+    chat.model._vm = vm
+    chat.model.language.generate.side_effect = ["linux\npython -c 'print(42)'", "42"]
+    chat.model.engine.execute.return_value = reply("42")
+    assert chat.run("--ready", str(ready), "--max-steps", "80000000", "--ask", "Compute.") == 0
+    assert GraftedLinux.load.call_args.args[1] == ready
+    chat.model.engine.execute.assert_called_once_with(
+        chat.session.workspace, "python -c 'print(42)'", max_steps=80_000_000
+    )
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        ("--max-steps", "0"),
+        ("--session", str(bundle.READY)),
+        ("--session", str(micro.READY)),
+        ("--session", "clean.pt", "--ready", "clean.pt"),
+    ],
+)
+def test_rejects_bad_step_limit_or_snapshot_overwrite(chat, args):
+    with pytest.raises(SystemExit) as exc:
+        chat.run(*args)
+    assert exc.value.code == 2
+    GraftedLinux.load.assert_not_called()
 
 
 def test_context_overflow_after_a_write_preserves_last_saved_turn(chat, tmp_path, capsys):

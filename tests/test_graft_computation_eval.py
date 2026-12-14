@@ -276,3 +276,85 @@ def test_live_interference_changes_only_the_actual_readback(suite):
     # A model ignoring a changed readback fails even with the right commands.
     model.language.by_prefix[tuple(chat[:-1])] = pair.variants[0][2]
     assert not interference.run_trial(model, pair, 1)["passed"]
+
+
+def test_python_trials_and_training_overlap(suite, tmp_path):
+    from neural_vm.graft_python_data import RESERVED_NUMBERS, rows
+    from neural_vm.graft_python_eval import INPUTS
+    from neural_vm.graft_python_eval import trials as python_trials
+
+    for split in ("dev", "test"):
+        cases = python_trials(split)
+        assert set(INPUTS[split][:-1]).issubset(RESERVED_NUMBERS)
+        assert len(cases) == len({case.index for case in cases}) == 12
+        assert cases[8].transcript()[:2] == cases[9].transcript()[:2]
+        assert cases[8].fixtures != cases[9].fixtures
+        assert cases[8].transcript()[2] != cases[9].transcript()[2]
+        assert cases[8].transcript()[3] != cases[9].transcript()[3]
+        assert cases[8].turns[0].answer != cases[9].turns[0].answer
+        assert cases[2].turns[0].calls[0][0].startswith("micropython -c ")
+        assert cases[1].turns[0].calls[0][0].startswith("python -c ")
+    assert cases[1].turns[0].answer == "338350"
+    assert cases[10].turns[0].answer == "25502500"
+
+    path = tmp_path / "rows.jsonl"
+    path.write_text("".join(json.dumps(row) + "\n" for row in rows(14014, 100)))
+    assert suite.audit_python(path)["rows"] == 100
+    for key, chat in [
+        ("path", cases[8].transcript()),
+        ("prompt", cases[1].transcript()),
+        ("input", [("assistant", "linux\nmicropython -c 'print(547-1)'")]),
+    ]:
+        path.write_text(json.dumps({"chat": chat}))
+        with pytest.raises(ValueError, match=key):
+            suite.audit_python(path)
+
+
+def test_python_shard_rejects_mismatched_vm_or_suite(suite, tmp_path, monkeypatch):
+    cases = suite.graft_python_eval.trials("test")
+    adapter = tmp_path / "adapter"
+    adapter.write_text("test")
+    monkeypatch.setattr(suite, "load_decoder", lambda *a: Answers(cases))
+    out = tmp_path / "out.json"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["suite", "--python", "--split", "test", "--adapter", str(adapter), "--output", str(out)],
+    )
+    suite.main()
+    report = json.loads(out.read_text())
+    assert report["summary"]["passed"] == 12
+    assert report["summary"]["pairs"] == {"file": True}
+    report["config"].update(vm=VM, bundle_sha256="b" * 64, ready_sha256="c" * 64)
+    with pytest.raises(ValueError, match="kernel fingerprint"):
+        suite.validate(report)
+    report["config"]["vm"] = suite.graft_python_pins.VM
+    suite.validate(report)
+    report["config"]["suite"] = "other"
+    with pytest.raises(ValueError, match="invalid suite"):
+        suite.validate(report)
+
+
+def test_recorded_python_comparison_uses_one_guest_and_distinct_adapters(suite):
+    root = Path(__file__).resolve().parents[1]
+    record = json.loads((root / "examples/graft/goal-014.json").read_text())
+    old, new = (record["live"][key] for key in ("parent", "gated1"))
+    for result in (old, new, *record["greedy"].values()):
+        suite.validate(result)
+        assert result["config"]["suite"] == "python"
+    for field in ("cases_sha256", "vm", "ready_sha256", "max_calls", "device"):
+        assert old["config"][field] == new["config"][field]
+    assert new["config"]["vm"] == suite.graft_python_pins.VM
+    assert old["config"]["adapter_sha256"] != new["config"]["adapter_sha256"]
+    assert new["config"]["adapter_sha256"] == suite.digest(
+        root / "models/goal-014/selected/adapter.pt"
+    )
+    assert record["comparison"]["inputs"] == {
+        "parent": suite.digest(root / "models/goal-013/selected/adapter.pt")
+    }
+    assert new["summary"]["passed"] == 12
+    assert old["summary"]["answers"] == 5
+    assert record["forced"]["passed"]
+    for row in record["forced"]["calls"]:
+        suite.check_call(row)
+        assert row["text"] == row["expected"] and row["valid_console"]

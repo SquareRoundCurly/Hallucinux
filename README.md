@@ -53,6 +53,11 @@ Getting there took a few detours.
    filename. The first 15 files each pointed to the next one. The 16th
    contained the answer.
 
+8. **Give Linux Python.** I put MicroPython in the guest and taught Qwen
+   to write little programs. When I asked for the sum of the squares from
+   1 to 1,000, it [ran a loop inside Linux](docs/experiments/014-results.md)
+   and came back with `333833500`. It took about 86 seconds.
+
 I wanted to see whether the model could use a shell, make decisions based
 on the output and check its own work. When I asked it to remove a line break
 from my shopping list, it read the file, rewrote it and read it again before
@@ -95,6 +100,10 @@ again to resume the saved workspace with an empty chat.
 
 Use disposable files and keep the session private. The model can generate
 commands that overwrite the wrong file.
+
+For Python, use the [MicroPython build](models/goal-014/README.md).
+It has its own Linux image and needs a fresh session. Both `python` and
+`micropython` run the same interpreter inside the guest.
 
 The [lab manual](docs/lab-manual.md) covers the earlier models and the
 [original CPU experiments](docs/lab-manual.md#run-the-first-experiments),

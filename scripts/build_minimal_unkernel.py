@@ -26,6 +26,10 @@ ZIG_FILE = "zig-x86_64-linux-0.16.0.tar.xz"
 ZIG_SHA = "70e49664a74374b48b51e6f3fdfbf437f6395d42509050588bd49abe52ba3d00"
 BUSYBOX_FILE = "busybox-static-1.37.0-r32.apk"
 BUSYBOX_SHA = "677be92640c267bb276d96701dbda9c771fcfea7a08a8b7b43d3b2c67e520834"
+ORIGINAL_BUILD = ROOT / "artifacts/unkernel/minimal-build"
+# The linker embeds its patched Git revision in the kernel banner. Match the
+# patch commits of the original toolchain when provisioning a new build tree.
+LLVM_PATCH_DATE = "1797093980 +0100"
 LIB_STEP = (
     '    b.step("neural-kernel-lib", "Build only the kernel CPU library")'
     ".dependOn(&b.addInstallArtifact(lib_wasm, .{}).step);\n"
@@ -37,22 +41,51 @@ def sha(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def python_entries(binary):
+    """Install a single ARM64 executable and an alias usable even outside the shell."""
+    data = binary.read_bytes()
+    if data[:6] != b"\x7fELF\x02\x01" or data[16:20] != b"\x02\x00\xb7\x00":
+        raise ValueError("expected an AArch64 Linux executable")
+    return [
+        ("bin/micropython", stat.S_IFREG | 0o755, data, 0, 0),
+        ("bin/python", stat.S_IFLNK | 0o777, b"micropython", 0, 0),
+        (
+            "etc/micropython.LICENSES",
+            stat.S_IFREG | 0o644,
+            (binary.parent.parent / "LICENSES").read_bytes(),
+            0,
+            0,
+        ),
+    ]
+
+
 class Build:
-    def __init__(self, path):
+    def __init__(self, path, *, micropython=None, jobs=2):
         self.path = path.resolve()
+        if micropython is not None and self.path == ORIGINAL_BUILD.resolve():
+            raise ValueError("use a separate --build-root for the MicroPython guest")
+        self.micropython = micropython
         self.source = self.path / "unkernel"
         self.linux = self.source / "vendor/src/linux-wasm-kernel"
         self.tools = self.path / "toolchain"
         self.downloads = self.path / "downloads"
         self.output = self.path / "output"
         self.env = os.environ.copy()
+        if self.micropython:
+            # Upstream hashes a binary Git diff (including abbreviated blob IDs)
+            # into the Linux build number. Limit the override to build subprocesses.
+            index = int(self.env.get("GIT_CONFIG_COUNT", "0"))
+            self.env["GIT_CONFIG_COUNT"] = str(index + 1)
+            self.env[f"GIT_CONFIG_KEY_{index}"] = "core.abbrev"
+            self.env[f"GIT_CONFIG_VALUE_{index}"] = "9"
+            self.env.pop("WASM_OPT", None)
         self.env.update(
             PATH=f"{self.tools}/usr/lib/llvm-21/bin:{self.tools}/usr/bin:{self.env['PATH']}",
             BISON_PKGDATADIR=str(self.tools / "usr/share/bison"),
             M4=str(self.tools / "usr/bin/m4"),
             ZIG=str(self.tools / "zig-x86_64-linux-0.16.0/zig"),
             ZIG_GLOBAL_CACHE_DIR=str(self.path / "zig-cache"),
-            JOBS="2",
+            JOBS=str(jobs),
             BINARYEN_CORES="2",
             KW_SMP="0",
             KWEMU_JIT="0",
@@ -197,6 +230,10 @@ class Build:
             zig.write_text(text.replace(anchor, anchor + LIB_STEP))
 
     def linker(self):
+        if self.micropython:
+            self.env["GIT_COMMITTER_DATE"] = LLVM_PATCH_DATE
+            # Preinstall the pinned release before upstream probes the host PATH.
+            self.run(["./kernel/build.sh", "binaryen"], cwd=self.source, log="binaryen.log")
         self.run(["./kernel/build.sh", "toolchain"], cwd=self.source, log="toolchain-build.log")
 
     def kwemu(self):
@@ -256,6 +293,8 @@ class Build:
                 ("dev/null", stat.S_IFCHR | 0o666, b"", 1, 3),
             ]
         )
+        if self.micropython:
+            entries.extend(python_entries(self.micropython))
         for source, target, mode in (
             ("init", "init", 0o755),
             ("inittab", "etc/inittab", 0o644),
@@ -356,7 +395,7 @@ class Build:
             "configuration": {
                 "cpus": 1,
                 "jit_compiled": False,
-                "build_jobs": 2,
+                "build_jobs": int(self.env["JOBS"]),
                 "initramfs": "built into Wasm data; no external initrd",
             },
             "artifacts": {
@@ -384,6 +423,20 @@ class Build:
             },
             "verification": "Source build only; conventional boot and neural execution separate",
         }
+        if self.micropython:
+            for name, mode, data, _, _ in python_entries(self.micropython):
+                record = cpio.get(name, {})
+                if record.get("sha256") != hashlib.sha256(data).hexdigest() or record.get(
+                    "mode"
+                ) != oct(mode):
+                    raise ValueError(f"{name} changed since image generation")
+            report["micropython"] = dict(
+                binary_sha256=sha(self.micropython),
+                executable="/bin/micropython",
+                alias="/bin/python",
+            )
+        elif "bin/micropython" in cpio:
+            raise ValueError("supply the --micropython binary used to build this image")
         (self.output / "manifest.json").write_text(json.dumps(report, indent=2) + "\n")
 
     def audit(self):
@@ -422,6 +475,14 @@ class Build:
             '/bin/sh -c "echo CHILD_EXEC_OK"',
             "poweroff -f",
         ]
+        if self.micropython:
+            commands[-1:-1] = [
+                "readlink /bin/python",
+                "micropython -c 'print(sum(range(1,100+1)))'",
+                "python -c 'print(sum(i*i for i in range(1,100+1)))'",
+                "echo 'print(91*73)' > /tmp/test.py",
+                "python /tmp/test.py",
+            ]
         args = [
             "node",
             str(ROOT / "artifacts/unkernel/package/dist/cli.mjs"),
@@ -458,6 +519,8 @@ class Build:
         )
         passed = passed and any(line.startswith("Linux neural-linux ") for line in lines)
         passed = passed and "reboot: Power down" in text
+        if self.micropython:
+            passed = passed and all(x in lines for x in ("micropython", "5050", "338350", "6643"))
         (self.output / "baseline.stdout.log").write_bytes(result.stdout)
         (self.output / "baseline.stderr.log").write_bytes(result.stderr)
         report = {
@@ -483,6 +546,8 @@ class Build:
                 "poweroff",
             ],
         }
+        if self.micropython:
+            report["checks"].extend(["python symlink", "micropython -c", "python -c", "script"])
         (self.output / "baseline.json").write_text(json.dumps(report, indent=2) + "\n")
         if not passed:
             raise RuntimeError("conventional baseline failed; inspect output/baseline.*.log")
@@ -506,12 +571,18 @@ def main():
             "all",
         ),
     )
+    parser.add_argument("--build-root", type=Path, default=ORIGINAL_BUILD)
     parser.add_argument(
-        "--build-root", type=Path, default=ROOT / "artifacts/unkernel/minimal-build"
+        "--micropython",
+        type=Path,
+        help="guest release with bin/micropython and LICENSES, pass the executable path",
     )
+    parser.add_argument("--jobs", type=int, default=2, help="parallel kernel compilation jobs")
     parser.add_argument("--memory-mib", type=int, default=48, help="Conventional boot RAM only")
     args = parser.parse_args()
-    build = Build(args.build_root)
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
+    build = Build(args.build_root, micropython=args.micropython, jobs=args.jobs)
     steps = (
         "tools",
         "prepare",
