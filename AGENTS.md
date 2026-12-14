@@ -71,3 +71,8 @@ MicroPython executable under `micropython` and `python` in the guest.
 Keep its kernel and snapshots separate from earlier models. Python generated
 by Qwen must execute inside neural Linux. Distinguish direct guest probes
 from autonomous turns and keep previous models reproducible.
+
+[Goal 015](docs/goals/015-browser-demo.md) runs Goal 014 on GitHub Pages.
+Keep inference in the browser worker, preserve the clean boot snapshot
+and check the Wasm runtime against native tensor and token results.
+Report shell probes, autonomous chat and public deployment tests separately.

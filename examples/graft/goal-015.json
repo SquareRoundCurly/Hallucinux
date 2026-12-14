@@ -1,0 +1,157 @@
+{
+  "format": "neural-vm.browser.v1",
+  "date": "2026-12-14",
+  "site_commit": "5aff2b5679e93bd68cdb251e789685fd88c84be2",
+  "workflow": "https://github.com/SquareRoundCurly/Hallucinux/actions/runs/49382576109",
+  "published_files_matching_local_sha256": 27,
+  "source_checksums_file_sha256": "88d87830d5224ec0ef088f98a926747cf13e5a2bb119164ae83e7e777eb38fc6",
+  "manifest_sha256": "44a8e77a619fa3c8649a6389fb1b7a040b0535e56d3acf61e8f943dd72f293c8",
+  "goal_014_bundle_sha256": "c7462b6b50887b83a1c38d39325d9b9b60a6345dc44db7490ace6493829611fe",
+  "asset_bytes": {
+    "linux_only": 10931978,
+    "full": 1015963233
+  },
+  "native_vs_wasm": {
+    "command_and_response": "python -c 'print(sum(range(11)))'\r\n55\r\nneural-linux# ",
+    "steps": 18761602,
+    "host_calls": 90,
+    "tensor_hashes_matched": 6,
+    "parked_task_hashes_matched": 19,
+    "router_cases_matched": 18,
+    "supplied_prefix_cases": 3,
+    "generated_ids_matched": 44,
+    "max_first_logit_absolute_difference": 5.14984130859375e-05
+  },
+  "local_chromium": {
+    "two_turns": {
+      "context": "187 / 1,024",
+      "transitions": 29902713,
+      "lines": [
+        "you › Save 317 in /tmp/cedar",
+        "linux $ echo 317 > /tmp/cedar",
+        "8.3 s · 4,771,764 transitions",
+        "qwen › Saved.",
+        "you › Use Python to read /tmp/cedar and square the number.",
+        "linux $ cat /tmp/cedar",
+        "317",
+        "15.1 s · 8,859,923 transitions",
+        "linux $ python -c 'print(317*317)'",
+        "100489",
+        "27.4 s · 16,271,026 transitions",
+        "qwen › 100489"
+      ]
+    },
+    "shell_then_chat": {
+      "context": "134 / 1,024",
+      "transitions": 28914426,
+      "lines": [
+        "linux $ echo 42 > /tmp/cedar",
+        "8.2 s · 4,684,527 transitions",
+        "you › Use Python to read /tmp/cedar and square the number.",
+        "linux $ cat /tmp/cedar",
+        "42",
+        "15.2 s · 8,859,879 transitions",
+        "linux $ python -c 'print(42*42)'",
+        "1764",
+        "26.2 s · 15,370,020 transitions",
+        "qwen › 1764"
+      ]
+    }
+  },
+  "public_chromium": {
+    "url": "https://squareroundcurly.github.io/Hallucinux/",
+    "browser": "156.0.8078.4",
+    "mode": "full",
+    "actions": {
+      "load": {
+        "status": "Ready",
+        "tensors": "1,089 MiB",
+        "context": "58 / 1,024",
+        "transitions": "0",
+        "new_lines": [
+          "Qwen is ready. Linux commands can take a minute. Enable Trace to see them."
+        ]
+      },
+      "sum_of_squares": {
+        "status": "Ready",
+        "tensors": "1,089 MiB",
+        "context": "133 / 1,024",
+        "transitions": "27,771,635",
+        "new_lines": [
+          "you › What is the sum of the squares of all integers from 1 to 100?",
+          "linux $ python -c 'print(sum(i*i for i in range(1,100+1)))'",
+          "338350",
+          "47.4 s · 27,771,635 transitions",
+          "qwen › 338350"
+        ]
+      },
+      "write_file": {
+        "status": "Ready",
+        "tensors": "1,089 MiB",
+        "context": "133 / 1,024",
+        "transitions": "32,522,226",
+        "new_lines": [
+          "linux $ echo hello > /tmp/test",
+          "8.5 s · 4,750,591 transitions"
+        ]
+      },
+      "clear": {
+        "status": "Ready",
+        "tensors": "1,089 MiB",
+        "context": "58 / 1,024",
+        "transitions": "32,522,226",
+        "new_lines": [
+          "Chat cleared. Linux files preserved."
+        ]
+      },
+      "read_after_clear": {
+        "status": "Ready",
+        "tensors": "1,089 MiB",
+        "context": "58 / 1,024",
+        "transitions": "40,890,903",
+        "new_lines": [
+          "linux $ cat /tmp/test",
+          "hello",
+          "14.5 s · 8,368,677 transitions"
+        ]
+      },
+      "reboot": {
+        "status": "Ready",
+        "tensors": "1,089 MiB",
+        "context": "58 / 1,024",
+        "transitions": "0",
+        "new_lines": [
+          "Clean Linux snapshot restored. Chat and guest files reset."
+        ]
+      },
+      "read_after_reboot": {
+        "status": "Ready",
+        "tensors": "1,089 MiB",
+        "context": "58 / 1,024",
+        "transitions": "9,589,898",
+        "new_lines": [
+          "linux $ cat /tmp/test",
+          "cat: can't open '/tmp/test': No such file or directory",
+          "16.2 s · 9,589,898 transitions"
+        ]
+      }
+    }
+  },
+  "simulated_first_download_status": 503,
+  "public_linux_only_375px": [
+    "failure Runtime download failed (503)",
+    "retry Ready",
+    "Tensor memory 136 MiB",
+    "Context 0 / 1,024",
+    "Transitions 0",
+    "stop Ready",
+    "Tensor memory 136 MiB",
+    "Context 0 / 1,024",
+    "Transitions 0",
+    "Linux is ready. Files live in this tab until you reboot or reload.",
+    "linux $ micropython -c 'print(6*7)'",
+    "42",
+    "27.5 s · 16,243,680 transitions",
+    "Linux-only OK, no Qwen requests [ 'squareroundcurly.github.io' ]"
+  ]
+}

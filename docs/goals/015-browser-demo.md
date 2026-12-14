@@ -1,9 +1,17 @@
 # Goal 015 — Hallucinux on GitHub Pages
 
-**In progress · 2026-12-14**
+**Complete · 2026-12-14 · published and verified**
 
 Can someone open a link, talk to the Goal 014 model and watch it run
 Python in its own Linux guest, with no installation or GPU?
+
+Yes. [Try Hallucinux](https://squareroundcurly.github.io/Hallucinux/).
+On the public site, Qwen chose Python to sum the squares of 1 through
+100 and answered `338350`. The guest used exactly the same 27,771,635
+transitions as the desktop trial. Clear kept a test file and Reboot
+removed it. The [browser notes](../experiments/015-browser.md) and
+[test record](../../examples/graft/goal-015.json) include the timings,
+download sizes and limits of the Chromium tests.
 
 ## Acceptance criteria
 

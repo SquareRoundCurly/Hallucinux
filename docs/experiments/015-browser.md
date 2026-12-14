@@ -11,8 +11,8 @@ required.
   memory for Wasm, the tokenizer and the browser. Enable **Trace**, then ask
   “What is the sum of the squares of all integers from 1 to 100?”
 - **Chat** lets Qwen generate commands. **Shell** sends a line directly
-  to the same neural guest. Try saving a number in `/tmp/cedar` in the
-  shell and asking Qwen to square the number in that file.
+  to the same neural guest. You can start with Linux only and add Qwen
+  later by selecting **Chat** and then **Load model**.
 - **Clear** forgets the conversation, display and input history. The
   Linux files survive. **Reboot** discards all of that state and restores
   the clean shell captured after boot. **Stop & reboot** interrupts a
@@ -23,6 +23,26 @@ guest files stay in the tab. The browser requests public runtime files
 from GitHub Pages and the pinned base model and tokenizer from Hugging
 Face. It caches verified model chunks when storage permits. Browser site
 data controls can remove them.
+
+## Try a second turn
+
+Turn on **Trace** and send these two chat messages in order.
+
+```text
+Save 317 in /tmp/cedar
+Use Python to read /tmp/cedar and square the number.
+```
+
+In the local browser test Qwen wrote the file with `echo`. On the second
+turn it ran `cat /tmp/cedar`, saw `317`, ran `python -c 'print(317*317)'`
+and answered `100489`. The two turns took 29,902,713 guest transitions.
+To give Qwen a number it hasn't seen in chat, switch to **Shell**, run
+`echo 42 > /tmp/cedar`, clear the conversation and repeat the second
+question in **Chat**.
+
+In another test I started with the 11 MB shell and saved `42` before
+loading Qwen. The model read the number from the file and returned
+`1764`. Its initial chat history contained only the system prompt.
 
 ## What runs
 
@@ -70,6 +90,7 @@ sh browser/build-vm.sh
 sh browser/build-qwen.sh
 .venv/bin/python scripts/browser_assets.py
 node browser/test-pages.mjs
+node browser/test-console.mjs
 node browser/test-vm.mjs --full
 node browser/test-guest.mjs
 .venv/bin/python scripts/export_browser_qwen.py --reference
@@ -77,12 +98,15 @@ node browser/test-qwen.mjs
 ```
 
 The [Pages workflow](../../.github/workflows/pages.yml) checks the
-committed Wasm and model data under Node 24, stages checksum-pinned
-source downloads and notices, and publishes only `web/`. It runs when
-the browser build, website or workflow changes on main, or manually.
-The original Qwen files stay upstream. A 16 MiB chunk is verified with
-SHA-256 before being cached. The decoder only starts after the entire
-file passes verification.
+committed Wasm and model data under Node 24 and stages checksum-pinned
+source downloads and notices. A separate job publishes only `web/`.
+The workflow runs on browser, site and workflow changes on main.
+You can also start it manually.
+
+The original Qwen files stay upstream. The browser verifies each 16 MiB
+chunk with SHA-256 before caching it. The decoder starts after all
+chunks pass verification. With the last chunk missing from the test
+cache, the browser fetched just the final 15,019,296 bytes.
 
 ## Local checks
 
@@ -100,3 +124,30 @@ file passes verification.
 - The direct shell wrote a file, kept it through Clear and lost it on
   Reboot. A separate narrow-window test exercised a failed download,
   retry and interruption with a fresh worker.
+- Rebuilding both Wasm modules, the VM image, adapter and manifest
+  reproduced the five checked-in files byte for byte.
+
+## Public deployment
+
+[GitHub Actions](https://github.com/SquareRoundCurly/Hallucinux/actions/runs/49382576109)
+published [`5aff2b5`](https://github.com/SquareRoundCurly/Hallucinux/commit/5aff2b5679e93bd68cdb251e789685fd88c84be2)
+on 2026-12-14. The public site files and source downloads matched the
+local SHA-256 checksums. The guest source archives are separate downloads.
+Neither mode fetches them during startup.
+
+In a 375-pixel Chromium window, the Linux-only test simulated a failed
+download, retried and interrupted a running command with **Stop & reboot**.
+The restored guest ran `micropython -c 'print(6*7)'` and returned `42`
+after 16,243,680 transitions in 27.5 seconds. The browser contacted only
+the Pages site. This was a desktop test with a narrow viewport.
+
+In a fresh desktop Chromium profile, Qwen generated the same Python
+command as the local run and answered `338350`. The guest used 27,771,635
+transitions in 47.4 seconds. The context grew from 58 to 133 tokens.
+After saving `hello` in `/tmp/test`, Clear restored the 58-token
+context and a shell read still returned `hello`. Reboot reset the
+transition counter to zero and the next read reported a missing file.
+The [test record](../../examples/graft/goal-015.json) separates the
+desktop comparison, local tests and live results.
+
+![The live terminal showing Qwen's Python command, the guest output and the final answer](../assets/015-browser-trace.png)
