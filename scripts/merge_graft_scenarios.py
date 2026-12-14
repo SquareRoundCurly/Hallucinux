@@ -88,13 +88,8 @@ def check_turns(case, rows, limit):
         history += 2 + 2 * len(calls)
 
 
-def check_scenario(case, row, limit):
-    require(
-        type(row["index"]) is int and (row["index"], row["name"]) == (case.index, case.name),
-        "workflow identity mismatch",
-    )
-    duration(row["seconds"])
-    check_turns(case, row["turns"], limit)
+def check_files(case, row):
+    """Validate blind read evidence from independent snapshot restores."""
     saved = "snapshot_sha256" in row
     require(saved != ("snapshot_error" in row), "missing or ambiguous snapshot evidence")
     if saved:
@@ -115,6 +110,16 @@ def check_scenario(case, row, limit):
             require(check["command"] == expected[0], "unexpected verification command")
             passed = check["text"] == expected[1] and check["valid_console"]
         require(check["passed"] is passed, "verification score mismatch")
+
+
+def check_scenario(case, row, limit):
+    require(
+        type(row["index"]) is int and (row["index"], row["name"]) == (case.index, case.name),
+        "workflow identity mismatch",
+    )
+    duration(row["seconds"])
+    check_turns(case, row["turns"], limit)
+    check_files(case, row)
     auto = all(t["passed"] for t in row["turns"])
     blind = all(c["passed"] for c in row["blind"])
     require(

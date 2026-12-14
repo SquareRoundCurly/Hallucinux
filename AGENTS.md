@@ -59,3 +59,9 @@ independently and report wrong-file writes and false success claims.
 multiline interpretation, corrections and verified edits in the embedded
 guest. Preserve the 135M baselines and keep the original shopping conversation
 out of training. Distinguish offline predictions from autonomous live results.
+
+[Goal 013](docs/goals/013-autonomous-internal-computation.md) tests up to
+sixteen internal Linux calls per Qwen turn. Preserve the selected weights,
+keep command traces opt-in and separate forced setup from model decisions.
+Compare matched prompts with and without execution. Report fully specified
+arithmetic separately from questions that require hidden guest data.

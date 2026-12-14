@@ -17,6 +17,7 @@ from neural_vm.kernel_checkpoint import load_kernel_model, model_fingerprint
 VM = "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b"
 FORMAT = "neural-vm.linux-lora.v1"
 SPACED = "neural-vm.linux-lora-spaced.v1"
+MAX_CALLS = 16
 
 
 @dataclass
@@ -177,13 +178,20 @@ class GraftedLinux(nn.Module):
         return Invocation(command, result)
 
     @torch.no_grad()
-    def turn(self, session, prompt, *, max_steps=30_000_000, max_calls=None, observe=None):
-        """Generate, possibly run the embedded guest, condition on its bytes, repeat."""
+    def turn(
+        self, session, prompt, *, max_steps=30_000_000, max_calls=None, observe=None, on_result=None
+    ):
+        """Decode against full tool replies until an answer or a hard limit.
+
+        The budget counts invocations, so one final decode is still possible
+        after the last reply. Observers receive each admitted command and its
+        completed console result in order, even if a later decode fails.
+        """
         if not isinstance(prompt, str) or not prompt.strip():
             raise ValueError("empty user request")
         if max_calls is None:
-            max_calls = 4 if uses_qwen(self.language) else 2
-        if type(max_calls) is not int or not 0 <= max_calls <= 8:
+            max_calls = MAX_CALLS if uses_qwen(self.language) else 2
+        if type(max_calls) is not int or not 0 <= max_calls <= MAX_CALLS:
             raise ValueError("invalid invocation limit")
         if session.workspace._engine is not self.engine:
             raise ValueError("session belongs to a different graft")
@@ -208,6 +216,8 @@ class GraftedLinux(nn.Module):
                 call = self.invoke(session, text, max_steps=max_steps)
                 calls.append(call)
                 history.append(("tool", call.result.text))
+                if on_result is not None:
+                    on_result(call.result)
         except BaseException:
             # A completed command can mutate the guest even if the answer
             # then fails to fit the context. Never save it with stale chat.

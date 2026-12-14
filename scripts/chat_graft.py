@@ -7,7 +7,7 @@ from pathlib import Path
 
 import torch
 
-from neural_vm.graft import GraftedLinux
+from neural_vm.graft import MAX_CALLS, GraftedLinux
 
 
 def main():
@@ -21,6 +21,16 @@ def main():
         "--session", type=Path, help="load if present, save guest state after each successful turn"
     )
     parser.add_argument("--ask", action="append", help="repeat for multiple turns, or omit to chat")
+    parser.add_argument(
+        "--trace", action="store_true", help="show guest commands, replies and timings on stderr"
+    )
+    parser.add_argument(
+        "--max-calls",
+        type=int,
+        metavar="N",
+        choices=range(MAX_CALLS + 1),
+        help=f"guest calls per turn (0–{MAX_CALLS}, default {MAX_CALLS} for Qwen, 2 for SmolLM)",
+    )
     parser.add_argument("--max-steps", type=int, default=30000000)
     args = parser.parse_args()
     if args.max_steps < 1:
@@ -42,15 +52,23 @@ def main():
     def announce(command):
         print(f"  Linux $ {command}", file=sys.stderr, flush=True)
 
+    def report(response):
+        print(
+            f"  returned {response.text!r} in {response.seconds:.1f}s "
+            f"({response.steps:,} transitions)",
+            file=sys.stderr,
+            flush=True,
+        )
+
     def ask(prompt):
-        result = model.turn(session, prompt, max_steps=args.max_steps, observe=announce)
-        for call in result.calls:
-            response = call.result
-            print(
-                f"  returned {response.text!r} in {response.seconds:.1f}s "
-                f"({response.steps:,} transitions)",
-                file=sys.stderr,
-            )
+        result = model.turn(
+            session,
+            prompt,
+            max_steps=args.max_steps,
+            max_calls=args.max_calls,
+            observe=announce if args.trace else None,
+            on_result=report if args.trace else None,
+        )
         print(result.answer, flush=True)
         if args.session and result.calls:
             session.workspace.save(args.session)
@@ -65,7 +83,8 @@ def main():
                 file=sys.stderr,
             )
             while True:
-                question = input("you> ")
+                print("you> ", end="", file=sys.stderr, flush=True)
+                question = input()
                 if question == "/quit":
                     break
                 if question == "/clear":

@@ -43,6 +43,49 @@ def test_qwen_has_room_to_verify_an_edit_by_default(routed):
     assert turn.answer == "Saved." and len(turn.calls) == 3
 
 
+@pytest.mark.parametrize("routed", [False, True])
+def test_qwen_can_answer_after_sixteen_complete_observations(routed):
+    frames = [f"linux\ncat /tmp/{i}" for i in range(16)]
+    replies = [observation(f"item {i}\nnext {i + 1}") for i in range(16)]
+    model, histories = graft(*frames, "Finished.")
+    if routed:
+        model.language.workspace = SimpleNamespace(use_qwen=True)
+    else:
+        model.language.use_qwen = True
+    model.engine.execute.side_effect = replies
+    session = model.open()
+    turn = model.turn(session, "Follow the chain.")
+    assert turn.answer == "Finished."
+    assert [item.result for item in turn.calls] == replies
+    history = [("user", "Follow the chain.")]
+    for i, frame in enumerate(frames):
+        assert histories[i] == history
+        history.extend([("assistant", frame), ("tool", replies[i].text)])
+    assert histories[16] == history
+    assert session.chat == [*history, ("assistant", turn.answer)]
+    session.workspace.discard.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "qwen, limit, allowed", [(True, None, 16), (False, None, 2), (False, 16, 16)]
+)
+def test_excess_command_never_reaches_observers_or_guest(qwen, limit, allowed):
+    model, _ = graft(*(["linux\npwd"] * allowed), "linux\nexcess")
+    model.language.use_qwen = qwen
+    reply = observation("/tmp")
+    model.engine.execute.return_value = reply
+    session = model.open()
+    seen = []
+    with pytest.raises(RuntimeError, match="turn limit"):
+        model.turn(
+            session, "Continue.", max_calls=limit, observe=seen.append, on_result=seen.append
+        )
+    assert seen == ["pwd", reply] * allowed
+    assert model.engine.execute.call_count == allowed
+    assert not session.chat
+    session.workspace.discard.assert_called_once_with()
+
+
 @pytest.mark.parametrize("line", ["", " ", "\n", "pwd\n", "pwd\rls", "a\0b", "é" * 81])
 def test_command_is_one_printable_line_with_a_byte_limit(line):
     with pytest.raises(ValueError, match="malformed"):
@@ -80,11 +123,15 @@ def test_limits_foreign_workspace_and_malformed_commands_never_invoke():
         model.turn(Session(SimpleNamespace(_engine=object())), "hi")
     with pytest.raises(ValueError, match="empty"):
         model.turn(session, " ")
-    with pytest.raises(ValueError, match="limit"):
-        model.turn(session, "hi", max_calls=True)
+    for invalid in (True, -1, 17, 1.0):
+        with pytest.raises(ValueError, match="limit"):
+            model.turn(session, "hi", max_calls=invalid)
     assert not histories
+    seen = []
     with pytest.raises(RuntimeError, match="limit"):
-        model.turn(session, "hi", max_calls=0)
+        model.turn(session, "hi", max_calls=0, observe=seen.append, on_result=seen.append)
+    assert not seen
+    session.workspace.discard.assert_not_called()
     with pytest.raises(ValueError, match="malformed"):
         model.turn(session, "hi")
     with pytest.raises(ValueError, match="empty"):

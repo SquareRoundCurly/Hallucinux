@@ -211,6 +211,9 @@ def main():
     parser.add_argument("--base", type=Path, default=root / "base")
     parser.add_argument("--reasoning", type=Path, default=root / "reasoning")
     parser.add_argument("--followups", type=Path, default=root / "followups")
+    parser.add_argument(
+        "--computation", type=Path, help="include Goal 013 arithmetic and file rehearsal"
+    )
     parser.add_argument("--seed", type=int, default=12015)
     parser.add_argument("--contrasts", action="store_true", help="add paired routing examples")
     parser.add_argument("--epochs", type=int, default=3)
@@ -220,7 +223,7 @@ def main():
         parser.error("use positive counts and a new output directory")
 
     from safetensors import safe_open
-    from train_graft_router import encode
+    from train_graft_router import contrasts, encode
 
     torch.set_num_threads(1)
     for name in ("model.safetensors", "tokenizer.json"):
@@ -229,13 +232,21 @@ def main():
     codec = ChatCodec(args.base / "tokenizer.json", use_qwen=True)
     with safe_open(args.base / "model.safetensors", framework="pt", device="cpu") as source:
         embedding = source.get_tensor("model.embed_tokens.weight")
-    files = [load_corpus(path) for path in (args.reasoning, args.followups)]
+    paths = [args.reasoning, args.followups]
+    if args.computation:
+        # The Goal 013 mixture already includes the full follow-up corpus.
+        paths = [args.reasoning, args.computation]
+    files = [load_corpus(path) for path in paths]
     reserved = {_normalize(t["prompt"]) for t in json.loads(REGRESSION.read_bytes())["turns"]}
 
     def samples(corpora, index, count):
         for corpus in corpora:
             yield from supervised(corpus[index])
         yield from ordinary(args.seed + index, count)
+        if args.computation:
+            for text, flags, route in contrasts(args.seed + index, count):
+                if route.startswith("workspace"):
+                    yield text, flags, "workspace"
         if args.contrasts:
             yield from paired_examples(args.seed + index, count)
 

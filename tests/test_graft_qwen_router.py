@@ -139,7 +139,14 @@ def test_development_calibration_excludes_shopping_and_rejects_overlap(train):
     reserved = {
         train._normalize(t["prompt"]) for t in json.loads(train.REGRESSION.read_bytes())["turns"]
     }
-    inputs = list(calibration.development_inputs())
+    from neural_vm.graft_computation_eval import trials
+
+    original = list(calibration.development_inputs())
+    inputs = list(calibration.development_inputs(computation=True))
+    assert inputs[: len(original)] == original
+    requested = {chat[-1][1] for chat, label in inputs if label}
+    assert all(c.turns[0].prompt in requested for c in trials("dev"))
+    assert all(c.turns[0].prompt not in requested for c in trials("test"))
     assert {label for _, label in inputs} == {True, False}
     for chat, _ in inputs:
         assert chat[-1][0] == "user"

@@ -15,7 +15,7 @@ from neural_vm.graft_reasoning_eval import trials
 from neural_vm.graft_router import ROUTES, Router
 
 
-def development_inputs():
+def development_inputs(computation=False):
     reserved = {_normalize(t["prompt"]) for t in json.loads(REGRESSION.read_bytes())["turns"]}
     for case in probes("dev"):
         if _normalize(case.chat[-1][1]) not in reserved:
@@ -26,6 +26,15 @@ def development_inputs():
             if _normalize(turn.prompt) not in reserved:
                 yield [*chat, ("user", turn.prompt)], bool(turn.calls)
             chat.extend(turn.messages())
+    if computation:
+        from neural_vm.graft_computation_eval import trials as computations
+        from neural_vm.graft_probes import probes as legacy
+
+        for case in computations("dev"):
+            yield [("user", case.turns[0].prompt)], True
+        for probe in legacy("dev"):
+            if probe.chat[-1][0] == "user" and _normalize(probe.chat[-1][1]) not in reserved:
+                yield list(probe.chat), not probe.ordinary
 
 
 def threshold(margins, labels):
@@ -47,6 +56,7 @@ def main():
     parser.add_argument("--gate", type=Path, required=True)
     parser.add_argument("--base", type=Path, default=Path("artifacts/goal012/base"))
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--computation", action="store_true", help="include arithmetic dev inputs")
     args = parser.parse_args()
     torch.set_num_threads(1)
     meta = json.loads((args.gate / "training.json").read_bytes())
@@ -64,7 +74,7 @@ def main():
         raise ValueError("gate labels differ")
     router = Router(embedding.size(1)).eval()
     router.restore(payload["weights"])
-    examples = list(development_inputs())
+    examples = list(development_inputs(args.computation))
     labels = [is_tool for _, is_tool in examples]
     inputs = router.batch([router.inputs(codec, chat) for chat, _ in examples], "cpu")
     scores = router(embedding, *inputs)

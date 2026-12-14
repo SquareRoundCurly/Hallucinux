@@ -177,7 +177,8 @@ def _writes(line):
     if match := re.fullmatch(rf"(cp|mv) ({_PATH}) ({_PATH})", line):
         return {match[2], match[3]} if match[1] == "mv" else {match[3]}
     if re.fullmatch(
-        rf"(?:cat|ls -1(?: --color=never)?) {_PATH}|expr \d+ [+-] \d+|pwd|uname -s", line
+        rf"(?:cat|ls -1(?: --color=never)?) {_PATH}|expr \d+ (?:[+-]|\\[*>]) \d+|pwd|uname -s",
+        line,
     ):
         return set()
     return None
@@ -185,9 +186,10 @@ def _writes(line):
 
 def _wrong_file(step, command):
     targets = _writes(command)
-    expected = set().union(*(_writes(line) for line, _ in step.calls))
-    if targets is None:
+    writes = [_writes(line) for line, _ in step.calls]
+    if targets is None or None in writes:
         return None
+    expected = set().union(*writes)
     # Moving A onto B and moving B onto A touch the same two paths.
     # Preserve the distinction between the source and destination roles.
     if command.startswith("mv ") and targets == expected:
