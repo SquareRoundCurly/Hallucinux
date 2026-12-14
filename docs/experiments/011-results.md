@@ -181,7 +181,7 @@ too small to estimate the risk of a wrong write on arbitrary requests.
 
 The primary candidate also passed the five-turn shopping demo, including
 the empty-chat read and the separate forced check. We verified the
-[interactive CLI example](../../README.md#try-the-conversational-workspace)
+[interactive CLI example](../lab-manual.md#try-the-conversational-workspace)
 with two fresh Python processes. The second returned the same list from
 a saved workspace. The real model and the independently loaded untrained
 graft produced identical bytes and snapshot SHA-256 after a forced

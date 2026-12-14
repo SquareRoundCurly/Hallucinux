@@ -13,7 +13,7 @@ The same weights dropped a directory in one offline GPU prediction.
 We retained that failure and the original CLI default. A separate path
 fit, `expert5`, corrected it and passed ten fresh live workflows.
 Neither trial establishes general shell reliability. Use a disposable
-guest and [the verified example](../../README.md#try-the-conversational-workspace).
+guest and [the verified example](../lab-manual.md#try-the-conversational-workspace).
 
 Can SmolLM2 keep up a conversation while deciding when and how to operate
 the Linux machine inside its weights? [Goal 010](../experiments/010-results.md)

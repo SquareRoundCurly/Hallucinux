@@ -348,7 +348,7 @@ session it repeated the preceding copy, answered `Saved.` and left the
 requested source unchanged. The two later reads again returned the actual
 old value. Never treat a confirmation alone as proof of a successful edit.
 
-We also [tried the CLI in two processes](../../README.md#try-the-goal-010-adapter).
+We also [tried the CLI in two processes](../lab-manual.md#try-the-goal-010-adapter).
 The first wrote `31764`. The second started with an empty chat, loaded the
 guest, generated `cat /tmp/orbit` and `expr 31764 + 29`, then answered
 `31793`. The two invocations took 8,891,228 and 10,325,295 guest transitions.

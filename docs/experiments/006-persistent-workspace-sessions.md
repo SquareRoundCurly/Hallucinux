@@ -128,7 +128,7 @@ options use the workspace fixture's pointer/length ABI and cannot be combined
 with manual arguments or overlays. They transport bytes without parsing commands.
 `--stdout` emits raw output; `--report` saves JSON; `--memory-output` saves the
 full final page. `session-reset` creates or replaces a session with the model's
-original image. The [README](../../README.md#keep-a-persistent-workspace) contains
+original image. The [lab manual](../lab-manual.md#keep-a-persistent-workspace) contains
 a complete multi-process command sequence.
 
 Use a higher budget such as `--max-steps 100000` for large payloads; the default
