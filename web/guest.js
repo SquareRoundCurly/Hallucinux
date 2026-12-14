@@ -7,7 +7,22 @@ import { GuestHost, PROMPT } from "./guest-host.js";
 const CHUNK = 100_000;
 const decoder = new TextDecoder("utf-8", { ignoreBOM: true });
 
-function response(parts, command, terminated) {
+// BusyBox redraws a full terminal row with CR CR LF. When the last
+// character fills the row that marker also terminates the echoed line.
+// Match only the echo, leaving any identical bytes in command output alone.
+function wrappedEcho(command) {
+  let echo = "", column = PROMPT.length;
+  for (const char of command) {
+    echo += char;
+    if (++column === 80) {
+      echo += "\r\r\n";
+      column = 0;
+    }
+  }
+  return column ? echo + "\r\n" : echo;
+}
+
+export function consoleResponse(parts, command, terminated = false) {
   const bytes = new Uint8Array(parts.reduce((n, part) => n + part.length, 0));
   let offset = 0;
   for (const part of parts) {
@@ -15,7 +30,8 @@ function response(parts, command, terminated) {
     offset += part.length;
   }
   const output = decoder.decode(bytes).replace(/^\x1b\[6n/, "");
-  const echo = command + "\r\n";
+  let echo = command + "\r\n";
+  if (!output.startsWith(echo)) echo = wrappedEcho(command);
   if (!output.startsWith(echo) || (!terminated && !output.endsWith(PROMPT))) {
     throw Error("Unrecognized neural Linux console framing");
   }
@@ -83,7 +99,7 @@ export async function createGuest(assets) {
           hostCalls++;
           const terminated = host.exitCode !== null;
           if (!terminated && (stdout.length === before || !host.atPrompt())) continue;
-          const text = response(stdout, command, terminated);
+          const text = consoleResponse(stdout, command, terminated);
           if (steps !== reported) onProgress?.(steps);
           ready = !terminated;
           return {

@@ -87,3 +87,19 @@ test("feedback, history and reboot are separate operations", async () => {
   assert.equal(resets, 1);
   assert.equal(app.stats().steps, 0);
 })
+
+test("a reply spelling a reserved delimiter cannot poison the worker history", async () => {
+  const events = [];
+  const app = new Workspace({tensorBytes: 16}, event => events.push(event));
+  app.codec = {
+    tokens: () => [0], prompt: () => [1], render: () => "<|im_end|>",
+    history(chat) {
+      if (chat.some(([, value]) => value.includes("<|im_end|>"))) throw new Error("Reserved control token");
+      return [];
+    },
+  };
+  app.model = {tensorBytes: 12, route: () => "base", generate: () => [0, END]};
+  await assert.rejects(app.chat("test"), /Reserved control token/);
+  assert.equal(app.stats().context, 0);
+  assert.ok(!events.some(event => event.type === "answer"));
+});

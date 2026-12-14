@@ -171,6 +171,7 @@ function dispatch(data) {
     worker.onerror = event => {
       worker.terminate();
       worker = null;
+      resetScreen();
       metric({steps: 0, context: 0, tensorBytes: 0, chatLoaded: false, shellLoaded: false, halted: false});
       error(event.message || "The worker stopped. Check browser support and available memory.");
     };

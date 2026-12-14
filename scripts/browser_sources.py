@@ -150,6 +150,7 @@ def fetch(cache, name, url, expected):
                     time.sleep(2**attempt)
             part.replace(path)
     verify(path, expected)
+    print(f"Verified {name}", flush=True)
 
 
 def notices(cache, path):

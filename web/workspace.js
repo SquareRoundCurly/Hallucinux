@@ -101,6 +101,9 @@ export class Workspace {
       history.push(["assistant", text]);
       const command = parseCall(text);
       if (command === null) {
+        // Ordinary tokens can spell a reserved delimiter when joined. Confirm
+        // the next turn and the context counter can read the reply first.
+        this.codec.history(history);
         this.history = history;
         this.publish({type: "answer", text});
         return;
