@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <title>Sources &amp; licenses · Hallucinux</title>
+  <link rel="icon" href="./icon.svg">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #f6f5f1; color: #191918; font: 1rem/1.6 system-ui, sans-serif }
+    main { max-width: 46rem; margin: auto; padding: 2rem 1.4rem 5rem }
+    header, dt { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem }
+    header { align-items: center; padding-bottom: 1.2rem; border-bottom: 1px solid }
+    header a { display: flex; align-items: center; gap: .6rem; font-weight: 650; text-decoration: none }
+    h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 2rem 0 .7rem; line-height: 1.1; letter-spacing: -.05em }
+    h2 { font-size: 1.35rem; margin: 2.25rem 0 .6rem; letter-spacing: -.025em }
+    p { margin: .6rem 0 }
+    a { color: inherit; text-underline-offset: .2em }
+    a:hover, a:focus-visible { background: #191918; color: #f6f5f1 }
+    header a:first-child:hover img { filter: invert(1) }
+    dt { padding-top: .9rem; border-top: 1px solid #c0c0bc; font-weight: 650 }
+    dd { margin: .3rem 0 1rem; color: #42423f }
+    small, code { font: .88em/1.5 ui-monospace, monospace }
+    small { color: #50504d; white-space: nowrap }
+    code { overflow-wrap: anywhere }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="./"><img src="./icon.svg" width="32" height="32" alt="">Hallucinux</a>
+      <a href="./">← Back to the demo</a>
+    </header>
+    <h1>Sources &amp; licenses</h1>
+    <p>These are the sources for the Linux computer inside Hallucinux.
+      The demo runs the model and its guest locally in your browser.</p>
+    <p><a href="./sources/NOTICES.txt">License texts and credits</a> ·
+      <a href="./sources/SHA256SUMS.txt">SHA-256 checksums</a></p>
+
+    <h2>Guest downloads</h2>
+    <dl>
+      <dt><a href="./sources/linux-7.3.8.tar.xz" download>Linux 7.3.8</a><small>162.7 MB · xz</small></dt>
+      <dd>Original kernel.org source release. The guest uses the Wasm patches below. GPL-2.0-only.</dd>
+      <dt><a href="./sources/unkernel.tar.gz" download>unkernel and kwemu</a><small>5.2 MB · gz</small></dt>
+      <dd>Revision <code>8c60aa603a3e</code> includes the ARM64 CPU, Linux and LLVM patches,
+        and kernel build scripts. Apply the patches in <code>kernel/patches/linux/series</code>
+        order. See the licenses in the archive for individual components.</dd>
+      <dt><a href="./sources/hallucinux-guest.zip" download>Hallucinux guest changes</a><small>18 kB · zip</small></dt>
+      <dd>Our kernel configuration, init scripts, build instructions and changes to the unkernel
+        and MicroPython builds. The initramfs includes <code>/bin/python</code> as a symlink to
+        <code>micropython</code>.</dd>
+      <dt><a href="./sources/busybox-1.37.0.tar.bz2" download>BusyBox 1.37.0</a><small>2.6 MB · bz2</small></dt>
+      <dd>Upstream sources for the shell and command-line utilities. GPL-2.0-only.</dd>
+      <dt><a href="./sources/alpine-busybox-1.37.0-r32.zip" download>Alpine BusyBox 1.37.0-r32</a><small>103 kB · zip</small></dt>
+      <dd>The <code>main/busybox</code> directory from Alpine aports revision
+        <code>b52cea3aa820</code>. Its APKBUILD, patches and configurations describe the
+        <code>busybox-static</code> package used for the ARM64 guest.</dd>
+      <dt><a href="./sources/micropython-v1.26.1.tar.gz" download>MicroPython 1.26.1</a><small>8.2 MB · gz</small></dt>
+      <dd>MIT-licensed MicroPython sources for the Unix port. The guest changes above configure
+        the interpreter and its 128 KiB heap.</dd>
+    </dl>
+
+    <h2>Build the experiment</h2>
+    <p>Start with the <a href="https://github.com/SquareRoundCurly/Hallucinux/blob/main/docs/experiments/014-recipe.md">guest build recipe</a>
+      to compile the kernel and boot the neural VM. Then follow the
+      <a href="https://github.com/SquareRoundCurly/Hallucinux/blob/main/docs/experiments/015-browser.md">browser build instructions</a>
+      for the WebAssembly runtime.</p>
+    <p>The <a href="https://github.com/SquareRoundCurly/Hallucinux">Hallucinux repository</a>
+      contains the browser and VM sources. The
+      <a href="./sources/NOTICES.txt">notices</a> include Zig 0.16.0, musl, wasi-libc,
+      libc++ and their respective credits.</p>
+
+    <h2>Language model</h2>
+    <p>The browser fetches the original
+      <a href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775">Qwen2.5-0.5B-Instruct weights and tokenizer</a>
+      from Hugging Face. See the
+      <a href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/7ae557604adf67be50417f59c2c2f167def9a775/LICENSE">upstream model license</a>.
+      The <a href="https://github.com/SquareRoundCurly/Hallucinux/tree/main/models/goal-014/selected">trained adapter and router</a>
+      tell Qwen when and how to use the guest.</p>
+  </main>
+</body>
+</html>

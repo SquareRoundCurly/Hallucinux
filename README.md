@@ -65,6 +65,11 @@ replying `Saved.` The whole edit took [42.6 seconds](docs/experiments/012-result
 
 ## How to run it
 
+[Try Hallucinux in your browser](https://squareroundcurly.github.io/Hallucinux/).
+The shell is about 11 MB. Loading Qwen takes about 1 GB on the first visit.
+Turn on **Trace** and ask for the sum of the squares from 1 to 100.
+The [browser notes](docs/experiments/015-browser.md) explain what runs locally.
+
 I tested this on Linux x86-64. You can run the chat on a CPU using the
 trained adapter and router included in the repository.
 

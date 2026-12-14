@@ -358,15 +358,21 @@ struct Forward {
 }  // namespace
 
 extern "C" Cache* neural_cache(const Weights* weights, int specialize) noexcept {
+#if defined(__cpp_exceptions)
     try { return new Cache(*weights,specialize!=0); }
     catch (...) { return nullptr; }
+#else
+    return new Cache(*weights,specialize!=0);
+#endif
 }
 
 extern "C" void neural_release(Cache* cache) noexcept { delete cache; }
 
 extern "C" int64_t neural_run(const Weights* weights, Cache* cache, State* state, int64_t budget,
                               uint8_t* bytes, int64_t* written, int prune, int specialize) noexcept {
+#if defined(__cpp_exceptions)
     try {
+#endif
         std::unique_ptr<Cache> temporary;
         if (!cache) {
             temporary = std::make_unique<Cache>(*weights,specialize!=0);
@@ -391,5 +397,7 @@ extern "C" int64_t neural_run(const Weights* weights, Cache* cache, State* state
             }
         }
         return steps;
+#if defined(__cpp_exceptions)
     } catch (...) { return -1; }
+#endif
 }

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="A small language model with a Linux computer inside. Try Qwen, the frozen neural CPU and MicroPython in your browser.">
+  <title>Hallucinux · Neural Linux in your browser</title>
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><img src="./icon.svg" width="38" height="38" alt=""><h1>Hallucinux</h1></div>
+      <nav aria-label="Project">
+        <a href="https://github.com/SquareRoundCurly/Hallucinux#how-it-works" target="_blank" rel="noopener">How it works</a>
+        <a href="https://github.com/SquareRoundCurly/Hallucinux" target="_blank" rel="noopener" class="repo">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.63 22.42c.58.1.79-.25.79-.56v-2.15c-3.21.7-3.89-1.36-3.89-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.75 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.42.36.79 1.06.79 2.14v3.15c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg>GitHub
+        </a>
+      </nav>
+    </header>
+    <section class="terminal" aria-label="Hallucinux terminal">
+      <div class="bar">
+        <div class="modes" role="group" aria-label="Input mode">
+          <button type="button" id="chat" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-3a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2Z"/></svg>Chat</button>
+          <button type="button" id="shell" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></svg>Shell</button>
+        </div>
+        <div class="actions">
+          <button type="button" id="trace" role="switch" aria-checked="false" title="Show Qwen’s Linux commands and replies">Trace<span></span></button>
+          <button type="button" id="clear" title="Clear chat and terminal, keep Linux files" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16m-9-3H6l-3-3a2 2 0 0 1 0-3l8-8a2 2 0 0 1 3 0l6 6a2 2 0 0 1 0 3l-5 5h-4Zm-5-9 9 9"/></svg>Clear</button>
+          <button type="button" id="reboot" title="Discard files and restore the clean Linux snapshot" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.5 8"/></svg>Reboot</button>
+        </div>
+      </div>
+      <div class="screen">
+        <div id="loader">
+          <img class="computer" src="./computer.svg" alt="" width="216" height="196">
+          <div class="setup">
+            <h2 id="heading">Linux inside a language model<span>.</span></h2>
+            <p id="description">Run Qwen and its own Linux guest in this tab. The first download is about 1 GB.</p>
+            <div class="meter">
+              <label for="runtime">Wasm runtime</label><span id="runtimeText"></span>
+              <progress id="runtime" value="0" max="1"></progress>
+            </div>
+            <div class="meter">
+              <label for="weights" id="weightLabel">Model weights</label><span id="weightsText"></span>
+              <progress id="weights" value="0" max="1"></progress>
+            </div>
+            <div class="launch">
+              <button id="load" type="button" class="primary" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3v18l16-9z"/></svg><span>Load model</span></button>
+              <button id="alternate" type="button">Linux only · 11 MB</button>
+            </div>
+            <p id="warning" role="alert" hidden></p>
+          </div>
+        </div>
+        <div id="output" role="log" aria-label="Terminal output" tabindex="0" hidden></div>
+      </div>
+      <div id="examples" hidden></div>
+      <form id="inputForm">
+        <label id="prompt" for="input">you <b>›</b></label>
+        <input id="input" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Load the model to start chatting" maxlength="4096" disabled>
+        <button id="send" class="primary" type="submit" disabled aria-label="Send"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        <button id="stop" type="button" hidden>Stop &amp; reboot</button>
+      </form>
+      <div id="metrics">
+        <span id="state" role="status">Idle</span>
+        <span title="Frozen VM plan and active state, plus loaded Qwen and adapter tensors. Excludes working buffers, cache and browser overhead.">Tensor memory <b id="memory">—</b></span>
+        <span title="Qwen context in tokens including the system message and framing">Context <b id="context">0 / 1,024</b></span>
+        <span title="Guest CPU transitions since the last reboot">Transitions <b id="transitions">0</b></span>
+      </div>
+    </section>
+    <footer>
+      <span>Qwen2.5 0.5B <i>·</i> Linux 7.3.8 <i>·</i> MicroPython 1.26.1</span>
+      <a href="./sources.html" target="_blank" rel="noopener">Sources &amp; licenses ↗</a>
+    </footer>
+  </main>
+</body>
+</html>

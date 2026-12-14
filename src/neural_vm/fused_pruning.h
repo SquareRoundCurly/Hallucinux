@@ -8,7 +8,7 @@ struct Region {
     vector<double> weights, bias;
     struct Projection { int start, length, source; };
     vector<Projection> projections;
-    bool inactive=false;
+    bool inactive=false, valid=true;
 
     Region(const Graph& g, const uint8_t* binary, int axis, double value,
            bool specialize, const vector<int>& gates) : key(value) {
@@ -29,8 +29,10 @@ struct Region {
                 lo += w * (w > 0 ? src.low : src.high);
                 hi += w * (w > 0 ? src.high : src.low);
             }
-            if (!std::isfinite(lo) || !std::isfinite(hi))
-                throw std::overflow_error("nonfinite activation bounds");
+            if (!std::isfinite(lo) || !std::isfinite(hi)) {
+                valid=false;
+                return;
+            }
             if (binary[g.inputs+i]) hi = std::min(1., hi);
             bounds[g.inputs+i] = {positive(lo), positive(hi)};
         }
@@ -215,11 +217,11 @@ struct ConditionalGraph {
                 }
             }
             if (regions.size()<256) {
-                try {
-                    regions.emplace_back(graph,binary,axis,feature,specialize,gates);
-                } catch (const std::overflow_error&) {
+                regions.emplace_back(graph,binary,axis,feature,specialize,gates);
+                if (!regions.back().valid) {
                     // A bound may overflow even when the actual activation
                     // is finite. No proof is available for this region.
+                    regions.pop_back();
                     return graph.eval(x,y,tape);
                 }
                 hit=regions.size();
