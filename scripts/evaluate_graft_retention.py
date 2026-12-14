@@ -92,7 +92,7 @@ def passage(model, prompt, answer):
         raise ValueError("both prefix and passage must contain tokens")
     device = model.embedding.device
     x = torch.tensor([prefix + content], device=device)
-    y = torch.tensor(content + [END], device=device)
+    y = torch.tensor(content + [getattr(model.codec, "end", END)], device=device)
     # The final header token predicts the first answer token. The final
     # answer token predicts END. Causal attention prevents look-ahead.
     positions = (torch.zeros_like(y), torch.arange(len(prefix) - 1, x.size(1), device=device))

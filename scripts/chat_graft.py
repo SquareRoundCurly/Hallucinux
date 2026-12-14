@@ -1,4 +1,4 @@
-"""Talk to the trained, local SmolLM2 + neural Linux model."""
+"""Talk to a local language model with an embedded neural Linux workspace."""
 
 import argparse
 import sys

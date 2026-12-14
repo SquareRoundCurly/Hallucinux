@@ -12,6 +12,7 @@ import torch
 from torch.nn import functional as F
 from torch.nn.utils.rnn import pad_sequence
 
+from neural_vm import graft_qwen_pins as qwen
 from neural_vm.graft import FORMAT, SPACED, VM, GraftedLinux, check_identity
 from neural_vm.graft_bundle import write_bundle
 from neural_vm.graft_curriculum import training_chats
@@ -37,9 +38,10 @@ def initialize_head(language, trial, base_sha):
     meta = json.loads((trial / "training.json").read_bytes())
     path = trial / "adapter.pt"
     sha = digest(path)
+    use_qwen = getattr(language, "use_qwen", False)
     if (
         meta["adapter_sha256"] != sha
-        or meta["revision"] != REVISION
+        or meta["revision"] != (qwen.REVISION if use_qwen else REVISION)
         or not meta["base_before"] == base_sha == meta["base_after"]
         or not meta["vm_before"] == VM == meta["vm_after"]
     ):
@@ -47,6 +49,8 @@ def initialize_head(language, trial, base_sha):
     adapter = torch.load(path, weights_only=True, map_location="cpu")
     check_identity(adapter)
     expected = SPACED if getattr(language, "separate_spaces", False) else FORMAT
+    if use_qwen:
+        expected = qwen.FORMAT
     if (adapter["format"], adapter["rank"], adapter["layers"]) != (
         expected,
         language.rank,
@@ -235,14 +239,14 @@ def forward_kl(model, inputs, positions, student=None):
     )
 
 
-def preservation_loss(model, inputs, positions, labels, logits, ordinary):
+def preservation_loss(model, inputs, positions, labels, logits, ordinary, *, end=END):
     """Keep the original next-token distribution on ordinary answer content.
 
     Supervise END and tool routing only with the labels. The frozen teacher
     sees exactly the same prefix at each selected target as the student.
     """
     flags = torch.tensor(ordinary, dtype=torch.bool, device=labels.device)
-    selected = (flags[positions[0]] & (labels != END)).nonzero().flatten()
+    selected = (flags[positions[0]] & (labels != end)).nonzero().flatten()
     if not selected.numel():
         return logits.new_zeros(())
     return forward_kl(model, inputs, tuple(p[selected] for p in positions), logits[selected])
@@ -285,7 +289,8 @@ def validate(model, examples, device, batch_size):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base", type=Path, default=Path("artifacts/graft/base"))
+    parser.add_argument("--base", type=Path)
+    parser.add_argument("--qwen", action="store_true", help="use the pinned Goal 012 backbone")
     parser.add_argument(
         "--kernel", type=Path, default=Path("artifacts/unkernel/full-model/compact.pt")
     )
@@ -325,6 +330,9 @@ def main():
     parser.add_argument("--seed", type=int, default=9009)
     parser.add_argument("--lr", type=float, default=0.0007)
     args = parser.parse_args()
+    args.base = args.base or Path("artifacts/goal012/base" if args.qwen else "artifacts/graft/base")
+    if args.qwen and (not args.data or args.separate_spaces or args.anchors or args.layers > 24):
+        parser.error("--qwen requires a corpus, native tokenizer, no legacy anchors and ≤24 layers")
     if min(args.steps, args.batch_size) <= 0 or not 0 < args.lr <= 0.01:
         parser.error("invalid training schedule")
     if not math.isfinite(args.preserve) or args.preserve < 0 or (args.preserve and not args.data):
@@ -359,7 +367,13 @@ def main():
     torch.set_num_threads(1 if args.device == "cuda" else 4)
     torch.manual_seed(args.seed)
     model = GraftedLinux(
-        args.base, args.kernel, args.ready, device=args.device, layers=args.layers, rank=args.rank
+        args.base,
+        args.kernel,
+        args.ready,
+        device=args.device,
+        layers=args.layers,
+        rank=args.rank,
+        use_qwen=args.qwen,
     )
     language = model.language
     if args.separate_spaces:
@@ -400,8 +414,8 @@ def main():
         language.toggle(True)
         baseline = F.cross_entropy(initial, y).item()
     report = dict(
-        model=MODEL_ID,
-        revision=REVISION,
+        model=qwen.MODEL_ID if args.qwen else MODEL_ID,
+        revision=qwen.REVISION if args.qwen else REVISION,
         device=args.device,
         torch=str(torch.__version__),
         gpu=torch.cuda.get_device_name() if args.device == "cuda" else None,
@@ -459,7 +473,13 @@ def main():
         if args.preserve:
             start = (i - 1) * args.batch_size
             kl = preservation_loss(
-                model, ids, positions, labels, logits, flags[start : start + len(group)]
+                model,
+                ids,
+                positions,
+                labels,
+                logits,
+                flags[start : start + len(group)],
+                end=language.codec.end,
             )
             loss = loss + args.preserve * kl
         loss.backward()
@@ -504,7 +524,7 @@ def main():
     torch.save(adapter, args.out / "adapter.pt")
     report["adapter_sha256"] = digest(args.out / "adapter.pt")
     if not args.adapter_only:
-        bundle = args.out / "linux-135m.nvm"
+        bundle = args.out / ("linux-0.5b.nvm" if args.qwen else "linux-135m.nvm")
         write_bundle(bundle, args.base, args.kernel, adapter)
         report.update(bundle_bytes=bundle.stat().st_size, bundle_sha256=digest(bundle))
     (args.out / "training.json").write_text(json.dumps(report, indent=2) + "\n")

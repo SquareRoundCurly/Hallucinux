@@ -66,6 +66,26 @@ def test_portable_without_source_files(model):
     assert not base.exists()
 
 
+def test_qwen_bound_to_own_frozen_inputs_and_adapter(model, monkeypatch):
+    path, source, kernel, data = model
+    monkeypatch.setattr(bundle.qwen, "FILES", dict.fromkeys(bundle.FILES, "wrong"))
+    monkeypatch.setattr(bundle.qwen, "SIZES", bundle.SIZES)
+    with pytest.raises(ValueError, match="SHA-256"):
+        bundle.write_bundle(path, source, kernel, dict(data, format=bundle.qwen.FORMAT))
+    monkeypatch.setattr(bundle.qwen, "FILES", bundle.FILES)
+    bundle.write_bundle(path, source, kernel, dict(data, format=bundle.qwen.FORMAT))
+    with bundle.open_bundle(path) as (_, _, payload):
+        assert payload["format"] == bundle.qwen.FORMAT
+
+    def swap_identity(files):
+        files["manifest.json"] = bundle._manifest(hashlib.sha256(files["adapter.pt"]).hexdigest())
+
+    edit(path, swap_identity)
+    with pytest.raises(ValueError, match="backbone"):
+        with bundle.open_bundle(path):
+            pytest.fail("cross-backbone adapter accepted")
+
+
 def test_bad_input_preserves_original_and_prior_bundle(model):
     path, source, kernel, adapter = model
     with pytest.raises(ValueError, match="replace"):

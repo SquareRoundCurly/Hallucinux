@@ -54,3 +54,8 @@ split. Preserve the original bundle, snapshots and independent Linux checks.
 ordinary conversation and persistent guest use together. Keep routing
 learned, compare full histories with fresh restores, verify the files
 independently and report wrong-file writes and false success claims.
+
+[Goal 012](docs/goals/012-reasoning-capable-embedded-workspace.md) tests
+multiline interpretation, corrections and verified edits in the embedded
+guest. Preserve the 135M baselines and keep the original shopping conversation
+out of training. Distinguish offline predictions from autonomous live results.

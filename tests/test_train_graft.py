@@ -198,7 +198,8 @@ def test_adapter_only_report_without_a_guest(corpus, monkeypatch, tmp_path):
     )
 
     class Fake:
-        def __init__(self, base, kernel, ready, *, device, rank, layers):
+        def __init__(self, base, kernel, ready, *, device, rank, layers, use_qwen):
+            assert not use_qwen
             assert (device, rank, layers) == ("cpu", 4, 3)
             self.language = language
 

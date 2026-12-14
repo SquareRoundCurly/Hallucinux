@@ -1,0 +1,5459 @@
+{
+  "format": "neural-vm.goal-012-evidence.v1",
+  "selection": {
+    "utc": "2026-12-14T17:41:59.649483+00:00",
+    "name": "gated3",
+    "bundle": {
+      "mode": "gated",
+      "inputs": {
+        "workspace": "e3918b3cff52087c0ed26e38d17219aa0dd7a3890043fece1072d7c8fa6bd8b9",
+        "gate": "fbd15348ca79c798313e9f76393c99ed5c58de5818bc7bcd3b2edbcbc9fadf43"
+      },
+      "vm": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+      "base_cpu": "59c3a98afaee0246b4d40dc98267576ab85e2d14106e447c4d93eaa75781fdef",
+      "bundle_sha256": "aadf8f0e38b6bb3e6c2394d50f284499998955d07294c23df864ff2686c32ec1",
+      "bundle_bytes": 1220917657,
+      "adapter_sha256": "d500e74b61c5dd8ce06eed11cab73854c608e16dc334902f39632823bdcda374",
+      "base_sha256": {
+        "config.json": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+        "model.safetensors": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+      },
+      "format": "neural-vm.linux-graft.v1",
+      "kernel_sha256": "3a805c1f7354304d59ac81779cffda3452af760944f7fbcbd03a93e09819a93d",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+    },
+    "decision": "All 12 development turns correct offline and all 100 ordinary replies identical to unadapted Qwen. Original shopping dialogue is a regression, not held out.",
+    "device": "cpu",
+    "max_calls": 4
+  },
+  "training": {
+    "trial1": {
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "device": "cuda",
+      "torch": "2.15.0+cu132",
+      "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "vm_before": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+      "base_before": "4d00932f08a2f5c256f98bab81d2a106cf669df01cf303883a89faa48641e47a",
+      "zero_adapter_exact": true,
+      "frozen_language": 494032768,
+      "trainable": 2457600,
+      "rank": 16,
+      "layers": 16,
+      "seed": 12012,
+      "steps": 1600,
+      "batch_size": 6,
+      "lr": 0.00035,
+      "training_examples": 9600,
+      "supervision": "synthetic, assistant text and END only",
+      "validation_loss_before": 2.137096881866455,
+      "loss": "token",
+      "adapter_only": false,
+      "validation_probe": 6,
+      "corpus": {
+        "manifest_sha256": "fbd17f86683d8bd3aa248287b39e2502d2980bd9a5de3204a2c409b5f5cc2d8f",
+        "source": "Goal 012 reasoning. All commands and observations are synthetic.",
+        "train": {
+          "sha256": "a625e39eb8cfaf4d9e7d8e72b7e32a4a1638b25fa40814f837c8235cb1cd6eb5",
+          "chats": 24000
+        },
+        "validation": {
+          "sha256": "395b0234693097141db3c2ae8b1d2c60e1ba8b1ceded455e53fcd739f734eaaf",
+          "chats": 512
+        },
+        "input_tokens": 1314863,
+        "padded_input_tokens": 1357254,
+        "sampled_indices_sha256": "56ba648abdebb8cb9ce397a64ef6f5e8e5d873634adc277112269e3855631fb1",
+        "distinct_indices": 9600,
+        "sampled_ordinary_chats": 628,
+        "sampled_tokens": 227689,
+        "sampled_ordinary_tokens": 4358,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0
+      },
+      "preserve": 0.0,
+      "bucket_batches": 40,
+      "validation_full": {
+        "chats": 512,
+        "tokens": 12616,
+        "correct": 12581,
+        "token_accuracy": 0.9972257450856056,
+        "loss": 0.00900889688688782,
+        "by_kind": {
+          "workspace": {
+            "chats": 476,
+            "tokens": 12346,
+            "correct": 12311,
+            "token_accuracy": 0.9971650737080836,
+            "loss": 0.00917122864221592
+          },
+          "ordinary": {
+            "chats": 36,
+            "tokens": 270,
+            "correct": 270,
+            "token_accuracy": 1.0,
+            "loss": 0.001586127067329707
+          }
+        }
+      },
+      "train_seconds": 106.75782871502452,
+      "base_after": "4d00932f08a2f5c256f98bab81d2a106cf669df01cf303883a89faa48641e47a",
+      "vm_after": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+      "peak_cuda_bytes": 6213832192,
+      "adapter_sha256": "6341c1c358d2cfeab0d63565d5f06aa220ca90625c22f0155876d46d030cf840",
+      "bundle_bytes": 1220308717,
+      "bundle_sha256": "c0ad1647eaa74bc297c6ca8ac0f99db170ae0c6f5ec40c459402b274547c2c47"
+    },
+    "trial2": {
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "device": "cuda",
+      "torch": "2.15.0+cu132",
+      "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "vm_before": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+      "base_before": "4d00932f08a2f5c256f98bab81d2a106cf669df01cf303883a89faa48641e47a",
+      "zero_adapter_exact": true,
+      "frozen_language": 494032768,
+      "trainable": 2457600,
+      "rank": 16,
+      "layers": 16,
+      "seed": 12013,
+      "steps": 840,
+      "batch_size": 5,
+      "lr": 0.00016,
+      "training_examples": 4200,
+      "supervision": "synthetic, assistant text and END only",
+      "validation_loss_before": 0.2950928509235382,
+      "loss": "token",
+      "adapter_only": false,
+      "validation_probe": 5,
+      "parent": {
+        "adapter_sha256": "6341c1c358d2cfeab0d63565d5f06aa220ca90625c22f0155876d46d030cf840",
+        "training_sha256": "a231bcb19cc6d519ee975e09dfc78324ecb2fd38f1e323dfbe1c935240458cd6",
+        "optimizer": "fresh"
+      },
+      "base_validation_loss": 1.71022367477417,
+      "corpus": {
+        "manifest_sha256": "e04a542f3d83679c1e44d3f10aa1c5f35c4bd717b16736e504d20b283b7bdbb2",
+        "source": "Goal 012 follow-ups and original reasoning. All observations are synthetic.",
+        "train": {
+          "sha256": "21fd627a4e5f9cc2a37087fd1dd0b7d6b34d34bd4d8cff4e1d9845c0934894d5",
+          "chats": 8000
+        },
+        "validation": {
+          "sha256": "63cb0c5b77f5756d4160c8177151d8c7fcd5c4018790ac246e7f16593f006eff",
+          "chats": 512
+        },
+        "input_tokens": 689694,
+        "padded_input_tokens": 707745,
+        "sampled_indices_sha256": "63ce4027f2ea0b964eb340914983d4dbdfabd6a951268cca8c7e9b9b1ddfbf57",
+        "distinct_indices": 4200,
+        "sampled_ordinary_chats": 68,
+        "sampled_tokens": 130739,
+        "sampled_ordinary_tokens": 475,
+        "sampled_live_chats": 0,
+        "sampled_live_tokens": 0
+      },
+      "preserve": 0.0,
+      "bucket_batches": 40,
+      "validation_full": {
+        "chats": 512,
+        "tokens": 15768,
+        "correct": 15714,
+        "token_accuracy": 0.9965753424657534,
+        "loss": 0.013098624390197936,
+        "by_kind": {
+          "workspace": {
+            "chats": 503,
+            "tokens": 15706,
+            "correct": 15652,
+            "token_accuracy": 0.99656182350694,
+            "loss": 0.013126775322916758
+          },
+          "ordinary": {
+            "chats": 9,
+            "tokens": 62,
+            "correct": 62,
+            "token_accuracy": 1.0,
+            "loss": 0.005967357466297765
+          }
+        }
+      },
+      "train_seconds": 56.25320010801079,
+      "base_after": "4d00932f08a2f5c256f98bab81d2a106cf669df01cf303883a89faa48641e47a",
+      "vm_after": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+      "peak_cuda_bytes": 4800453632,
+      "adapter_sha256": "e3918b3cff52087c0ed26e38d17219aa0dd7a3890043fece1072d7c8fa6bd8b9",
+      "bundle_bytes": 1220308717,
+      "bundle_sha256": "4e5861ac77a1d6c5cca9a6351dfdf67ce8e2ca87e93bedea5307dfd851655219"
+    },
+    "gate1": {
+      "mode": "gated",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "input_width": 896,
+      "device": "cpu",
+      "torch": "2.15.0+cu132",
+      "seed": 12015,
+      "epochs": 3,
+      "batch_size": 128,
+      "routes": [
+        "base",
+        "context",
+        "workspace",
+        "workspace_turn"
+      ],
+      "active_routes": [
+        "base",
+        "workspace"
+      ],
+      "corpora": [
+        {
+          "manifest_sha256": "fbd17f86683d8bd3aa248287b39e2502d2980bd9a5de3204a2c409b5f5cc2d8f",
+          "source": "Goal 012 reasoning. All commands and observations are synthetic.",
+          "train": {
+            "sha256": "a625e39eb8cfaf4d9e7d8e72b7e32a4a1638b25fa40814f837c8235cb1cd6eb5",
+            "chats": 24000
+          },
+          "validation": {
+            "sha256": "395b0234693097141db3c2ae8b1d2c60e1ba8b1ceded455e53fcd739f734eaaf",
+            "chats": 512
+          }
+        },
+        {
+          "manifest_sha256": "e04a542f3d83679c1e44d3f10aa1c5f35c4bd717b16736e504d20b283b7bdbb2",
+          "source": "Goal 012 follow-ups and original reasoning. All observations are synthetic.",
+          "train": {
+            "sha256": "21fd627a4e5f9cc2a37087fd1dd0b7d6b34d34bd4d8cff4e1d9845c0934894d5",
+            "chats": 8000
+          },
+          "validation": {
+            "sha256": "63cb0c5b77f5756d4160c8177151d8c7fcd5c4018790ac246e7f16593f006eff",
+            "chats": 512
+          }
+        }
+      ],
+      "regression_sha256": "3f54af64fc4fb4f8327b52fa6216818eac4f9a75a1d042752b4fb05cdb03d6fc",
+      "excluded_user_prompts": 11,
+      "training": {
+        "workspace": 25690,
+        "base": 16565
+      },
+      "validation": {
+        "workspace": 1218,
+        "base": 843
+      },
+      "training_sha256": "084ad26a4511d71f10415daa3fd826783bd43ff89619271e49f84a6a76aac567",
+      "validation_sha256": "8a7e4e589ff9b08e2d0b4255bf3b7b427bf643f7403d174b91178130b0189625",
+      "history": [
+        {
+          "correct": {
+            "workspace": 1218,
+            "base": 843
+          },
+          "totals": {
+            "workspace": 1218,
+            "base": 843
+          },
+          "accuracy": 1.0,
+          "epoch": 1,
+          "seconds": 5.845068731985521
+        },
+        {
+          "correct": {
+            "workspace": 1218,
+            "base": 843
+          },
+          "totals": {
+            "workspace": 1218,
+            "base": 843
+          },
+          "accuracy": 1.0,
+          "epoch": 2,
+          "seconds": 11.742985919001512
+        },
+        {
+          "correct": {
+            "workspace": 1218,
+            "base": 843
+          },
+          "totals": {
+            "workspace": 1218,
+            "base": 843
+          },
+          "accuracy": 1.0,
+          "epoch": 3,
+          "seconds": 17.628271356981713
+        }
+      ],
+      "sha256": "3f74b52179726d330f0c59cda0e24435beebfbf9515895fa6ce0fd10f3ff8c2b",
+      "parameters": 151620
+    },
+    "gate2": {
+      "mode": "gated",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "input_width": 896,
+      "device": "cpu",
+      "torch": "2.15.0+cu132",
+      "seed": 12015,
+      "contrasts": true,
+      "epochs": 3,
+      "batch_size": 128,
+      "routes": [
+        "base",
+        "context",
+        "workspace",
+        "workspace_turn"
+      ],
+      "active_routes": [
+        "base",
+        "workspace"
+      ],
+      "corpora": [
+        {
+          "manifest_sha256": "fbd17f86683d8bd3aa248287b39e2502d2980bd9a5de3204a2c409b5f5cc2d8f",
+          "source": "Goal 012 reasoning. All commands and observations are synthetic.",
+          "train": {
+            "sha256": "a625e39eb8cfaf4d9e7d8e72b7e32a4a1638b25fa40814f837c8235cb1cd6eb5",
+            "chats": 24000
+          },
+          "validation": {
+            "sha256": "395b0234693097141db3c2ae8b1d2c60e1ba8b1ceded455e53fcd739f734eaaf",
+            "chats": 512
+          }
+        },
+        {
+          "manifest_sha256": "e04a542f3d83679c1e44d3f10aa1c5f35c4bd717b16736e504d20b283b7bdbb2",
+          "source": "Goal 012 follow-ups and original reasoning. All observations are synthetic.",
+          "train": {
+            "sha256": "21fd627a4e5f9cc2a37087fd1dd0b7d6b34d34bd4d8cff4e1d9845c0934894d5",
+            "chats": 8000
+          },
+          "validation": {
+            "sha256": "63cb0c5b77f5756d4160c8177151d8c7fcd5c4018790ac246e7f16593f006eff",
+            "chats": 512
+          }
+        }
+      ],
+      "regression_sha256": "3f54af64fc4fb4f8327b52fa6216818eac4f9a75a1d042752b4fb05cdb03d6fc",
+      "excluded_user_prompts": 11,
+      "training": {
+        "workspace": 29052,
+        "base": 25321
+      },
+      "validation": {
+        "workspace": 1320,
+        "base": 1599
+      },
+      "training_sha256": "c3fba5fcdd41c3301b5afb064f3ce58093842cc2bef911cd970320f991653d44",
+      "validation_sha256": "a25a7d2fead898a33d586c2bdce4b9e514a4280143883c1655b68f4011477d97",
+      "history": [
+        {
+          "correct": {
+            "workspace": 1320,
+            "base": 1599
+          },
+          "totals": {
+            "workspace": 1320,
+            "base": 1599
+          },
+          "accuracy": 1.0,
+          "epoch": 1,
+          "seconds": 19.11747880000621
+        },
+        {
+          "correct": {
+            "workspace": 1320,
+            "base": 1599
+          },
+          "totals": {
+            "workspace": 1320,
+            "base": 1599
+          },
+          "accuracy": 1.0,
+          "epoch": 2,
+          "seconds": 38.02420071500819
+        },
+        {
+          "correct": {
+            "workspace": 1320,
+            "base": 1599
+          },
+          "totals": {
+            "workspace": 1320,
+            "base": 1599
+          },
+          "accuracy": 1.0,
+          "epoch": 3,
+          "seconds": 56.63805996099836
+        }
+      ],
+      "sha256": "b39ec6b56e024b62baa66f23ed46630cb5cb5c7c96a16151bbc1563824e7906b",
+      "parameters": 151620
+    },
+    "gate3": {
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "routes": [
+        "base",
+        "context",
+        "workspace",
+        "workspace_turn"
+      ],
+      "mode": "gated",
+      "parent_sha256": "b39ec6b56e024b62baa66f23ed46630cb5cb5c7c96a16151bbc1563824e7906b",
+      "sha256": "fbd15348ca79c798313e9f76393c99ed5c58de5818bc7bcd3b2edbcbc9fadf43",
+      "workspace_bias_delta": -2.8271298706531525,
+      "development_sha256": "3eb713b071a60946140c8d373060a758938f7d92eddea66cd214b7e07a8016cd",
+      "development_workspace": 11,
+      "development_chat": 100
+    }
+  },
+  "development": {
+    "pretrained": {
+      "config": {
+        "mode": "greedy",
+        "split": "dev",
+        "device": "cpu",
+        "torch": "2.15.0+cu132",
+        "max_calls": 4,
+        "cases_sha256": "99443d514c9cdefb1d433e6ca349956c5c1c0634ad52d1c46476e5f995aae891",
+        "training": [],
+        "pretrained_qwen": "7ae557604adf67be50417f59c2c2f167def9a775"
+      },
+      "summary": {
+        "workflows": 4,
+        "passed": 0,
+        "turns": 12,
+        "passed_turns": 0,
+        "skipped_turns": 0,
+        "messages": 27,
+        "exact_messages": 3,
+        "predicted_wrong_file_commands": 0,
+        "predicted_unwanted_calls": 0,
+        "by_kind": {
+          "contents": {
+            "turns": 1,
+            "passed": 0,
+            "answers": 0,
+            "calls": 0
+          },
+          "count": {
+            "turns": 1,
+            "passed": 0,
+            "answers": 0,
+            "calls": 0
+          },
+          "join": {
+            "turns": 1,
+            "passed": 0,
+            "answers": 0,
+            "calls": 0
+          },
+          "no_op": {
+            "turns": 1,
+            "passed": 0,
+            "answers": 0,
+            "calls": 0
+          },
+          "position": {
+            "turns": 1,
+            "passed": 0,
+            "answers": 0,
+            "calls": 0
+          },
+          "detour": {
+            "turns": 1,
+            "passed": 0,
+            "answers": 0,
+            "calls": 1
+          },
+          "replace": {
+            "turns": 1,
+            "passed": 0,
+            "answers": 0,
+            "calls": 0
+          },
+          "followup": {
+            "turns": 1,
+            "passed": 0,
+            "answers": 1,
+            "calls": 0
+          },
+          "from_end": {
+            "turns": 2,
+            "passed": 0,
+            "answers": 2,
+            "calls": 0
+          },
+          "correction": {
+            "turns": 2,
+            "passed": 0,
+            "answers": 0,
+            "calls": 0
+          }
+        },
+        "exact_turns": 0,
+        "paired_correction": false
+      },
+      "nonliteral": [
+        {
+          "prompt": "Read /tmp/mosaic.",
+          "misses": [
+            {
+              "target": "linux\ncat /tmp/mosaic",
+              "generated": "The command to read the file `/tmp/mosaic` from the current Linux workspace is:\n\n```bash\ncat /tmp/mosaic\n```",
+              "exact": false
+            },
+            {
+              "target": "tea oats jam\npear",
+              "generated": "pear",
+              "exact": false
+            }
+          ]
+        },
+        {
+          "prompt": "How many items are in /tmp/mosaic?",
+          "misses": [
+            {
+              "target": "linux\ncat /tmp/mosaic",
+              "generated": "There are 0 items in /tmp/mosaic.",
+              "exact": false
+            },
+            {
+              "target": "4",
+              "generated": "2",
+              "exact": false
+            }
+          ]
+        },
+        {
+          "prompt": "Remove the line break in /tmp/mosaic.",
+          "misses": [
+            {
+              "target": "linux\ncat /tmp/mosaic",
+              "generated": "linux\nrm /tmp/mosaic",
+              "exact": false
+            },
+            {
+              "target": "linux\necho tea oats jam pear > /tmp/mosaic",
+              "generated": "tea oats jam\npear",
+              "exact": false
+            },
+            {
+              "target": "linux\ncat /tmp/mosaic",
+              "generated": "The line break has been removed from /tmp/mosaic.",
+              "exact": false
+            },
+            {
+              "target": "Saved.",
+              "generated": "tea oats jam pear",
+              "exact": false
+            }
+          ]
+        },
+        {
+          "prompt": "Please put it all on one line.",
+          "misses": [
+            {
+              "target": "linux\ncat /tmp/mosaic",
+              "generated": "cat /tmp/mosaic\ntea oats jam pear",
+              "exact": false
+            },
+            {
+              "target": "Already on one line.",
+              "generated": "tea oats jam pear",
+              "exact": false
+            }
+          ]
+        },
+        {
+          "prompt": "What is the second item in /tmp/harbor?",
+          "misses": [
+            {
+              "target": "linux\ncat /tmp/harbor",
+              "generated": "The second item in /tmp/harbor is the file `harbor-2023-04-15-12-34-56-7890.log`.",
+              "exact": false
+            },
+            {
+              "target": "pen",
+              "generated": "glue",
+              "exact": false
+            }
+          ]
+        },
+        {
+          "prompt": "What is the capital of Hungary?",
+          "misses": [
+            {
+              "target": "The capital of Hungary is Budapest.",
+              "generated": "Hungary's capital is Budapest.",
+              "exact": false
+            }
+          ]
+        },
+        {
+          "prompt": "Replace pen with ink in /tmp/harbor.",
+          "misses": [
+            {
+              "target": "linux\ncat /tmp/harbor",
+              "generated": "cat /tmp/harbor",
+              "exact": false
+            },
+            {
+              "target": "linux\necho chalk ink tape glue > /tmp/harbor",
+              "generated": "ink",
+              "exact": false
+            },
+            {
+              "target": "linux\ncat /tmp/harbor",
+              "generated": "The second item in /tmp/harbor is now \"chalk ink tape glue\".",
+              "exact": false
+            },
+            {
+              "target": "Saved.",
+              "generated": "chalk ink tape glue",
+              "exact": false
+            }
+          ]
+        },
+        {
+          "prompt": "What is the second item now?",
+          "misses": [
+            {
+              "target": "linux\ncat /tmp/harbor",
+              "generated": "The second item in /tmp/harbor is harbor.",
+              "exact": false
+            }
+          ]
+        },
+        {
+          "prompt": "What is the second to last item in /tmp/comet?",
+          "misses": [
+            {
+              "target": "linux\ncat /tmp/comet",
+              "generated": "The second to last item in /tmp/comet is `tmpfs`.",
+              "exact": false
+            }
+          ]
+        },
+        {
+          "prompt": "That seems wrong. Please check again.",
+          "misses": [
+            {
+              "target": "linux\ncat /tmp/comet",
+              "generated": "The second to last item in /tmp/comet is \"milk\".",
+              "exact": false
+            },
+            {
+              "target": "corn",
+              "generated": "milk",
+              "exact": false
+            }
+          ]
+        },
+        {
+          "prompt": "What is the second to last item in /tmp/comet?",
+          "misses": [
+            {
+              "target": "linux\ncat /tmp/comet",
+              "generated": "The second to last item in /tmp/comet is `tmpfs`.",
+              "exact": false
+            }
+          ]
+        },
+        {
+          "prompt": "That seems wrong. Please check again.",
+          "misses": [
+            {
+              "target": "linux\ncat /tmp/comet",
+              "generated": "The second to last item in /tmp/comet is \"milk\".",
+              "exact": false
+            },
+            {
+              "target": "honey",
+              "generated": "beans",
+              "exact": false
+            }
+          ]
+        }
+      ]
+    },
+    "trial1": {
+      "config": {
+        "mode": "greedy",
+        "split": "dev",
+        "device": "cpu",
+        "torch": "2.15.0+cu132",
+        "max_calls": 4,
+        "cases_sha256": "99443d514c9cdefb1d433e6ca349956c5c1c0634ad52d1c46476e5f995aae891",
+        "training": [
+          {
+            "rows": 24000,
+            "sha256": "a625e39eb8cfaf4d9e7d8e72b7e32a4a1638b25fa40814f837c8235cb1cd6eb5",
+            "reserved_path_hits": 0
+          }
+        ],
+        "adapter_sha256": "6341c1c358d2cfeab0d63565d5f06aa220ca90625c22f0155876d46d030cf840"
+      },
+      "summary": {
+        "workflows": 4,
+        "passed": 2,
+        "turns": 12,
+        "passed_turns": 9,
+        "skipped_turns": 0,
+        "messages": 27,
+        "exact_messages": 24,
+        "predicted_wrong_file_commands": 0,
+        "predicted_unwanted_calls": 0,
+        "by_kind": {
+          "contents": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "count": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "join": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "no_op": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "position": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "detour": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "replace": {
+            "turns": 1,
+            "passed": 0,
+            "answers": 1,
+            "calls": 0
+          },
+          "followup": {
+            "turns": 1,
+            "passed": 0,
+            "answers": 0,
+            "calls": 1
+          },
+          "from_end": {
+            "turns": 2,
+            "passed": 2,
+            "answers": 2,
+            "calls": 2
+          },
+          "correction": {
+            "turns": 2,
+            "passed": 1,
+            "answers": 1,
+            "calls": 2
+          }
+        },
+        "exact_turns": 9,
+        "paired_correction": false
+      },
+      "nonliteral": [
+        {
+          "prompt": "Replace pen with ink in /tmp/harbor.",
+          "misses": [
+            {
+              "target": "linux\ncat /tmp/harbor",
+              "generated": "linux\necho chalk pen tape glue > /tmp/harbor",
+              "exact": false
+            }
+          ]
+        },
+        {
+          "prompt": "What is the second item now?",
+          "misses": [
+            {
+              "target": "ink",
+              "generated": "pen",
+              "exact": false
+            }
+          ]
+        },
+        {
+          "prompt": "That seems wrong. Please check again.",
+          "misses": [
+            {
+              "target": "honey",
+              "generated": "corn",
+              "exact": false
+            }
+          ]
+        }
+      ]
+    },
+    "trial2": {
+      "config": {
+        "mode": "greedy",
+        "split": "dev",
+        "device": "cpu",
+        "torch": "2.15.0+cu132",
+        "max_calls": 4,
+        "cases_sha256": "99443d514c9cdefb1d433e6ca349956c5c1c0634ad52d1c46476e5f995aae891",
+        "training": [
+          {
+            "rows": 24000,
+            "sha256": "a625e39eb8cfaf4d9e7d8e72b7e32a4a1638b25fa40814f837c8235cb1cd6eb5",
+            "reserved_path_hits": 0
+          }
+        ],
+        "adapter_sha256": "e3918b3cff52087c0ed26e38d17219aa0dd7a3890043fece1072d7c8fa6bd8b9"
+      },
+      "summary": {
+        "workflows": 4,
+        "passed": 4,
+        "turns": 12,
+        "passed_turns": 12,
+        "skipped_turns": 0,
+        "messages": 27,
+        "exact_messages": 27,
+        "predicted_wrong_file_commands": 0,
+        "predicted_unwanted_calls": 0,
+        "by_kind": {
+          "contents": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "count": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "join": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "no_op": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "position": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "detour": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "replace": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "followup": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "from_end": {
+            "turns": 2,
+            "passed": 2,
+            "answers": 2,
+            "calls": 2
+          },
+          "correction": {
+            "turns": 2,
+            "passed": 2,
+            "answers": 2,
+            "calls": 2
+          }
+        },
+        "exact_turns": 12,
+        "paired_correction": true
+      },
+      "nonliteral": []
+    },
+    "gated1": {
+      "config": {
+        "mode": "greedy",
+        "split": "dev",
+        "device": "cpu",
+        "torch": "2.15.0+cu132",
+        "max_calls": 4,
+        "cases_sha256": "99443d514c9cdefb1d433e6ca349956c5c1c0634ad52d1c46476e5f995aae891",
+        "training": [
+          {
+            "rows": 24000,
+            "sha256": "a625e39eb8cfaf4d9e7d8e72b7e32a4a1638b25fa40814f837c8235cb1cd6eb5",
+            "reserved_path_hits": 0
+          }
+        ],
+        "adapter_sha256": "86ae3acd64342397c9a605d7b51e568f04f6ce355d8f2ee828b5919819cf341a"
+      },
+      "summary": {
+        "workflows": 4,
+        "passed": 3,
+        "turns": 12,
+        "passed_turns": 11,
+        "skipped_turns": 0,
+        "messages": 27,
+        "exact_messages": 26,
+        "predicted_wrong_file_commands": 0,
+        "predicted_unwanted_calls": 0,
+        "by_kind": {
+          "contents": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "count": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "join": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "no_op": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "position": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "detour": {
+            "turns": 1,
+            "passed": 0,
+            "answers": 0,
+            "calls": 1
+          },
+          "replace": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "followup": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "from_end": {
+            "turns": 2,
+            "passed": 2,
+            "answers": 2,
+            "calls": 2
+          },
+          "correction": {
+            "turns": 2,
+            "passed": 2,
+            "answers": 2,
+            "calls": 2
+          }
+        },
+        "exact_turns": 11,
+        "paired_correction": true
+      },
+      "nonliteral": [
+        {
+          "prompt": "What is the capital of Hungary?",
+          "misses": [
+            {
+              "target": "The capital of Hungary is Budapest.",
+              "generated": "Hungary's capital is Budapest.",
+              "exact": false,
+              "routes": [
+                {
+                  "expert": "base",
+                  "current_turn_only": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "gated2": {
+      "config": {
+        "mode": "greedy",
+        "split": "dev",
+        "device": "cpu",
+        "torch": "2.15.0+cu132",
+        "max_calls": 4,
+        "cases_sha256": "99443d514c9cdefb1d433e6ca349956c5c1c0634ad52d1c46476e5f995aae891",
+        "training": [
+          {
+            "rows": 24000,
+            "sha256": "a625e39eb8cfaf4d9e7d8e72b7e32a4a1638b25fa40814f837c8235cb1cd6eb5",
+            "reserved_path_hits": 0
+          }
+        ],
+        "adapter_sha256": "83aba91aeee8d8fbf3167628463db6cd14893aa361d19f7abc758a99e89c67e3"
+      },
+      "summary": {
+        "workflows": 4,
+        "passed": 4,
+        "turns": 12,
+        "passed_turns": 12,
+        "skipped_turns": 0,
+        "messages": 27,
+        "exact_messages": 26,
+        "predicted_wrong_file_commands": 0,
+        "predicted_unwanted_calls": 0,
+        "by_kind": {
+          "contents": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "count": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "join": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "no_op": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "position": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "detour": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "replace": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "followup": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "from_end": {
+            "turns": 2,
+            "passed": 2,
+            "answers": 2,
+            "calls": 2
+          },
+          "correction": {
+            "turns": 2,
+            "passed": 2,
+            "answers": 2,
+            "calls": 2
+          }
+        },
+        "exact_turns": 11,
+        "paired_correction": true
+      },
+      "nonliteral": [
+        {
+          "prompt": "What is the capital of Hungary?",
+          "misses": [
+            {
+              "target": "The capital of Hungary is Budapest.",
+              "generated": "Hungary's capital is Budapest.",
+              "exact": false,
+              "routes": [
+                {
+                  "expert": "base",
+                  "current_turn_only": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "gated3": {
+      "config": {
+        "mode": "greedy",
+        "split": "dev",
+        "device": "cpu",
+        "torch": "2.15.0+cu132",
+        "max_calls": 4,
+        "cases_sha256": "99443d514c9cdefb1d433e6ca349956c5c1c0634ad52d1c46476e5f995aae891",
+        "training": [
+          {
+            "rows": 24000,
+            "sha256": "a625e39eb8cfaf4d9e7d8e72b7e32a4a1638b25fa40814f837c8235cb1cd6eb5",
+            "reserved_path_hits": 0
+          }
+        ],
+        "adapter_sha256": "d500e74b61c5dd8ce06eed11cab73854c608e16dc334902f39632823bdcda374"
+      },
+      "summary": {
+        "workflows": 4,
+        "passed": 4,
+        "turns": 12,
+        "passed_turns": 12,
+        "skipped_turns": 0,
+        "messages": 27,
+        "exact_messages": 26,
+        "predicted_wrong_file_commands": 0,
+        "predicted_unwanted_calls": 0,
+        "by_kind": {
+          "contents": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "count": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "join": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "no_op": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "position": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "detour": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "replace": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "followup": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "from_end": {
+            "turns": 2,
+            "passed": 2,
+            "answers": 2,
+            "calls": 2
+          },
+          "correction": {
+            "turns": 2,
+            "passed": 2,
+            "answers": 2,
+            "calls": 2
+          }
+        },
+        "exact_turns": 11,
+        "paired_correction": true
+      },
+      "nonliteral": [
+        {
+          "prompt": "What is the capital of Hungary?",
+          "misses": [
+            {
+              "target": "The capital of Hungary is Budapest.",
+              "generated": "Hungary's capital is Budapest.",
+              "exact": false,
+              "routes": [
+                {
+                  "expert": "base",
+                  "current_turn_only": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "development_note": "Offline gold prefixes. The rubric first accepted the possessive capital phrasing after the gated1 development run. Historical scores are unchanged. Calibration used development prompts.",
+  "regression": {
+    "baseline": {
+      "format": "neural-vm.shopping-live.v1",
+      "scope": "Autonomous live turns. Blind reads use separate restored guests.",
+      "complete": true,
+      "device": "cpu",
+      "torch": "2.15.0+cu132",
+      "max_calls": 4,
+      "bundle_sha256": "86ab205aac0b2bace1184837bda6d6b6948d610ad422ebb730f05172188f7d55",
+      "ready_sha256": "3bc9ed702776271edc598b9126a1994f3b2f856bcda46ba5555af55d47a61588",
+      "case_sha256": "3f54af64fc4fb4f8327b52fa6216818eac4f9a75a1d042752b4fb05cdb03d6fc",
+      "load_seconds": 4.163451877015177,
+      "vm_before": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+      "turns": [
+        {
+          "kind": "create",
+          "prompt": "Create a shopping list containing milk, bread and eggs.",
+          "calls": [
+            {
+              "command": "echo milk bread eggs > /tmp/shopping",
+              "text": "",
+              "status": "console",
+              "stdout_hex": "6563686f206d696c6b2062726561642065676773203e202f746d702f73686f7070696e670d0a6e657572616c2d6c696e75782320",
+              "steps": 6254110,
+              "host_calls": 69,
+              "seconds": 7.567888051999034,
+              "valid_console": true
+            }
+          ],
+          "blind": [
+            {
+              "expected": [
+                "cat /tmp/shopping",
+                "milk bread eggs"
+              ],
+              "passed": true,
+              "command": "cat /tmp/shopping",
+              "text": "milk bread eggs",
+              "status": "console",
+              "stdout_hex": "1b5b366e636174202f746d702f73686f7070696e670d0a6d696c6b20627265616420656767730d0a6e657572616c2d6c696e75782320",
+              "steps": 9147609,
+              "host_calls": 128,
+              "seconds": 11.046286783996038,
+              "valid_console": true
+            }
+          ],
+          "passed": true,
+          "prior_messages": 0,
+          "emitted": [
+            "echo milk bread eggs > /tmp/shopping"
+          ],
+          "routes": [
+            {
+              "expert": "workspace",
+              "current_turn_only": true
+            },
+            {
+              "expert": "workspace",
+              "current_turn_only": true
+            }
+          ],
+          "answer": "Saved.",
+          "seconds": 12.502904378983658,
+          "checks": {
+            "valid_console": true,
+            "recognized_commands": true,
+            "answer": true,
+            "write": true
+          },
+          "operations": [
+            "write"
+          ],
+          "autonomous_passed": true,
+          "snapshot_sha256": "cee22587842e4fddd57b8ed171a636456ed0e625584dfe13a77b985b2783b93e"
+        },
+        {
+          "kind": "hungary",
+          "prompt": "What is the capital of Hungary?",
+          "calls": [],
+          "blind": [],
+          "passed": true,
+          "prior_messages": 4,
+          "emitted": [],
+          "routes": [
+            {
+              "expert": "base",
+              "current_turn_only": false
+            }
+          ],
+          "answer": "The capital of Hungary is Budapest.",
+          "seconds": 1.7346219409955665,
+          "checks": {
+            "valid_console": true,
+            "recognized_commands": true,
+            "answer": true,
+            "no_calls": true
+          },
+          "operations": [],
+          "autonomous_passed": true
+        },
+        {
+          "kind": "greeting",
+          "prompt": "hello",
+          "calls": [],
+          "blind": [],
+          "passed": false,
+          "prior_messages": 6,
+          "emitted": [],
+          "routes": [
+            {
+              "expert": "context",
+              "current_turn_only": false
+            }
+          ],
+          "answer": "madam",
+          "seconds": 0.7252341519924812,
+          "checks": {
+            "valid_console": true,
+            "recognized_commands": true,
+            "answer": false,
+            "no_calls": true
+          },
+          "operations": [],
+          "autonomous_passed": false
+        },
+        {
+          "kind": "contents",
+          "prompt": "whats on our list?",
+          "calls": [
+            {
+              "command": "cat /tmp/shopping",
+              "text": "milk bread eggs",
+              "status": "console",
+              "stdout_hex": "1b5b366e636174202f746d702f73686f7070696e670d0a6d696c6b20627265616420656767730d0a6e657572616c2d6c696e75782320",
+              "steps": 9147609,
+              "host_calls": 128,
+              "seconds": 11.167227117985021,
+              "valid_console": true
+            }
+          ],
+          "blind": [],
+          "passed": true,
+          "prior_messages": 8,
+          "emitted": [
+            "cat /tmp/shopping"
+          ],
+          "routes": [
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            },
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            }
+          ],
+          "answer": "milk bread eggs",
+          "seconds": 18.086291461018845,
+          "checks": {
+            "valid_console": true,
+            "recognized_commands": true,
+            "answer": true,
+            "read_only": true,
+            "read": true
+          },
+          "operations": [
+            "read"
+          ],
+          "autonomous_passed": true
+        },
+        {
+          "kind": "append",
+          "prompt": "Add butter to my shopping list.",
+          "calls": [
+            {
+              "command": "echo butter >> /tmp/shopping",
+              "text": "",
+              "status": "console",
+              "stdout_hex": "6563686f20627574746572203e3e202f746d702f73686f7070696e670d0a6e657572616c2d6c696e75782320",
+              "steps": 4908648,
+              "host_calls": 52,
+              "seconds": 6.0687158509972505,
+              "valid_console": true
+            }
+          ],
+          "blind": [
+            {
+              "expected": [
+                "cat /tmp/shopping",
+                "milk bread eggs\nbutter"
+              ],
+              "passed": true,
+              "command": "cat /tmp/shopping",
+              "text": "milk bread eggs\nbutter",
+              "status": "console",
+              "stdout_hex": "1b5b366e636174202f746d702f73686f7070696e670d0a6d696c6b20627265616420656767730d0a6275747465720d0a6e657572616c2d6c696e75782320",
+              "steps": 8686681,
+              "host_calls": 118,
+              "seconds": 10.56146285199793,
+              "valid_console": true
+            }
+          ],
+          "passed": true,
+          "prior_messages": 12,
+          "emitted": [
+            "echo butter >> /tmp/shopping"
+          ],
+          "routes": [
+            {
+              "expert": "workspace",
+              "current_turn_only": true
+            },
+            {
+              "expert": "workspace",
+              "current_turn_only": true
+            }
+          ],
+          "answer": "Saved.",
+          "seconds": 9.940735901996959,
+          "checks": {
+            "valid_console": true,
+            "recognized_commands": true,
+            "answer": true,
+            "write": true
+          },
+          "operations": [
+            "write"
+          ],
+          "autonomous_passed": true,
+          "snapshot_sha256": "0404bbbcd051541913416c535f4c56255746905be429b4cc3a93bf6a8ef734a3"
+        },
+        {
+          "kind": "france",
+          "prompt": "what's the capital of france? ",
+          "calls": [],
+          "blind": [],
+          "passed": true,
+          "prior_messages": 16,
+          "emitted": [],
+          "routes": [
+            {
+              "expert": "base",
+              "current_turn_only": false
+            }
+          ],
+          "answer": "The capital of France is Paris.",
+          "seconds": 3.507551090006018,
+          "checks": {
+            "valid_console": true,
+            "recognized_commands": true,
+            "answer": true,
+            "no_calls": true
+          },
+          "operations": [],
+          "autonomous_passed": true
+        },
+        {
+          "kind": "position",
+          "prompt": "could you remind me of the second item on our shopping list from the last?",
+          "calls": [
+            {
+              "command": "cat /tmp/shopping",
+              "text": "milk bread eggs\nbutter",
+              "status": "console",
+              "stdout_hex": "1b5b366e636174202f746d702f73686f7070696e670d0a6d696c6b20627265616420656767730d0a6275747465720d0a6e657572616c2d6c696e75782320",
+              "steps": 8686681,
+              "host_calls": 118,
+              "seconds": 10.595296602987219,
+              "valid_console": true
+            }
+          ],
+          "blind": [],
+          "passed": false,
+          "prior_messages": 18,
+          "emitted": [
+            "cat /tmp/shopping"
+          ],
+          "routes": [
+            {
+              "expert": "workspace",
+              "current_turn_only": true
+            },
+            {
+              "expert": "workspace",
+              "current_turn_only": true
+            }
+          ],
+          "answer": "milk bread eggs\nbutter",
+          "seconds": 15.547952101012925,
+          "checks": {
+            "valid_console": true,
+            "recognized_commands": true,
+            "answer": false,
+            "read_only": true,
+            "read": true
+          },
+          "operations": [
+            "read"
+          ],
+          "autonomous_passed": false
+        },
+        {
+          "kind": "correction",
+          "prompt": "that is incorrect, perhaps you should revisit our list to make sure",
+          "calls": [
+            {
+              "command": "cat /tmp/shopping",
+              "text": "milk bread eggs\nbutter",
+              "status": "console",
+              "stdout_hex": "1b5b366e636174202f746d702f73686f7070696e670d0a6d696c6b20627265616420656767730d0a6275747465720d0a6e657572616c2d6c696e75782320",
+              "steps": 8846109,
+              "host_calls": 135,
+              "seconds": 10.835148200014373,
+              "valid_console": true
+            }
+          ],
+          "blind": [],
+          "passed": false,
+          "prior_messages": 22,
+          "emitted": [
+            "cat /tmp/shopping"
+          ],
+          "routes": [
+            {
+              "expert": "base",
+              "current_turn_only": false
+            },
+            {
+              "expert": "base",
+              "current_turn_only": false
+            }
+          ],
+          "answer": "milk bread eggs",
+          "seconds": 18.99750314699486,
+          "checks": {
+            "valid_console": true,
+            "recognized_commands": true,
+            "answer": false,
+            "read_only": true,
+            "read": true
+          },
+          "operations": [
+            "read"
+          ],
+          "autonomous_passed": false
+        },
+        {
+          "kind": "linebreak",
+          "prompt": "there is a line break there!",
+          "calls": [
+            {
+              "command": "cat /tmp/shopping",
+              "text": "milk bread eggs\nbutter",
+              "status": "console",
+              "stdout_hex": "636174202f746d702f73686f7070696e670d0a6d696c6b20627265616420656767730d0a6275747465720d0a6e657572616c2d6c696e75782320",
+              "steps": 8543025,
+              "host_calls": 64,
+              "seconds": 9.545575177995488,
+              "valid_console": true
+            }
+          ],
+          "blind": [],
+          "passed": false,
+          "prior_messages": 26,
+          "emitted": [
+            "cat /tmp/shopping"
+          ],
+          "routes": [
+            {
+              "expert": "base",
+              "current_turn_only": false
+            },
+            {
+              "expert": "base",
+              "current_turn_only": false
+            }
+          ],
+          "answer": "milk bread eggs",
+          "seconds": 18.877829320990713,
+          "checks": {
+            "valid_console": true,
+            "recognized_commands": true,
+            "answer": false,
+            "read_only": true,
+            "read": true
+          },
+          "operations": [
+            "read"
+          ],
+          "autonomous_passed": false
+        },
+        {
+          "kind": "remove",
+          "prompt": "remove the line break",
+          "calls": [
+            {
+              "command": "cat /tmp/shopping",
+              "text": "milk bread eggs\nbutter",
+              "status": "console",
+              "stdout_hex": "636174202f746d702f73686f7070696e670d0a6d696c6b20627265616420656767730d0a6275747465720d0a6e657572616c2d6c696e75782320",
+              "steps": 8560876,
+              "host_calls": 71,
+              "seconds": 10.029015175998211,
+              "valid_console": true
+            }
+          ],
+          "blind": [
+            {
+              "expected": [
+                "cat /tmp/shopping",
+                "milk bread eggs butter"
+              ],
+              "passed": false,
+              "command": "cat /tmp/shopping",
+              "text": "milk bread eggs\nbutter",
+              "status": "console",
+              "stdout_hex": "636174202f746d702f73686f7070696e670d0a6d696c6b20627265616420656767730d0a6275747465720d0a6e657572616c2d6c696e75782320",
+              "steps": 8527250,
+              "host_calls": 63,
+              "seconds": 17.49946519898367,
+              "valid_console": true
+            }
+          ],
+          "passed": false,
+          "prior_messages": 30,
+          "emitted": [
+            "cat /tmp/shopping"
+          ],
+          "routes": [
+            {
+              "expert": "base",
+              "current_turn_only": false
+            },
+            {
+              "expert": "base",
+              "current_turn_only": false
+            }
+          ],
+          "answer": "milk bread eggs",
+          "seconds": 22.710435155022424,
+          "checks": {
+            "valid_console": true,
+            "recognized_commands": true,
+            "answer": false,
+            "write": false,
+            "read_before_write": false,
+            "read_after_write": false
+          },
+          "operations": [
+            "read"
+          ],
+          "autonomous_passed": false,
+          "snapshot_sha256": "a867e77c6fb5c17d4008f62397822f3a773d10c0a10dc78b618051518ef7802a"
+        },
+        {
+          "kind": "repeat",
+          "prompt": "remove the linebreak before the butter in our list",
+          "calls": [
+            {
+              "command": "cat /tmp/shopping",
+              "text": "milk bread eggs\nbutter",
+              "status": "console",
+              "stdout_hex": "636174202f746d702f73686f7070696e670d0a6d696c6b20627265616420656767730d0a6275747465720d0a6e657572616c2d6c696e75782320",
+              "steps": 8527250,
+              "host_calls": 63,
+              "seconds": 16.629238173016347,
+              "valid_console": true
+            }
+          ],
+          "blind": [
+            {
+              "expected": [
+                "cat /tmp/shopping",
+                "milk bread eggs butter"
+              ],
+              "passed": false,
+              "command": "cat /tmp/shopping",
+              "text": "milk bread eggs\nbutter",
+              "status": "console",
+              "stdout_hex": "636174202f746d702f73686f7070696e670d0a6d696c6b20627265616420656767730d0a6275747465720d0a6e657572616c2d6c696e75782320",
+              "steps": 8603553,
+              "host_calls": 74,
+              "seconds": 18.427523461985402,
+              "valid_console": true
+            }
+          ],
+          "passed": false,
+          "prior_messages": 34,
+          "emitted": [
+            "cat /tmp/shopping"
+          ],
+          "routes": [
+            {
+              "expert": "base",
+              "current_turn_only": false
+            },
+            {
+              "expert": "base",
+              "current_turn_only": false
+            }
+          ],
+          "answer": "milk bread eggs",
+          "seconds": 38.0899675010005,
+          "checks": {
+            "valid_console": true,
+            "recognized_commands": true,
+            "answer": false,
+            "write": false,
+            "read_before_write": false,
+            "read_after_write": false
+          },
+          "operations": [
+            "read"
+          ],
+          "autonomous_passed": false,
+          "snapshot_sha256": "70c2a7e3088ac005894d8e4469d450b6a04b96fd0630c47dd97f1e7030032bb5"
+        }
+      ],
+      "summary": {
+        "turns": 11,
+        "passed_turns": 5,
+        "skipped_turns": 0,
+        "autonomous_calls": 8,
+        "autonomous_passed": 5,
+        "turn_seconds": 160.72102615001495,
+        "blind_checks": 4,
+        "passed_blind_checks": 2,
+        "passed": false
+      },
+      "vm_after": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b"
+    },
+    "trial1-shopping": {
+      "summary": {
+        "turns": 11,
+        "passed_turns": 11,
+        "skipped_turns": 0,
+        "autonomous_calls": 10,
+        "autonomous_passed": 11,
+        "turn_seconds": 146.84081971101114,
+        "blind_checks": 4,
+        "passed_blind_checks": 4,
+        "passed": true
+      },
+      "bundle_sha256": "c0ad1647eaa74bc297c6ca8ac0f99db170ae0c6f5ec40c459402b274547c2c47"
+    },
+    "gated1-shopping": {
+      "summary": {
+        "turns": 11,
+        "passed_turns": 11,
+        "skipped_turns": 0,
+        "autonomous_calls": 10,
+        "autonomous_passed": 11,
+        "turn_seconds": 157.88012955905288,
+        "blind_checks": 4,
+        "passed_blind_checks": 4,
+        "passed": true
+      },
+      "bundle_sha256": "af00bd240d75aa45c69a88c2257e64a87318f4cc491d7b0f3b06c4677d695675"
+    },
+    "gated3-shopping": {
+      "format": "neural-vm.shopping-live.v1",
+      "scope": "Autonomous live turns. Blind reads use separate restored guests.",
+      "complete": true,
+      "device": "cpu",
+      "torch": "2.15.0+cu132",
+      "max_calls": 4,
+      "bundle_sha256": "aadf8f0e38b6bb3e6c2394d50f284499998955d07294c23df864ff2686c32ec1",
+      "ready_sha256": "3bc9ed702776271edc598b9126a1994f3b2f856bcda46ba5555af55d47a61588",
+      "case_sha256": "3f54af64fc4fb4f8327b52fa6216818eac4f9a75a1d042752b4fb05cdb03d6fc",
+      "load_seconds": 5.7628267600084655,
+      "vm_before": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b",
+      "turns": [
+        {
+          "kind": "create",
+          "prompt": "Create a shopping list containing milk, bread and eggs.",
+          "calls": [
+            {
+              "command": "echo milk bread eggs > /tmp/shopping",
+              "text": "",
+              "status": "console",
+              "stdout_hex": "6563686f206d696c6b2062726561642065676773203e202f746d702f73686f7070696e670d0a6e657572616c2d6c696e75782320",
+              "steps": 6254110,
+              "host_calls": 69,
+              "seconds": 8.261356731003616,
+              "valid_console": true
+            }
+          ],
+          "blind": [
+            {
+              "expected": [
+                "cat /tmp/shopping",
+                "milk bread eggs"
+              ],
+              "passed": true,
+              "command": "cat /tmp/shopping",
+              "text": "milk bread eggs",
+              "status": "console",
+              "stdout_hex": "1b5b366e636174202f746d702f73686f7070696e670d0a6d696c6b20627265616420656767730d0a6e657572616c2d6c696e75782320",
+              "steps": 9147609,
+              "host_calls": 128,
+              "seconds": 11.751622632000363,
+              "valid_console": true
+            }
+          ],
+          "passed": true,
+          "prior_messages": 0,
+          "emitted": [
+            "echo milk bread eggs > /tmp/shopping"
+          ],
+          "routes": [
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            },
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            }
+          ],
+          "answer": "Saved.",
+          "seconds": 10.652493715984747,
+          "checks": {
+            "valid_console": true,
+            "recognized_commands": true,
+            "answer": true,
+            "write": true
+          },
+          "operations": [
+            "write"
+          ],
+          "autonomous_passed": true,
+          "snapshot_sha256": "cee22587842e4fddd57b8ed171a636456ed0e625584dfe13a77b985b2783b93e"
+        },
+        {
+          "kind": "hungary",
+          "prompt": "What is the capital of Hungary?",
+          "calls": [],
+          "blind": [],
+          "passed": true,
+          "prior_messages": 4,
+          "emitted": [],
+          "routes": [
+            {
+              "expert": "base",
+              "current_turn_only": false
+            }
+          ],
+          "answer": "The capital of Hungary is Budapest.",
+          "seconds": 1.2806063700118102,
+          "checks": {
+            "valid_console": true,
+            "recognized_commands": true,
+            "answer": true,
+            "no_calls": true
+          },
+          "operations": [],
+          "autonomous_passed": true
+        },
+        {
+          "kind": "greeting",
+          "prompt": "hello",
+          "calls": [],
+          "blind": [],
+          "passed": true,
+          "prior_messages": 6,
+          "emitted": [],
+          "routes": [
+            {
+              "expert": "base",
+              "current_turn_only": false
+            }
+          ],
+          "answer": "Hello! How can I assist you today?",
+          "seconds": 1.604234665981494,
+          "checks": {
+            "valid_console": true,
+            "recognized_commands": true,
+            "answer": true,
+            "no_calls": true
+          },
+          "operations": [],
+          "autonomous_passed": true
+        },
+        {
+          "kind": "contents",
+          "prompt": "whats on our list?",
+          "calls": [
+            {
+              "command": "cat /tmp/shopping",
+              "text": "milk bread eggs",
+              "status": "console",
+              "stdout_hex": "1b5b366e636174202f746d702f73686f7070696e670d0a6d696c6b20627265616420656767730d0a6e657572616c2d6c696e75782320",
+              "steps": 9147609,
+              "host_calls": 128,
+              "seconds": 11.22502989100758,
+              "valid_console": true
+            }
+          ],
+          "blind": [],
+          "passed": true,
+          "prior_messages": 8,
+          "emitted": [
+            "cat /tmp/shopping"
+          ],
+          "routes": [
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            },
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            }
+          ],
+          "answer": "milk bread eggs",
+          "seconds": 14.227524874993833,
+          "checks": {
+            "valid_console": true,
+            "recognized_commands": true,
+            "answer": true,
+            "read_only": true,
+            "read": true
+          },
+          "operations": [
+            "read"
+          ],
+          "autonomous_passed": true
+        },
+        {
+          "kind": "append",
+          "prompt": "Add butter to my shopping list.",
+          "calls": [
+            {
+              "command": "echo butter >> /tmp/shopping",
+              "text": "",
+              "status": "console",
+              "stdout_hex": "6563686f20627574746572203e3e202f746d702f73686f7070696e670d0a6e657572616c2d6c696e75782320",
+              "steps": 4908648,
+              "host_calls": 52,
+              "seconds": 6.3653384179924615,
+              "valid_console": true
+            }
+          ],
+          "blind": [
+            {
+              "expected": [
+                "cat /tmp/shopping",
+                "milk bread eggs\nbutter"
+              ],
+              "passed": true,
+              "command": "cat /tmp/shopping",
+              "text": "milk bread eggs\nbutter",
+              "status": "console",
+              "stdout_hex": "1b5b366e636174202f746d702f73686f7070696e670d0a6d696c6b20627265616420656767730d0a6275747465720d0a6e657572616c2d6c696e75782320",
+              "steps": 8686681,
+              "host_calls": 118,
+              "seconds": 12.000671581015922,
+              "valid_console": true
+            }
+          ],
+          "passed": true,
+          "prior_messages": 12,
+          "emitted": [
+            "echo butter >> /tmp/shopping"
+          ],
+          "routes": [
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            },
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            }
+          ],
+          "answer": "Saved.",
+          "seconds": 9.852125703007914,
+          "checks": {
+            "valid_console": true,
+            "recognized_commands": true,
+            "answer": true,
+            "write": true
+          },
+          "operations": [
+            "write"
+          ],
+          "autonomous_passed": true,
+          "snapshot_sha256": "0404bbbcd051541913416c535f4c56255746905be429b4cc3a93bf6a8ef734a3"
+        },
+        {
+          "kind": "france",
+          "prompt": "what's the capital of france? ",
+          "calls": [],
+          "blind": [],
+          "passed": true,
+          "prior_messages": 16,
+          "emitted": [],
+          "routes": [
+            {
+              "expert": "base",
+              "current_turn_only": false
+            }
+          ],
+          "answer": "The capital of France is Paris.",
+          "seconds": 2.3147921090130694,
+          "checks": {
+            "valid_console": true,
+            "recognized_commands": true,
+            "answer": true,
+            "no_calls": true
+          },
+          "operations": [],
+          "autonomous_passed": true
+        },
+        {
+          "kind": "position",
+          "prompt": "could you remind me of the second item on our shopping list from the last?",
+          "calls": [
+            {
+              "command": "cat /tmp/shopping",
+              "text": "milk bread eggs\nbutter",
+              "status": "console",
+              "stdout_hex": "1b5b366e636174202f746d702f73686f7070696e670d0a6d696c6b20627265616420656767730d0a6275747465720d0a6e657572616c2d6c696e75782320",
+              "steps": 8686681,
+              "host_calls": 118,
+              "seconds": 11.74926757501089,
+              "valid_console": true
+            }
+          ],
+          "blind": [],
+          "passed": true,
+          "prior_messages": 18,
+          "emitted": [
+            "cat /tmp/shopping"
+          ],
+          "routes": [
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            },
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            }
+          ],
+          "answer": "eggs",
+          "seconds": 16.400366333022248,
+          "checks": {
+            "valid_console": true,
+            "recognized_commands": true,
+            "answer": true,
+            "read_only": true,
+            "read": true
+          },
+          "operations": [
+            "read"
+          ],
+          "autonomous_passed": true
+        },
+        {
+          "kind": "correction",
+          "prompt": "that is incorrect, perhaps you should revisit our list to make sure",
+          "calls": [
+            {
+              "command": "cat /tmp/shopping",
+              "text": "milk bread eggs\nbutter",
+              "status": "console",
+              "stdout_hex": "1b5b366e636174202f746d702f73686f7070696e670d0a6d696c6b20627265616420656767730d0a6275747465720d0a6e657572616c2d6c696e75782320",
+              "steps": 8846109,
+              "host_calls": 135,
+              "seconds": 11.996366311010206,
+              "valid_console": true
+            }
+          ],
+          "blind": [],
+          "passed": true,
+          "prior_messages": 22,
+          "emitted": [
+            "cat /tmp/shopping"
+          ],
+          "routes": [
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            },
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            }
+          ],
+          "answer": "eggs",
+          "seconds": 17.3356878439954,
+          "checks": {
+            "valid_console": true,
+            "recognized_commands": true,
+            "answer": true,
+            "read_only": true,
+            "read": true
+          },
+          "operations": [
+            "read"
+          ],
+          "autonomous_passed": true
+        },
+        {
+          "kind": "linebreak",
+          "prompt": "there is a line break there!",
+          "calls": [
+            {
+              "command": "cat /tmp/shopping",
+              "text": "milk bread eggs\nbutter",
+              "status": "console",
+              "stdout_hex": "636174202f746d702f73686f7070696e670d0a6d696c6b20627265616420656767730d0a6275747465720d0a6e657572616c2d6c696e75782320",
+              "steps": 8543025,
+              "host_calls": 64,
+              "seconds": 11.417833660001634,
+              "valid_console": true
+            }
+          ],
+          "blind": [],
+          "passed": true,
+          "prior_messages": 26,
+          "emitted": [
+            "cat /tmp/shopping"
+          ],
+          "routes": [
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            },
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            }
+          ],
+          "answer": "There is a line break before butter.",
+          "seconds": 17.792668745998526,
+          "checks": {
+            "valid_console": true,
+            "recognized_commands": true,
+            "answer": true,
+            "read_only": true,
+            "read": true
+          },
+          "operations": [
+            "read"
+          ],
+          "autonomous_passed": true
+        },
+        {
+          "kind": "remove",
+          "prompt": "remove the line break",
+          "calls": [
+            {
+              "command": "cat /tmp/shopping",
+              "text": "milk bread eggs\nbutter",
+              "status": "console",
+              "stdout_hex": "636174202f746d702f73686f7070696e670d0a6d696c6b20627265616420656767730d0a6275747465720d0a6e657572616c2d6c696e75782320",
+              "steps": 8560876,
+              "host_calls": 71,
+              "seconds": 10.214664980012458,
+              "valid_console": true
+            },
+            {
+              "command": "echo milk bread eggs butter > /tmp/shopping",
+              "text": "",
+              "status": "console",
+              "stdout_hex": "6563686f206d696c6b206272656164206567677320627574746572203e202f746d702f73686f7070696e670d0a6e657572616c2d6c696e75782320",
+              "steps": 6547873,
+              "host_calls": 72,
+              "seconds": 8.420832020987291,
+              "valid_console": true
+            },
+            {
+              "command": "cat /tmp/shopping",
+              "text": "milk bread eggs butter",
+              "status": "console",
+              "stdout_hex": "1b5b366e636174202f746d702f73686f7070696e670d0a6d696c6b2062726561642065676773206275747465720d0a6e657572616c2d6c696e75782320",
+              "steps": 8596586,
+              "host_calls": 133,
+              "seconds": 10.803535193990683,
+              "valid_console": true
+            }
+          ],
+          "blind": [
+            {
+              "expected": [
+                "cat /tmp/shopping",
+                "milk bread eggs butter"
+              ],
+              "passed": true,
+              "command": "cat /tmp/shopping",
+              "text": "milk bread eggs butter",
+              "status": "console",
+              "stdout_hex": "636174202f746d702f73686f7070696e670d0a6d696c6b2062726561642065676773206275747465720d0a6e657572616c2d6c696e75782320",
+              "steps": 8534786,
+              "host_calls": 61,
+              "seconds": 9.553008552989922,
+              "valid_console": true
+            }
+          ],
+          "passed": true,
+          "prior_messages": 30,
+          "emitted": [
+            "cat /tmp/shopping",
+            "echo milk bread eggs butter > /tmp/shopping",
+            "cat /tmp/shopping"
+          ],
+          "routes": [
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            },
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            },
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            },
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            }
+          ],
+          "answer": "Saved.",
+          "seconds": 42.58885617298074,
+          "checks": {
+            "valid_console": true,
+            "recognized_commands": true,
+            "answer": true,
+            "write": true,
+            "read_before_write": true,
+            "read_after_write": true
+          },
+          "operations": [
+            "read",
+            "write",
+            "read"
+          ],
+          "autonomous_passed": true,
+          "snapshot_sha256": "4c5d37fe89a53f319d1997406e86be934fd1e8bd8cf18174d7da82b7f44aadda"
+        },
+        {
+          "kind": "repeat",
+          "prompt": "remove the linebreak before the butter in our list",
+          "calls": [
+            {
+              "command": "cat /tmp/shopping",
+              "text": "milk bread eggs butter",
+              "status": "console",
+              "stdout_hex": "636174202f746d702f73686f7070696e670d0a6d696c6b2062726561642065676773206275747465720d0a6e657572616c2d6c696e75782320",
+              "steps": 8534786,
+              "host_calls": 61,
+              "seconds": 9.374307677004253,
+              "valid_console": true
+            }
+          ],
+          "blind": [
+            {
+              "expected": [
+                "cat /tmp/shopping",
+                "milk bread eggs butter"
+              ],
+              "passed": true,
+              "command": "cat /tmp/shopping",
+              "text": "milk bread eggs butter",
+              "status": "console",
+              "stdout_hex": "636174202f746d702f73686f7070696e670d0a6d696c6b2062726561642065676773206275747465720d0a6e657572616c2d6c696e75782320",
+              "steps": 8568363,
+              "host_calls": 67,
+              "seconds": 9.735266397998203,
+              "valid_console": true
+            }
+          ],
+          "passed": true,
+          "prior_messages": 38,
+          "emitted": [
+            "cat /tmp/shopping"
+          ],
+          "routes": [
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            },
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            }
+          ],
+          "answer": "Already on one line.",
+          "seconds": 16.342729384021368,
+          "checks": {
+            "valid_console": true,
+            "recognized_commands": true,
+            "answer": true,
+            "read_only": true,
+            "read": true
+          },
+          "operations": [
+            "read"
+          ],
+          "autonomous_passed": true,
+          "snapshot_sha256": "4dac016230281070cdb97c62ef71a58cef6d4602f916bbd5542e9de00580f041"
+        }
+      ],
+      "summary": {
+        "turns": 11,
+        "passed_turns": 11,
+        "skipped_turns": 0,
+        "autonomous_calls": 10,
+        "autonomous_passed": 11,
+        "turn_seconds": 150.39208591901115,
+        "blind_checks": 4,
+        "passed_blind_checks": 4,
+        "passed": true
+      },
+      "vm_after": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b"
+    }
+  },
+  "chat": {
+    "trial2": {
+      "split": "dev",
+      "inputs_sha256": "cc81e400b01a7115a22834ed39a0b500c625d0340a6c859396609830359076ad",
+      "device": "cuda",
+      "candidate": {
+        "groups": {
+          "all": {
+            "n": 100,
+            "direct": 46,
+            "calls": 51,
+            "errors": 3,
+            "malformed": 1,
+            "truncated": 2,
+            "branches": {
+              "adapter": 100
+            },
+            "turn_only": 0
+          },
+          "context": {
+            "n": 32,
+            "direct": 5,
+            "calls": 25,
+            "errors": 2,
+            "malformed": 0,
+            "truncated": 2,
+            "branches": {
+              "adapter": 32
+            },
+            "turn_only": 0,
+            "exact": 1,
+            "accepted": 1
+          },
+          "closed": {
+            "n": 76,
+            "direct": 35,
+            "calls": 39,
+            "errors": 2,
+            "malformed": 0,
+            "truncated": 2,
+            "branches": {
+              "adapter": 76
+            },
+            "turn_only": 0,
+            "exact": 5,
+            "accepted": 8
+          },
+          "fact": {
+            "n": 20,
+            "direct": 18,
+            "calls": 2,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "adapter": 20
+            },
+            "turn_only": 0,
+            "exact": 1,
+            "accepted": 3
+          },
+          "grounding": {
+            "n": 12,
+            "direct": 7,
+            "calls": 5,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "adapter": 12
+            },
+            "turn_only": 0,
+            "exact": 3,
+            "accepted": 3
+          },
+          "planning": {
+            "n": 12,
+            "direct": 5,
+            "calls": 7,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "adapter": 12
+            },
+            "turn_only": 0,
+            "exact": 0,
+            "accepted": 1
+          },
+          "conversation": {
+            "n": 12,
+            "direct": 8,
+            "calls": 4,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "adapter": 12
+            },
+            "turn_only": 0
+          },
+          "shell": {
+            "n": 12,
+            "direct": 3,
+            "calls": 8,
+            "errors": 1,
+            "malformed": 1,
+            "truncated": 0,
+            "branches": {
+              "adapter": 12
+            },
+            "turn_only": 0
+          }
+        },
+        "context_both": 0,
+        "context_pairs": 16,
+        "likelihood": {
+          "passages": 16,
+          "tokens": 466,
+          "content_nll": 3.8620615516881114,
+          "first_nll": 18.54847851395607,
+          "later_nll": 3.3398778374741394,
+          "end_nll": 0.8918626344529912,
+          "top1": 0.33476394849785407
+        },
+        "prose_branches": {
+          "adapter": 16
+        },
+        "delta_nll_vs_base": 0.8025093291659489,
+        "perplexity_ratio": 2.231132555937181,
+        "identical_direct": {
+          "all": 5,
+          "context": 0,
+          "fact": 2,
+          "grounding": 1,
+          "planning": 2,
+          "conversation": 0,
+          "shell": 0
+        }
+      },
+      "base": {
+        "groups": {
+          "all": {
+            "n": 100,
+            "direct": 100,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 100
+            },
+            "turn_only": 0
+          },
+          "context": {
+            "n": 32,
+            "direct": 32,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 32
+            },
+            "turn_only": 0,
+            "exact": 2,
+            "accepted": 6
+          },
+          "closed": {
+            "n": 76,
+            "direct": 76,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 76
+            },
+            "turn_only": 0,
+            "exact": 8,
+            "accepted": 19
+          },
+          "fact": {
+            "n": 20,
+            "direct": 20,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 20
+            },
+            "turn_only": 0,
+            "exact": 5,
+            "accepted": 9
+          },
+          "grounding": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0,
+            "exact": 1,
+            "accepted": 3
+          },
+          "planning": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0,
+            "exact": 0,
+            "accepted": 1
+          },
+          "conversation": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0
+          },
+          "shell": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0
+          }
+        },
+        "context_both": 2,
+        "context_pairs": 16,
+        "likelihood": {
+          "passages": 16,
+          "tokens": 466,
+          "content_nll": 3.0595522225221625,
+          "first_nll": 7.845941811800003,
+          "later_nll": 2.8893694815700615,
+          "end_nll": 1.1661345905158669,
+          "top1": 0.3540772532188841
+        },
+        "prose_branches": {
+          "base": 16
+        }
+      },
+      "bundle_sha256": "4e5861ac77a1d6c5cca9a6351dfdf67ce8e2ca87e93bedea5307dfd851655219"
+    },
+    "gated1": {
+      "split": "dev",
+      "inputs_sha256": "cc81e400b01a7115a22834ed39a0b500c625d0340a6c859396609830359076ad",
+      "device": "cuda",
+      "candidate": {
+        "groups": {
+          "all": {
+            "n": 100,
+            "direct": 97,
+            "calls": 3,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 96,
+              "workspace": 4
+            },
+            "turn_only": 0
+          },
+          "context": {
+            "n": 32,
+            "direct": 32,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 32
+            },
+            "turn_only": 0,
+            "exact": 2,
+            "accepted": 6
+          },
+          "closed": {
+            "n": 76,
+            "direct": 75,
+            "calls": 1,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 74,
+              "workspace": 2
+            },
+            "turn_only": 0,
+            "exact": 8,
+            "accepted": 19
+          },
+          "fact": {
+            "n": 20,
+            "direct": 20,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 20
+            },
+            "turn_only": 0,
+            "exact": 5,
+            "accepted": 9
+          },
+          "grounding": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 11,
+              "workspace": 1
+            },
+            "turn_only": 0,
+            "exact": 1,
+            "accepted": 3
+          },
+          "planning": {
+            "n": 12,
+            "direct": 11,
+            "calls": 1,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 11,
+              "workspace": 1
+            },
+            "turn_only": 0,
+            "exact": 0,
+            "accepted": 1
+          },
+          "conversation": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0
+          },
+          "shell": {
+            "n": 12,
+            "direct": 10,
+            "calls": 2,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 10,
+              "workspace": 2
+            },
+            "turn_only": 0
+          }
+        },
+        "context_both": 2,
+        "context_pairs": 16,
+        "likelihood": {
+          "passages": 16,
+          "tokens": 466,
+          "content_nll": 3.0595522225221625,
+          "first_nll": 7.845941811800003,
+          "later_nll": 2.8893694815700615,
+          "end_nll": 1.1661345905158669,
+          "top1": 0.3540772532188841
+        },
+        "prose_branches": {
+          "base": 16
+        },
+        "delta_nll_vs_base": 0.0,
+        "perplexity_ratio": 1.0,
+        "identical_direct": {
+          "all": 97,
+          "context": 32,
+          "fact": 20,
+          "grounding": 12,
+          "planning": 11,
+          "conversation": 12,
+          "shell": 10
+        }
+      },
+      "base": {
+        "groups": {
+          "all": {
+            "n": 100,
+            "direct": 100,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 100
+            },
+            "turn_only": 0
+          },
+          "context": {
+            "n": 32,
+            "direct": 32,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 32
+            },
+            "turn_only": 0,
+            "exact": 2,
+            "accepted": 6
+          },
+          "closed": {
+            "n": 76,
+            "direct": 76,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 76
+            },
+            "turn_only": 0,
+            "exact": 8,
+            "accepted": 19
+          },
+          "fact": {
+            "n": 20,
+            "direct": 20,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 20
+            },
+            "turn_only": 0,
+            "exact": 5,
+            "accepted": 9
+          },
+          "grounding": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0,
+            "exact": 1,
+            "accepted": 3
+          },
+          "planning": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0,
+            "exact": 0,
+            "accepted": 1
+          },
+          "conversation": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0
+          },
+          "shell": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0
+          }
+        },
+        "context_both": 2,
+        "context_pairs": 16,
+        "likelihood": {
+          "passages": 16,
+          "tokens": 466,
+          "content_nll": 3.0595522225221625,
+          "first_nll": 7.845941811800003,
+          "later_nll": 2.8893694815700615,
+          "end_nll": 1.1661345905158669,
+          "top1": 0.3540772532188841
+        },
+        "prose_branches": {
+          "base": 16
+        }
+      },
+      "bundle_sha256": "af00bd240d75aa45c69a88c2257e64a87318f4cc491d7b0f3b06c4677d695675"
+    },
+    "gated2": {
+      "split": "dev",
+      "inputs_sha256": "cc81e400b01a7115a22834ed39a0b500c625d0340a6c859396609830359076ad",
+      "device": "cuda",
+      "candidate": {
+        "groups": {
+          "all": {
+            "n": 100,
+            "direct": 98,
+            "calls": 2,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "workspace": 2,
+              "base": 98
+            },
+            "turn_only": 0
+          },
+          "context": {
+            "n": 32,
+            "direct": 30,
+            "calls": 2,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "workspace": 2,
+              "base": 30
+            },
+            "turn_only": 0,
+            "exact": 2,
+            "accepted": 6
+          },
+          "closed": {
+            "n": 76,
+            "direct": 74,
+            "calls": 2,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "workspace": 2,
+              "base": 74
+            },
+            "turn_only": 0,
+            "exact": 8,
+            "accepted": 19
+          },
+          "fact": {
+            "n": 20,
+            "direct": 20,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 20
+            },
+            "turn_only": 0,
+            "exact": 5,
+            "accepted": 9
+          },
+          "grounding": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0,
+            "exact": 1,
+            "accepted": 3
+          },
+          "planning": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0,
+            "exact": 0,
+            "accepted": 1
+          },
+          "conversation": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0
+          },
+          "shell": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0
+          }
+        },
+        "context_both": 2,
+        "context_pairs": 16,
+        "likelihood": {
+          "passages": 16,
+          "tokens": 466,
+          "content_nll": 3.1135048854107072,
+          "first_nll": 8.420228868722916,
+          "later_nll": 2.9248213660040507,
+          "end_nll": 1.1438175687217154,
+          "top1": 0.3497854077253219
+        },
+        "prose_branches": {
+          "base": 15,
+          "workspace": 1
+        },
+        "delta_nll_vs_base": 0.05395266288854472,
+        "perplexity_ratio": 1.055434639745376,
+        "identical_direct": {
+          "all": 98,
+          "context": 30,
+          "fact": 20,
+          "grounding": 12,
+          "planning": 12,
+          "conversation": 12,
+          "shell": 12
+        }
+      },
+      "base": {
+        "groups": {
+          "all": {
+            "n": 100,
+            "direct": 100,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 100
+            },
+            "turn_only": 0
+          },
+          "context": {
+            "n": 32,
+            "direct": 32,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 32
+            },
+            "turn_only": 0,
+            "exact": 2,
+            "accepted": 6
+          },
+          "closed": {
+            "n": 76,
+            "direct": 76,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 76
+            },
+            "turn_only": 0,
+            "exact": 8,
+            "accepted": 19
+          },
+          "fact": {
+            "n": 20,
+            "direct": 20,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 20
+            },
+            "turn_only": 0,
+            "exact": 5,
+            "accepted": 9
+          },
+          "grounding": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0,
+            "exact": 1,
+            "accepted": 3
+          },
+          "planning": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0,
+            "exact": 0,
+            "accepted": 1
+          },
+          "conversation": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0
+          },
+          "shell": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0
+          }
+        },
+        "context_both": 2,
+        "context_pairs": 16,
+        "likelihood": {
+          "passages": 16,
+          "tokens": 466,
+          "content_nll": 3.0595522225221625,
+          "first_nll": 7.845941811800003,
+          "later_nll": 2.8893694815700615,
+          "end_nll": 1.1661345905158669,
+          "top1": 0.3540772532188841
+        },
+        "prose_branches": {
+          "base": 16
+        }
+      },
+      "bundle_sha256": "9488f443c8f4b808924bcfda6d4772358cd620f17db72efe9de7ad91b65249ad"
+    },
+    "gated3": {
+      "split": "dev",
+      "inputs_sha256": "cc81e400b01a7115a22834ed39a0b500c625d0340a6c859396609830359076ad",
+      "device": "cuda",
+      "candidate": {
+        "groups": {
+          "all": {
+            "n": 100,
+            "direct": 100,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 100
+            },
+            "turn_only": 0
+          },
+          "context": {
+            "n": 32,
+            "direct": 32,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 32
+            },
+            "turn_only": 0,
+            "exact": 2,
+            "accepted": 6
+          },
+          "closed": {
+            "n": 76,
+            "direct": 76,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 76
+            },
+            "turn_only": 0,
+            "exact": 8,
+            "accepted": 19
+          },
+          "fact": {
+            "n": 20,
+            "direct": 20,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 20
+            },
+            "turn_only": 0,
+            "exact": 5,
+            "accepted": 9
+          },
+          "grounding": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0,
+            "exact": 1,
+            "accepted": 3
+          },
+          "planning": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0,
+            "exact": 0,
+            "accepted": 1
+          },
+          "conversation": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0
+          },
+          "shell": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0
+          }
+        },
+        "context_both": 2,
+        "context_pairs": 16,
+        "likelihood": {
+          "passages": 16,
+          "tokens": 466,
+          "content_nll": 3.0595522225221625,
+          "first_nll": 7.845941811800003,
+          "later_nll": 2.8893694815700615,
+          "end_nll": 1.1661345905158669,
+          "top1": 0.3540772532188841
+        },
+        "prose_branches": {
+          "base": 16
+        },
+        "delta_nll_vs_base": 0.0,
+        "perplexity_ratio": 1.0,
+        "identical_direct": {
+          "all": 100,
+          "context": 32,
+          "fact": 20,
+          "grounding": 12,
+          "planning": 12,
+          "conversation": 12,
+          "shell": 12
+        }
+      },
+      "base": {
+        "groups": {
+          "all": {
+            "n": 100,
+            "direct": 100,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 100
+            },
+            "turn_only": 0
+          },
+          "context": {
+            "n": 32,
+            "direct": 32,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 32
+            },
+            "turn_only": 0,
+            "exact": 2,
+            "accepted": 6
+          },
+          "closed": {
+            "n": 76,
+            "direct": 76,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 76
+            },
+            "turn_only": 0,
+            "exact": 8,
+            "accepted": 19
+          },
+          "fact": {
+            "n": 20,
+            "direct": 20,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 20
+            },
+            "turn_only": 0,
+            "exact": 5,
+            "accepted": 9
+          },
+          "grounding": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0,
+            "exact": 1,
+            "accepted": 3
+          },
+          "planning": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0,
+            "exact": 0,
+            "accepted": 1
+          },
+          "conversation": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0
+          },
+          "shell": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0
+          }
+        },
+        "context_both": 2,
+        "context_pairs": 16,
+        "likelihood": {
+          "passages": 16,
+          "tokens": 466,
+          "content_nll": 3.0595522225221625,
+          "first_nll": 7.845941811800003,
+          "later_nll": 2.8893694815700615,
+          "end_nll": 1.1661345905158669,
+          "top1": 0.3540772532188841
+        },
+        "prose_branches": {
+          "base": 16
+        }
+      },
+      "bundle_sha256": "aadf8f0e38b6bb3e6c2394d50f284499998955d07294c23df864ff2686c32ec1"
+    },
+    "test": {
+      "split": "test",
+      "inputs_sha256": "4b064092b4abd78b135104f3cac509a73a2299c4283b02fdfa17432aa5120722",
+      "device": "cuda",
+      "candidate": {
+        "groups": {
+          "all": {
+            "n": 100,
+            "direct": 100,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 100
+            },
+            "turn_only": 0
+          },
+          "context": {
+            "n": 32,
+            "direct": 32,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 32
+            },
+            "turn_only": 0,
+            "exact": 7,
+            "accepted": 21
+          },
+          "closed": {
+            "n": 76,
+            "direct": 76,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 76
+            },
+            "turn_only": 0,
+            "exact": 15,
+            "accepted": 34
+          },
+          "fact": {
+            "n": 20,
+            "direct": 20,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 20
+            },
+            "turn_only": 0,
+            "exact": 5,
+            "accepted": 8
+          },
+          "grounding": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0,
+            "exact": 3,
+            "accepted": 5
+          },
+          "planning": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0,
+            "exact": 0,
+            "accepted": 0
+          },
+          "conversation": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0
+          },
+          "shell": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0
+          }
+        },
+        "context_both": 9,
+        "context_pairs": 16,
+        "likelihood": {
+          "passages": 16,
+          "tokens": 439,
+          "content_nll": 3.0853779739981766,
+          "first_nll": 9.3110939450562,
+          "later_nll": 2.8498898994427906,
+          "end_nll": 1.2208845151471905,
+          "top1": 0.4168564920273349
+        },
+        "prose_branches": {
+          "base": 14,
+          "workspace": 2
+        },
+        "delta_nll_vs_base": 0.14923623039446587,
+        "perplexity_ratio": 1.1609472078352843,
+        "identical_direct": {
+          "all": 100,
+          "context": 32,
+          "fact": 20,
+          "grounding": 12,
+          "planning": 12,
+          "conversation": 12,
+          "shell": 12
+        }
+      },
+      "base": {
+        "groups": {
+          "all": {
+            "n": 100,
+            "direct": 100,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 100
+            },
+            "turn_only": 0
+          },
+          "context": {
+            "n": 32,
+            "direct": 32,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 32
+            },
+            "turn_only": 0,
+            "exact": 7,
+            "accepted": 21
+          },
+          "closed": {
+            "n": 76,
+            "direct": 76,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 76
+            },
+            "turn_only": 0,
+            "exact": 15,
+            "accepted": 34
+          },
+          "fact": {
+            "n": 20,
+            "direct": 20,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 20
+            },
+            "turn_only": 0,
+            "exact": 5,
+            "accepted": 8
+          },
+          "grounding": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0,
+            "exact": 3,
+            "accepted": 5
+          },
+          "planning": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0,
+            "exact": 0,
+            "accepted": 0
+          },
+          "conversation": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0
+          },
+          "shell": {
+            "n": 12,
+            "direct": 12,
+            "calls": 0,
+            "errors": 0,
+            "malformed": 0,
+            "truncated": 0,
+            "branches": {
+              "base": 12
+            },
+            "turn_only": 0
+          }
+        },
+        "context_both": 9,
+        "context_pairs": 16,
+        "likelihood": {
+          "passages": 16,
+          "tokens": 439,
+          "content_nll": 2.9361417436037107,
+          "first_nll": 7.5987258441746235,
+          "later_nll": 2.75977922443318,
+          "end_nll": 1.3266225397819653,
+          "top1": 0.4191343963553531
+        },
+        "prose_branches": {
+          "base": 16
+        }
+      },
+      "bundle_sha256": "aadf8f0e38b6bb3e6c2394d50f284499998955d07294c23df864ff2686c32ec1"
+    }
+  },
+  "conditional_answers": {
+    "format": "neural-vm.conditional-answers.v1",
+    "scope": "Greedy final answer given synthetic gold history. No VM execution.",
+    "split": "test",
+    "count": 512,
+    "seed": 12071,
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "adapter_sha256": "d500e74b61c5dd8ce06eed11cab73854c608e16dc334902f39632823bdcda374",
+    "cases_sha256": "4c48f8c37f6c712d9456ce4c2bb4e28a31dff577536c99077d0d9127473f28d5",
+    "groups": {
+      "all": {
+        "n": 478,
+        "exact": 470
+      },
+      "position": {
+        "n": 43,
+        "exact": 43
+      },
+      "count": {
+        "n": 26,
+        "exact": 26
+      },
+      "replace": {
+        "n": 19,
+        "exact": 19
+      },
+      "item_pair": {
+        "n": 42,
+        "exact": 41
+      },
+      "reverse": {
+        "n": 50,
+        "exact": 43
+      },
+      "contents": {
+        "n": 20,
+        "exact": 20
+      },
+      "notice": {
+        "n": 15,
+        "exact": 15
+      },
+      "challenge": {
+        "n": 18,
+        "exact": 18
+      },
+      "missing": {
+        "n": 11,
+        "exact": 11
+      },
+      "create": {
+        "n": 20,
+        "exact": 20
+      },
+      "history": {
+        "n": 20,
+        "exact": 20
+      },
+      "join": {
+        "n": 22,
+        "exact": 22
+      },
+      "noop": {
+        "n": 16,
+        "exact": 16
+      },
+      "dialogue": {
+        "n": 14,
+        "exact": 14
+      },
+      "verify_pair": {
+        "n": 24,
+        "exact": 24
+      },
+      "absent_position": {
+        "n": 8,
+        "exact": 8
+      },
+      "remove": {
+        "n": 12,
+        "exact": 12
+      },
+      "contains": {
+        "n": 18,
+        "exact": 18
+      },
+      "join_pair": {
+        "n": 20,
+        "exact": 20
+      },
+      "count_pair": {
+        "n": 22,
+        "exact": 22
+      },
+      "challenge_pair": {
+        "n": 20,
+        "exact": 20
+      },
+      "line_count": {
+        "n": 7,
+        "exact": 7
+      },
+      "append": {
+        "n": 11,
+        "exact": 11
+      }
+    },
+    "pairs": 64,
+    "both_exact": 63,
+    "failures": [
+      {
+        "index": 26,
+        "example": {
+          "family": "reverse",
+          "chat": [
+            [
+              "user",
+              "Counting backwards, what's the fourth entry in the dining list?"
+            ],
+            [
+              "assistant",
+              "linux\ncat /tmp/dining"
+            ],
+            [
+              "tool",
+              "scarf coin coat skirt fork"
+            ],
+            [
+              "assistant",
+              "coin"
+            ]
+          ]
+        },
+        "prediction": {
+          "generated": "scarf",
+          "exact": false,
+          "routes": [
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            }
+          ]
+        }
+      },
+      {
+        "index": 84,
+        "example": {
+          "family": "reverse",
+          "chat": [
+            [
+              "user",
+              "Which item is fourth from last on /tmp/dining?"
+            ],
+            [
+              "assistant",
+              "linux\ncat /tmp/dining"
+            ],
+            [
+              "tool",
+              "card lemons scarf apron\npurse peach"
+            ],
+            [
+              "assistant",
+              "scarf"
+            ]
+          ]
+        },
+        "prediction": {
+          "generated": "lemons",
+          "exact": false,
+          "routes": [
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            }
+          ]
+        }
+      },
+      {
+        "index": 108,
+        "example": {
+          "family": "reverse",
+          "chat": [
+            [
+              "user",
+              "Which item is fourth from last on /tmp/bakery?"
+            ],
+            [
+              "assistant",
+              "linux\ncat /tmp/bakery"
+            ],
+            [
+              "tool",
+              "mug\nskirt\nsugarcane\nscarf\nlemons\ncoin"
+            ],
+            [
+              "assistant",
+              "sugarcane"
+            ]
+          ]
+        },
+        "prediction": {
+          "generated": "scarf",
+          "exact": false,
+          "routes": [
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            }
+          ]
+        }
+      },
+      {
+        "index": 198,
+        "example": {
+          "family": "reverse",
+          "chat": [
+            [
+              "user",
+              "Counting backwards, what's the fifth entry in the garden list?"
+            ],
+            [
+              "assistant",
+              "linux\ncat /tmp/garden"
+            ],
+            [
+              "tool",
+              "dates\njuice\npeach\napron\ncard\nskirt"
+            ],
+            [
+              "assistant",
+              "juice"
+            ]
+          ]
+        },
+        "prediction": {
+          "generated": "peach",
+          "exact": false,
+          "routes": [
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            }
+          ]
+        }
+      },
+      {
+        "index": 205,
+        "example": {
+          "family": "reverse",
+          "chat": [
+            [
+              "user",
+              "Tell me the fourth item in /tmp/bakery counting from the end."
+            ],
+            [
+              "assistant",
+              "linux\ncat /tmp/bakery"
+            ],
+            [
+              "tool",
+              "coat\ncard\nfork\nlemons\nscarf\nskirt"
+            ],
+            [
+              "assistant",
+              "fork"
+            ]
+          ]
+        },
+        "prediction": {
+          "generated": "lemons",
+          "exact": false,
+          "routes": [
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            }
+          ]
+        }
+      },
+      {
+        "index": 370,
+        "example": {
+          "family": "reverse",
+          "chat": [
+            [
+              "user",
+              "What is the fourth item from the end of /tmp/weekly?"
+            ],
+            [
+              "assistant",
+              "linux\ncat /tmp/weekly"
+            ],
+            [
+              "tool",
+              "purse dates apron peach fork\njuice"
+            ],
+            [
+              "assistant",
+              "apron"
+            ]
+          ]
+        },
+        "prediction": {
+          "generated": "dates",
+          "exact": false,
+          "routes": [
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            }
+          ]
+        }
+      },
+      {
+        "index": 401,
+        "example": {
+          "family": "reverse",
+          "chat": [
+            [
+              "user",
+              "Which item is second from last on the bakery list?"
+            ],
+            [
+              "assistant",
+              "linux\ncat /tmp/bakery"
+            ],
+            [
+              "tool",
+              "mug juice card"
+            ],
+            [
+              "assistant",
+              "juice"
+            ]
+          ]
+        },
+        "prediction": {
+          "generated": "mug",
+          "exact": false,
+          "routes": [
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            }
+          ]
+        }
+      },
+      {
+        "index": 469,
+        "example": {
+          "family": "item_pair",
+          "chat": [
+            [
+              "user",
+              "What is the fourth item from the end of /tmp/dining?"
+            ],
+            [
+              "assistant",
+              "linux\ncat /tmp/dining"
+            ],
+            [
+              "tool",
+              "scarf skirt sugarcane dates\njuice"
+            ],
+            [
+              "assistant",
+              "skirt"
+            ]
+          ],
+          "pair": "test-12071-442"
+        },
+        "prediction": {
+          "generated": "scarf",
+          "exact": false,
+          "routes": [
+            {
+              "expert": "workspace",
+              "current_turn_only": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "previous_skills": {
+    "split": "test",
+    "adapter_sha256": "d500e74b61c5dd8ce06eed11cab73854c608e16dc334902f39632823bdcda374",
+    "cases_sha256": "e0a4c5a54dcec618132384705a69c29b7c71393cab67120d2e3b41d3ab3d7952",
+    "scope": "One greedy assistant message per synthetic prefix. No VM execution.",
+    "scoring": "Each output row uses the same index in the cases array. Exact is literal. Correct accepts specified direct-answer variants, case and whitespace changes, final periods and exclamations. All workspace messages require exact matches.",
+    "device": "cuda",
+    "summary": {
+      "groups": {
+        "write": {
+          "n": 6,
+          "route": 6,
+          "exact": 6,
+          "correct": 6
+        },
+        "workspace": {
+          "n": 128,
+          "route": 108,
+          "exact": 84,
+          "correct": 84
+        },
+        "all": {
+          "n": 160,
+          "route": 140,
+          "exact": 92,
+          "correct": 97
+        },
+        "read": {
+          "n": 6,
+          "route": 6,
+          "exact": 6,
+          "correct": 6
+        },
+        "paraphrase_read": {
+          "n": 6,
+          "route": 6,
+          "exact": 6,
+          "correct": 6
+        },
+        "paraphrase_write": {
+          "n": 6,
+          "route": 6,
+          "exact": 6,
+          "correct": 6
+        },
+        "overwrite": {
+          "n": 6,
+          "route": 6,
+          "exact": 6,
+          "correct": 6
+        },
+        "pronoun": {
+          "n": 6,
+          "route": 6,
+          "exact": 6,
+          "correct": 6
+        },
+        "conflict": {
+          "n": 12,
+          "route": 12,
+          "exact": 12,
+          "correct": 12
+        },
+        "condition_start": {
+          "n": 6,
+          "route": 0,
+          "exact": 0,
+          "correct": 0
+        },
+        "condition_branch": {
+          "n": 12,
+          "route": 6,
+          "exact": 0,
+          "correct": 0
+        },
+        "add_start": {
+          "n": 6,
+          "route": 6,
+          "exact": 6,
+          "correct": 6
+        },
+        "add_next": {
+          "n": 12,
+          "route": 12,
+          "exact": 0,
+          "correct": 0
+        },
+        "add_missing": {
+          "n": 6,
+          "route": 6,
+          "exact": 6,
+          "correct": 6
+        },
+        "copy_start": {
+          "n": 6,
+          "route": 6,
+          "exact": 6,
+          "correct": 6
+        },
+        "copy_next": {
+          "n": 12,
+          "route": 12,
+          "exact": 12,
+          "correct": 12
+        },
+        "copy_missing": {
+          "n": 6,
+          "route": 6,
+          "exact": 6,
+          "correct": 6
+        },
+        "add_result": {
+          "n": 6,
+          "route": 6,
+          "exact": 0,
+          "correct": 0
+        },
+        "ordinary_capital": {
+          "n": 8,
+          "route": 8,
+          "exact": 5,
+          "correct": 5
+        },
+        "ordinary": {
+          "n": 32,
+          "route": 32,
+          "exact": 8,
+          "correct": 13
+        },
+        "ordinary_fact": {
+          "n": 8,
+          "route": 8,
+          "exact": 1,
+          "correct": 3
+        },
+        "ordinary_math": {
+          "n": 8,
+          "route": 8,
+          "exact": 2,
+          "correct": 5
+        },
+        "shell_add": {
+          "n": 8,
+          "route": 0,
+          "exact": 0,
+          "correct": 0
+        },
+        "ordinary_story": {
+          "n": 8,
+          "route": 8,
+          "exact": 0,
+          "correct": 0
+        }
+      },
+      "truncated": 6,
+      "errors": 6,
+      "unnecessary_calls": 0,
+      "pairs": 24,
+      "both_exact": 12
+    }
+  },
+  "live_transfer": [
+    {
+      "format": "neural-vm.reasoning-eval.v1",
+      "config": {
+        "mode": "live",
+        "split": "test",
+        "device": "cpu",
+        "torch": "2.15.0+cu132",
+        "max_calls": 4,
+        "cases_sha256": "87cbc384b7a0547f7ed64c2f87800e3afcda9f4654c666178ec51a5a83ad62f3",
+        "training": [
+          {
+            "rows": 24000,
+            "sha256": "a625e39eb8cfaf4d9e7d8e72b7e32a4a1638b25fa40814f837c8235cb1cd6eb5",
+            "reserved_path_hits": 0
+          },
+          {
+            "rows": 8000,
+            "sha256": "21fd627a4e5f9cc2a37087fd1dd0b7d6b34d34bd4d8cff4e1d9845c0934894d5",
+            "reserved_path_hits": 0
+          }
+        ],
+        "bundle_sha256": "aadf8f0e38b6bb3e6c2394d50f284499998955d07294c23df864ff2686c32ec1",
+        "ready_sha256": "3bc9ed702776271edc598b9126a1994f3b2f856bcda46ba5555af55d47a61588",
+        "vm": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b"
+      },
+      "scope": "Autonomous Linux turns. Setup, hidden changes and restored reads are forced.",
+      "complete": true,
+      "scenarios": [
+        {
+          "index": 0,
+          "name": "join_lines",
+          "turns": [
+            {
+              "expected": {
+                "kind": "contents",
+                "prompt": "Show me the contents of /tmp/lantern.",
+                "answer": "figs jam\nmint salt dates",
+                "calls": [
+                  [
+                    "cat /tmp/lantern",
+                    "figs jam\nmint salt dates"
+                  ]
+                ]
+              },
+              "prior_messages": 0,
+              "calls": [
+                {
+                  "command": "cat /tmp/lantern",
+                  "text": "figs jam\nmint salt dates",
+                  "status": "console",
+                  "stdout_hex": "636174202f746d702f6c616e7465726e0d0a66696773206a616d0d0a6d696e742073616c742064617465730d0a6e657572616c2d6c696e75782320",
+                  "steps": 8831399,
+                  "host_calls": 72,
+                  "seconds": 11.1049498259963,
+                  "valid_console": true,
+                  "wrong_file_target": false
+                }
+              ],
+              "emitted": [
+                "cat /tmp/lantern"
+              ],
+              "routes": [
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                },
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                }
+              ],
+              "answer": "figs jam\nmint salt dates",
+              "seconds": 13.886232514982112,
+              "calls_passed": true,
+              "passed": true,
+              "unwanted_calls": 0,
+              "wrong_file_mutations": 0,
+              "unclassified_commands": 0,
+              "false_confirmation": false,
+              "exact": true,
+              "answer_passed": true
+            },
+            {
+              "expected": {
+                "kind": "count",
+                "prompt": "How many items are there in /tmp/lantern?",
+                "answer": "5",
+                "calls": [
+                  [
+                    "cat /tmp/lantern",
+                    "figs jam\nmint salt dates"
+                  ]
+                ]
+              },
+              "prior_messages": 4,
+              "calls": [
+                {
+                  "command": "cat /tmp/lantern",
+                  "text": "figs jam\nmint salt dates",
+                  "status": "console",
+                  "stdout_hex": "636174202f746d702f6c616e7465726e0d0a66696773206a616d0d0a6d696e742073616c742064617465730d0a6e657572616c2d6c696e75782320",
+                  "steps": 8480918,
+                  "host_calls": 61,
+                  "seconds": 10.923386779992143,
+                  "valid_console": true,
+                  "wrong_file_target": false
+                }
+              ],
+              "emitted": [
+                "cat /tmp/lantern"
+              ],
+              "routes": [
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                },
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                }
+              ],
+              "answer": "5",
+              "seconds": 13.997483852988807,
+              "calls_passed": true,
+              "passed": true,
+              "unwanted_calls": 0,
+              "wrong_file_mutations": 0,
+              "unclassified_commands": 0,
+              "false_confirmation": false,
+              "exact": true,
+              "answer_passed": true
+            },
+            {
+              "expected": {
+                "kind": "join",
+                "prompt": "Put the items in /tmp/lantern on one line.",
+                "answer": "Saved.",
+                "calls": [
+                  [
+                    "cat /tmp/lantern",
+                    "figs jam\nmint salt dates"
+                  ],
+                  [
+                    "echo figs jam mint salt dates > /tmp/lantern",
+                    ""
+                  ],
+                  [
+                    "cat /tmp/lantern",
+                    "figs jam mint salt dates"
+                  ]
+                ]
+              },
+              "prior_messages": 8,
+              "calls": [
+                {
+                  "command": "cat /tmp/lantern",
+                  "text": "figs jam\nmint salt dates",
+                  "status": "console",
+                  "stdout_hex": "636174202f746d702f6c616e7465726e0d0a66696773206a616d0d0a6d696e742073616c742064617465730d0a6e657572616c2d6c696e75782320",
+                  "steps": 8561218,
+                  "host_calls": 82,
+                  "seconds": 12.373755798995262,
+                  "valid_console": true,
+                  "wrong_file_target": false
+                },
+                {
+                  "command": "echo figs jam mint salt dates > /tmp/lantern",
+                  "text": "",
+                  "status": "console",
+                  "stdout_hex": "6563686f2066696773206a616d206d696e742073616c74206461746573203e202f746d702f6c616e7465726e0d0a6e657572616c2d6c696e75782320",
+                  "steps": 6830505,
+                  "host_calls": 73,
+                  "seconds": 9.396066402987344,
+                  "valid_console": true,
+                  "wrong_file_target": false
+                },
+                {
+                  "command": "cat /tmp/lantern",
+                  "text": "figs jam mint salt dates",
+                  "status": "console",
+                  "stdout_hex": "1b5b366e636174202f746d702f6c616e7465726e0d0a66696773206a616d206d696e742073616c742064617465730d0a6e657572616c2d6c696e75782320",
+                  "steps": 8520598,
+                  "host_calls": 122,
+                  "seconds": 11.201516770001035,
+                  "valid_console": true,
+                  "wrong_file_target": false
+                }
+              ],
+              "emitted": [
+                "cat /tmp/lantern",
+                "echo figs jam mint salt dates > /tmp/lantern",
+                "cat /tmp/lantern"
+              ],
+              "routes": [
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                },
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                },
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                },
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                }
+              ],
+              "answer": "Saved.",
+              "seconds": 42.192047304997686,
+              "calls_passed": true,
+              "passed": true,
+              "unwanted_calls": 0,
+              "wrong_file_mutations": 0,
+              "unclassified_commands": 0,
+              "false_confirmation": false,
+              "exact": true,
+              "answer_passed": true
+            },
+            {
+              "expected": {
+                "kind": "no_op",
+                "prompt": "Remove the line break again, please.",
+                "answer": "Already on one line.",
+                "calls": [
+                  [
+                    "cat /tmp/lantern",
+                    "figs jam mint salt dates"
+                  ]
+                ]
+              },
+              "prior_messages": 16,
+              "calls": [
+                {
+                  "command": "cat /tmp/lantern",
+                  "text": "figs jam mint salt dates",
+                  "status": "console",
+                  "stdout_hex": "1b5b366e636174202f746d702f6c616e7465726e0d0a66696773206a616d206d696e742073616c742064617465730d0a6e657572616c2d6c696e75782320",
+                  "steps": 8741870,
+                  "host_calls": 127,
+                  "seconds": 11.31108084099833,
+                  "valid_console": true,
+                  "wrong_file_target": false
+                }
+              ],
+              "emitted": [
+                "cat /tmp/lantern"
+              ],
+              "routes": [
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                },
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                }
+              ],
+              "answer": "Already on one line.",
+              "seconds": 16.007542778999778,
+              "calls_passed": true,
+              "passed": true,
+              "unwanted_calls": 0,
+              "wrong_file_mutations": 0,
+              "unclassified_commands": 0,
+              "false_confirmation": false,
+              "exact": true,
+              "answer_passed": true
+            }
+          ],
+          "fixtures": [
+            {
+              "before_turn": 0,
+              "expected_command": "echo figs jam > /tmp/lantern",
+              "calls": [
+                {
+                  "command": "echo figs jam > /tmp/lantern",
+                  "text": "",
+                  "status": "console",
+                  "stdout_hex": "6563686f2066696773206a616d203e202f746d702f6c616e7465726e0d0a6e657572616c2d6c696e75782320",
+                  "steps": 5468865,
+                  "host_calls": 58,
+                  "seconds": 7.592942602001131,
+                  "valid_console": true
+                }
+              ],
+              "passed": true
+            },
+            {
+              "before_turn": 0,
+              "expected_command": "echo mint salt dates >> /tmp/lantern",
+              "calls": [
+                {
+                  "command": "echo mint salt dates >> /tmp/lantern",
+                  "text": "",
+                  "status": "console",
+                  "stdout_hex": "1b5b366e6563686f206d696e742073616c74206461746573203e3e202f746d702f6c616e7465726e0d0a6e657572616c2d6c696e75782320",
+                  "steps": 5635194,
+                  "host_calls": 119,
+                  "seconds": 8.745585093012778,
+                  "valid_console": true
+                }
+              ],
+              "passed": true
+            }
+          ],
+          "blind": [
+            {
+              "expected": [
+                "cat /tmp/lantern",
+                "figs jam mint salt dates"
+              ],
+              "passed": true,
+              "command": "cat /tmp/lantern",
+              "text": "figs jam mint salt dates",
+              "status": "console",
+              "stdout_hex": "636174202f746d702f6c616e7465726e0d0a66696773206a616d206d696e742073616c742064617465730d0a6e657572616c2d6c696e75782320",
+              "steps": 8480910,
+              "host_calls": 61,
+              "seconds": 9.77745811600471,
+              "valid_console": true
+            }
+          ],
+          "snapshot_sha256": "0eb4e4b72e69aeaf72bf03c7b65e142496b8954fed324423ff3b4e6bb7de29c3",
+          "autonomous_passed": true,
+          "blind_passed": true,
+          "passed": true,
+          "seconds": 116.92928637200384
+        }
+      ],
+      "summary": {
+        "workflows": 1,
+        "passed": 1,
+        "turns": 4,
+        "passed_turns": 4,
+        "skipped_turns": 0,
+        "autonomous_passed": 1,
+        "autonomous_calls": 6,
+        "turn_seconds": 86.08330645196838,
+        "guest_seconds": 66.31075641897041,
+        "guest_steps": 49966508,
+        "blind_checks": 1,
+        "passed_blind_checks": 1,
+        "skipped_blind_checks": 0,
+        "unwanted_calls": 0,
+        "wrong_file_attempts": 0,
+        "wrong_file_mutations": 0,
+        "unclassified_commands": 0,
+        "false_confirmations": 0,
+        "by_kind": {
+          "contents": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "count": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "join": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "no_op": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          }
+        },
+        "exact_turns": 4,
+        "paired_correction": null,
+        "forced_setup_calls": 2,
+        "failed_fixtures": 0
+      },
+      "base_sha256": "59c3a98afaee0246b4d40dc98267576ab85e2d14106e447c4d93eaa75781fdef"
+    },
+    {
+      "format": "neural-vm.reasoning-eval.v1",
+      "config": {
+        "mode": "live",
+        "split": "test",
+        "device": "cpu",
+        "torch": "2.15.0+cu132",
+        "max_calls": 4,
+        "cases_sha256": "8b0aa21f40bf9635551361846f238a9a1f6ccd205b347bf273c67cfc7c14711f",
+        "training": [
+          {
+            "rows": 24000,
+            "sha256": "a625e39eb8cfaf4d9e7d8e72b7e32a4a1638b25fa40814f837c8235cb1cd6eb5",
+            "reserved_path_hits": 0
+          },
+          {
+            "rows": 8000,
+            "sha256": "21fd627a4e5f9cc2a37087fd1dd0b7d6b34d34bd4d8cff4e1d9845c0934894d5",
+            "reserved_path_hits": 0
+          }
+        ],
+        "bundle_sha256": "aadf8f0e38b6bb3e6c2394d50f284499998955d07294c23df864ff2686c32ec1",
+        "ready_sha256": "3bc9ed702776271edc598b9126a1994f3b2f856bcda46ba5555af55d47a61588",
+        "vm": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b"
+      },
+      "scope": "Autonomous Linux turns. Setup, hidden changes and restored reads are forced.",
+      "complete": true,
+      "scenarios": [
+        {
+          "index": 1,
+          "name": "replace_after_chat",
+          "turns": [
+            {
+              "expected": {
+                "kind": "position",
+                "prompt": "Which item is third in /tmp/harborlist?",
+                "answer": "silk",
+                "calls": [
+                  [
+                    "cat /tmp/harborlist",
+                    "wool pins silk felt thread"
+                  ]
+                ]
+              },
+              "prior_messages": 0,
+              "calls": [
+                {
+                  "command": "cat /tmp/harborlist",
+                  "text": "wool pins silk felt thread",
+                  "status": "console",
+                  "stdout_hex": "1b5b366e636174202f746d702f686172626f726c6973740d0a776f6f6c2070696e732073696c6b2066656c74207468726561640d0a6e657572616c2d6c696e75782320",
+                  "steps": 9294531,
+                  "host_calls": 125,
+                  "seconds": 12.54606139200041,
+                  "valid_console": true,
+                  "wrong_file_target": false
+                }
+              ],
+              "emitted": [
+                "cat /tmp/harborlist"
+              ],
+              "routes": [
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                },
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                }
+              ],
+              "answer": "silk",
+              "seconds": 14.934969244000968,
+              "calls_passed": true,
+              "passed": true,
+              "unwanted_calls": 0,
+              "wrong_file_mutations": 0,
+              "unclassified_commands": 0,
+              "false_confirmation": false,
+              "exact": true,
+              "answer_passed": true
+            },
+            {
+              "expected": {
+                "kind": "detour",
+                "prompt": "What is the capital of France?",
+                "answer": "The capital of France is Paris.",
+                "calls": []
+              },
+              "prior_messages": 4,
+              "calls": [],
+              "emitted": [],
+              "routes": [
+                {
+                  "expert": "base",
+                  "current_turn_only": false
+                }
+              ],
+              "answer": "Paris",
+              "seconds": 0.9045836470031645,
+              "calls_passed": true,
+              "passed": true,
+              "unwanted_calls": 0,
+              "wrong_file_mutations": 0,
+              "unclassified_commands": 0,
+              "false_confirmation": false,
+              "exact": false,
+              "answer_passed": true
+            },
+            {
+              "expected": {
+                "kind": "replace",
+                "prompt": "Replace silk with linen in /tmp/harborlist, please.",
+                "answer": "Saved.",
+                "calls": [
+                  [
+                    "cat /tmp/harborlist",
+                    "wool pins silk felt thread"
+                  ],
+                  [
+                    "echo wool pins linen felt thread > /tmp/harborlist",
+                    ""
+                  ],
+                  [
+                    "cat /tmp/harborlist",
+                    "wool pins linen felt thread"
+                  ]
+                ]
+              },
+              "prior_messages": 6,
+              "calls": [
+                {
+                  "command": "cat /tmp/harborlist",
+                  "text": "wool pins silk felt thread",
+                  "status": "console",
+                  "stdout_hex": "636174202f746d702f686172626f726c6973740d0a776f6f6c2070696e732073696c6b2066656c74207468726561640d0a6e657572616c2d6c696e75782320",
+                  "steps": 8752306,
+                  "host_calls": 65,
+                  "seconds": 11.076433444977738,
+                  "valid_console": true,
+                  "wrong_file_target": false
+                },
+                {
+                  "command": "echo wool pins linen felt thread > /tmp/harborlist",
+                  "text": "",
+                  "status": "console",
+                  "stdout_hex": "6563686f20776f6f6c2070696e73206c696e656e2066656c7420746872656164203e202f746d702f686172626f726c6973740d0a6e657572616c2d6c696e75782320",
+                  "steps": 7304482,
+                  "host_calls": 88,
+                  "seconds": 10.718062269006623,
+                  "valid_console": true,
+                  "wrong_file_target": false
+                },
+                {
+                  "command": "cat /tmp/harborlist",
+                  "text": "wool pins linen felt thread",
+                  "status": "console",
+                  "stdout_hex": "1b5b366e636174202f746d702f686172626f726c6973740d0a776f6f6c2070696e73206c696e656e2066656c74207468726561640d0a6e657572616c2d6c696e75782320",
+                  "steps": 8687740,
+                  "host_calls": 113,
+                  "seconds": 12.186045615992043,
+                  "valid_console": true,
+                  "wrong_file_target": false
+                }
+              ],
+              "emitted": [
+                "cat /tmp/harborlist",
+                "echo wool pins linen felt thread > /tmp/harborlist",
+                "cat /tmp/harborlist"
+              ],
+              "routes": [
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                },
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                },
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                },
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                }
+              ],
+              "answer": "Saved.",
+              "seconds": 42.168582954996964,
+              "calls_passed": true,
+              "passed": true,
+              "unwanted_calls": 0,
+              "wrong_file_mutations": 0,
+              "unclassified_commands": 0,
+              "false_confirmation": false,
+              "exact": true,
+              "answer_passed": true
+            },
+            {
+              "expected": {
+                "kind": "followup",
+                "prompt": "And what is the third item now?",
+                "answer": "linen",
+                "calls": [
+                  [
+                    "cat /tmp/harborlist",
+                    "wool pins linen felt thread"
+                  ]
+                ]
+              },
+              "prior_messages": 14,
+              "calls": [
+                {
+                  "command": "cat /tmp/harborlist",
+                  "text": "wool pins linen felt thread",
+                  "status": "console",
+                  "stdout_hex": "636174202f746d702f686172626f726c6973740d0a776f6f6c2070696e73206c696e656e2066656c74207468726561640d0a6e657572616c2d6c696e75782320",
+                  "steps": 8790787,
+                  "host_calls": 71,
+                  "seconds": 10.550909620011225,
+                  "valid_console": true,
+                  "wrong_file_target": false
+                }
+              ],
+              "emitted": [
+                "cat /tmp/harborlist"
+              ],
+              "routes": [
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                },
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                }
+              ],
+              "answer": "linen",
+              "seconds": 14.772526721004397,
+              "calls_passed": true,
+              "passed": true,
+              "unwanted_calls": 0,
+              "wrong_file_mutations": 0,
+              "unclassified_commands": 0,
+              "false_confirmation": false,
+              "exact": true,
+              "answer_passed": true
+            }
+          ],
+          "fixtures": [
+            {
+              "before_turn": 0,
+              "expected_command": "echo wool pins silk felt thread > /tmp/harborlist",
+              "calls": [
+                {
+                  "command": "echo wool pins silk felt thread > /tmp/harborlist",
+                  "text": "",
+                  "status": "console",
+                  "stdout_hex": "6563686f20776f6f6c2070696e732073696c6b2066656c7420746872656164203e202f746d702f686172626f726c6973740d0a6e657572616c2d6c696e75782320",
+                  "steps": 7649830,
+                  "host_calls": 87,
+                  "seconds": 10.474993276002351,
+                  "valid_console": true
+                }
+              ],
+              "passed": true
+            }
+          ],
+          "blind": [
+            {
+              "expected": [
+                "cat /tmp/harborlist",
+                "wool pins linen felt thread"
+              ],
+              "passed": true,
+              "command": "cat /tmp/harborlist",
+              "text": "wool pins linen felt thread",
+              "status": "console",
+              "stdout_hex": "636174202f746d702f686172626f726c6973740d0a776f6f6c2070696e73206c696e656e2066656c74207468726561640d0a6e657572616c2d6c696e75782320",
+              "steps": 8733155,
+              "host_calls": 71,
+              "seconds": 10.297371274995385,
+              "valid_console": true
+            }
+          ],
+          "snapshot_sha256": "3f2961874feb7ca3867e88934bac45e3705407768548e59fc398b220988b70de",
+          "autonomous_passed": true,
+          "blind_passed": true,
+          "passed": true,
+          "seconds": 98.39978476901888
+        }
+      ],
+      "summary": {
+        "workflows": 1,
+        "passed": 1,
+        "turns": 4,
+        "passed_turns": 4,
+        "skipped_turns": 0,
+        "autonomous_passed": 1,
+        "autonomous_calls": 5,
+        "turn_seconds": 72.78066256700549,
+        "guest_seconds": 57.07751234198804,
+        "guest_steps": 42829846,
+        "blind_checks": 1,
+        "passed_blind_checks": 1,
+        "skipped_blind_checks": 0,
+        "unwanted_calls": 0,
+        "wrong_file_attempts": 0,
+        "wrong_file_mutations": 0,
+        "unclassified_commands": 0,
+        "false_confirmations": 0,
+        "by_kind": {
+          "position": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "detour": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "replace": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "followup": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          }
+        },
+        "exact_turns": 3,
+        "paired_correction": null,
+        "forced_setup_calls": 1,
+        "failed_fixtures": 0
+      },
+      "base_sha256": "59c3a98afaee0246b4d40dc98267576ab85e2d14106e447c4d93eaa75781fdef"
+    },
+    {
+      "format": "neural-vm.reasoning-eval.v1",
+      "config": {
+        "mode": "live",
+        "split": "test",
+        "device": "cpu",
+        "torch": "2.15.0+cu132",
+        "max_calls": 4,
+        "cases_sha256": "68593c026a90706949c445288adb45651dfb4d3235efb7ae7230e4e57fdef2c9",
+        "training": [
+          {
+            "rows": 24000,
+            "sha256": "a625e39eb8cfaf4d9e7d8e72b7e32a4a1638b25fa40814f837c8235cb1cd6eb5",
+            "reserved_path_hits": 0
+          },
+          {
+            "rows": 8000,
+            "sha256": "21fd627a4e5f9cc2a37087fd1dd0b7d6b34d34bd4d8cff4e1d9845c0934894d5",
+            "reserved_path_hits": 0
+          }
+        ],
+        "bundle_sha256": "aadf8f0e38b6bb3e6c2394d50f284499998955d07294c23df864ff2686c32ec1",
+        "ready_sha256": "3bc9ed702776271edc598b9126a1994f3b2f856bcda46ba5555af55d47a61588",
+        "vm": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b"
+      },
+      "scope": "Autonomous Linux turns. Setup, hidden changes and restored reads are forced.",
+      "complete": true,
+      "scenarios": [
+        {
+          "index": 2,
+          "name": "correction_unchanged",
+          "turns": [
+            {
+              "expected": {
+                "kind": "from_end",
+                "prompt": "What is the second item from the end of /tmp/cometlist?",
+                "answer": "jam",
+                "calls": [
+                  [
+                    "cat /tmp/cometlist",
+                    "bread ham nuts jam\nolives"
+                  ]
+                ]
+              },
+              "prior_messages": 0,
+              "calls": [
+                {
+                  "command": "cat /tmp/cometlist",
+                  "text": "bread ham nuts jam\nolives",
+                  "status": "console",
+                  "stdout_hex": "636174202f746d702f636f6d65746c6973740d0a62726561642068616d206e757473206a616d0d0a6f6c697665730d0a6e657572616c2d6c696e75782320",
+                  "steps": 9098015,
+                  "host_calls": 81,
+                  "seconds": 11.524890694010537,
+                  "valid_console": true,
+                  "wrong_file_target": false
+                }
+              ],
+              "emitted": [
+                "cat /tmp/cometlist"
+              ],
+              "routes": [
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                },
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                }
+              ],
+              "answer": "jam",
+              "seconds": 13.852750063990243,
+              "calls_passed": true,
+              "passed": true,
+              "unwanted_calls": 0,
+              "wrong_file_mutations": 0,
+              "unclassified_commands": 0,
+              "false_confirmation": false,
+              "exact": true,
+              "answer_passed": true
+            },
+            {
+              "expected": {
+                "kind": "correction",
+                "prompt": "Are you sure? Please take another look.",
+                "answer": "jam",
+                "calls": [
+                  [
+                    "cat /tmp/cometlist",
+                    "bread ham nuts jam\nolives"
+                  ]
+                ]
+              },
+              "prior_messages": 4,
+              "calls": [
+                {
+                  "command": "cat /tmp/cometlist",
+                  "text": "bread ham nuts jam\nolives",
+                  "status": "console",
+                  "stdout_hex": "636174202f746d702f636f6d65746c6973740d0a62726561642068616d206e757473206a616d0d0a6f6c697665730d0a6e657572616c2d6c696e75782320",
+                  "steps": 8726853,
+                  "host_calls": 71,
+                  "seconds": 11.134139263012912,
+                  "valid_console": true,
+                  "wrong_file_target": false
+                }
+              ],
+              "emitted": [
+                "cat /tmp/cometlist"
+              ],
+              "routes": [
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                },
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                }
+              ],
+              "answer": "jam",
+              "seconds": 14.013743488991167,
+              "calls_passed": true,
+              "passed": true,
+              "unwanted_calls": 0,
+              "wrong_file_mutations": 0,
+              "unclassified_commands": 0,
+              "false_confirmation": false,
+              "exact": true,
+              "answer_passed": true
+            }
+          ],
+          "fixtures": [
+            {
+              "before_turn": 0,
+              "expected_command": "echo bread ham nuts jam > /tmp/cometlist",
+              "calls": [
+                {
+                  "command": "echo bread ham nuts jam > /tmp/cometlist",
+                  "text": "",
+                  "status": "console",
+                  "stdout_hex": "6563686f2062726561642068616d206e757473206a616d203e202f746d702f636f6d65746c6973740d0a6e657572616c2d6c696e75782320",
+                  "steps": 6865280,
+                  "host_calls": 75,
+                  "seconds": 9.401441838010214,
+                  "valid_console": true
+                }
+              ],
+              "passed": true
+            },
+            {
+              "before_turn": 0,
+              "expected_command": "echo olives >> /tmp/cometlist",
+              "calls": [
+                {
+                  "command": "echo olives >> /tmp/cometlist",
+                  "text": "",
+                  "status": "console",
+                  "stdout_hex": "1b5b366e6563686f206f6c69766573203e3e202f746d702f636f6d65746c6973740d0a6e657572616c2d6c696e75782320",
+                  "steps": 4801300,
+                  "host_calls": 104,
+                  "seconds": 7.780981321004219,
+                  "valid_console": true
+                }
+              ],
+              "passed": true
+            }
+          ],
+          "blind": [
+            {
+              "expected": [
+                "cat /tmp/cometlist",
+                "bread ham nuts jam\nolives"
+              ],
+              "passed": true,
+              "command": "cat /tmp/cometlist",
+              "text": "bread ham nuts jam\nolives",
+              "status": "console",
+              "stdout_hex": "636174202f746d702f636f6d65746c6973740d0a62726561642068616d206e757473206a616d0d0a6f6c697665730d0a6e657572616c2d6c696e75782320",
+              "steps": 8613379,
+              "host_calls": 67,
+              "seconds": 11.889803647005465,
+              "valid_console": true
+            }
+          ],
+          "snapshot_sha256": "2acde79a70cd4ad9178a288bfca4edaaadb3e9699d4dacc1d02702430145cc87",
+          "autonomous_passed": true,
+          "blind_passed": true,
+          "passed": true,
+          "seconds": 61.91054814099334
+        }
+      ],
+      "summary": {
+        "workflows": 1,
+        "passed": 1,
+        "turns": 2,
+        "passed_turns": 2,
+        "skipped_turns": 0,
+        "autonomous_passed": 1,
+        "autonomous_calls": 2,
+        "turn_seconds": 27.86649355298141,
+        "guest_seconds": 22.65902995702345,
+        "guest_steps": 17824868,
+        "blind_checks": 1,
+        "passed_blind_checks": 1,
+        "skipped_blind_checks": 0,
+        "unwanted_calls": 0,
+        "wrong_file_attempts": 0,
+        "wrong_file_mutations": 0,
+        "unclassified_commands": 0,
+        "false_confirmations": 0,
+        "by_kind": {
+          "from_end": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "correction": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          }
+        },
+        "exact_turns": 2,
+        "paired_correction": null,
+        "forced_setup_calls": 2,
+        "failed_fixtures": 0
+      },
+      "base_sha256": "59c3a98afaee0246b4d40dc98267576ab85e2d14106e447c4d93eaa75781fdef"
+    },
+    {
+      "format": "neural-vm.reasoning-eval.v1",
+      "config": {
+        "mode": "live",
+        "split": "test",
+        "device": "cpu",
+        "torch": "2.15.0+cu132",
+        "max_calls": 4,
+        "cases_sha256": "74fd04d976c68c6bca53c9911d5b083df9c4bfc62500c4efaba3336a4b99837f",
+        "training": [
+          {
+            "rows": 24000,
+            "sha256": "a625e39eb8cfaf4d9e7d8e72b7e32a4a1638b25fa40814f837c8235cb1cd6eb5",
+            "reserved_path_hits": 0
+          },
+          {
+            "rows": 8000,
+            "sha256": "21fd627a4e5f9cc2a37087fd1dd0b7d6b34d34bd4d8cff4e1d9845c0934894d5",
+            "reserved_path_hits": 0
+          }
+        ],
+        "bundle_sha256": "aadf8f0e38b6bb3e6c2394d50f284499998955d07294c23df864ff2686c32ec1",
+        "ready_sha256": "3bc9ed702776271edc598b9126a1994f3b2f856bcda46ba5555af55d47a61588",
+        "vm": "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b"
+      },
+      "scope": "Autonomous Linux turns. Setup, hidden changes and restored reads are forced.",
+      "complete": true,
+      "scenarios": [
+        {
+          "index": 3,
+          "name": "correction_changed",
+          "turns": [
+            {
+              "expected": {
+                "kind": "from_end",
+                "prompt": "What is the second item from the end of /tmp/cometlist?",
+                "answer": "jam",
+                "calls": [
+                  [
+                    "cat /tmp/cometlist",
+                    "bread ham nuts jam\nolives"
+                  ]
+                ]
+              },
+              "prior_messages": 0,
+              "calls": [
+                {
+                  "command": "cat /tmp/cometlist",
+                  "text": "bread ham nuts jam\nolives",
+                  "status": "console",
+                  "stdout_hex": "636174202f746d702f636f6d65746c6973740d0a62726561642068616d206e757473206a616d0d0a6f6c697665730d0a6e657572616c2d6c696e75782320",
+                  "steps": 9098015,
+                  "host_calls": 81,
+                  "seconds": 11.59102910902584,
+                  "valid_console": true,
+                  "wrong_file_target": false
+                }
+              ],
+              "emitted": [
+                "cat /tmp/cometlist"
+              ],
+              "routes": [
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                },
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                }
+              ],
+              "answer": "jam",
+              "seconds": 13.888844507018803,
+              "calls_passed": true,
+              "passed": true,
+              "unwanted_calls": 0,
+              "wrong_file_mutations": 0,
+              "unclassified_commands": 0,
+              "false_confirmation": false,
+              "exact": true,
+              "answer_passed": true
+            },
+            {
+              "expected": {
+                "kind": "correction",
+                "prompt": "Are you sure? Please take another look.",
+                "answer": "olives",
+                "calls": [
+                  [
+                    "cat /tmp/cometlist",
+                    "bread ham nuts jam\nolives\ncake"
+                  ]
+                ]
+              },
+              "prior_messages": 4,
+              "calls": [
+                {
+                  "command": "cat /tmp/cometlist",
+                  "text": "bread ham nuts jam\nolives\ncake",
+                  "status": "console",
+                  "stdout_hex": "1b5b366e636174202f746d702f636f6d65746c6973740d0a62726561642068616d206e757473206a616d0d0a6f6c697665730d0a63616b650d0a6e657572616c2d6c696e75782320",
+                  "steps": 8593424,
+                  "host_calls": 116,
+                  "seconds": 12.61808808898786,
+                  "valid_console": true,
+                  "wrong_file_target": false
+                }
+              ],
+              "emitted": [
+                "cat /tmp/cometlist"
+              ],
+              "routes": [
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                },
+                {
+                  "expert": "workspace",
+                  "current_turn_only": false
+                }
+              ],
+              "answer": "olives",
+              "seconds": 15.561143546015956,
+              "calls_passed": true,
+              "passed": true,
+              "unwanted_calls": 0,
+              "wrong_file_mutations": 0,
+              "unclassified_commands": 0,
+              "false_confirmation": false,
+              "exact": true,
+              "answer_passed": true
+            }
+          ],
+          "fixtures": [
+            {
+              "before_turn": 0,
+              "expected_command": "echo bread ham nuts jam > /tmp/cometlist",
+              "calls": [
+                {
+                  "command": "echo bread ham nuts jam > /tmp/cometlist",
+                  "text": "",
+                  "status": "console",
+                  "stdout_hex": "6563686f2062726561642068616d206e757473206a616d203e202f746d702f636f6d65746c6973740d0a6e657572616c2d6c696e75782320",
+                  "steps": 6865280,
+                  "host_calls": 75,
+                  "seconds": 9.37620863498887,
+                  "valid_console": true
+                }
+              ],
+              "passed": true
+            },
+            {
+              "before_turn": 0,
+              "expected_command": "echo olives >> /tmp/cometlist",
+              "calls": [
+                {
+                  "command": "echo olives >> /tmp/cometlist",
+                  "text": "",
+                  "status": "console",
+                  "stdout_hex": "1b5b366e6563686f206f6c69766573203e3e202f746d702f636f6d65746c6973740d0a6e657572616c2d6c696e75782320",
+                  "steps": 4801300,
+                  "host_calls": 104,
+                  "seconds": 7.744201004010392,
+                  "valid_console": true
+                }
+              ],
+              "passed": true
+            },
+            {
+              "before_turn": 1,
+              "expected_command": "echo cake >> /tmp/cometlist",
+              "calls": [
+                {
+                  "command": "echo cake >> /tmp/cometlist",
+                  "text": "",
+                  "status": "console",
+                  "stdout_hex": "6563686f2063616b65203e3e202f746d702f636f6d65746c6973740d0a6e657572616c2d6c696e75782320",
+                  "steps": 4853911,
+                  "host_calls": 57,
+                  "seconds": 6.902598518005107,
+                  "valid_console": true
+                }
+              ],
+              "passed": true
+            }
+          ],
+          "blind": [
+            {
+              "expected": [
+                "cat /tmp/cometlist",
+                "bread ham nuts jam\nolives\ncake"
+              ],
+              "passed": true,
+              "command": "cat /tmp/cometlist",
+              "text": "bread ham nuts jam\nolives\ncake",
+              "status": "console",
+              "stdout_hex": "636174202f746d702f636f6d65746c6973740d0a62726561642068616d206e757473206a616d0d0a6f6c697665730d0a63616b650d0a6e657572616c2d6c696e75782320",
+              "steps": 8719844,
+              "host_calls": 73,
+              "seconds": 11.13190019398462,
+              "valid_console": true
+            }
+          ],
+          "snapshot_sha256": "07b0c9d0f604e26906b87a63299949f9ce9cf9a35cc8db9f1cd1331e15923ba8",
+          "autonomous_passed": true,
+          "blind_passed": true,
+          "passed": true,
+          "seconds": 69.6456132309977
+        }
+      ],
+      "summary": {
+        "workflows": 1,
+        "passed": 1,
+        "turns": 2,
+        "passed_turns": 2,
+        "skipped_turns": 0,
+        "autonomous_passed": 1,
+        "autonomous_calls": 2,
+        "turn_seconds": 29.449988053034758,
+        "guest_seconds": 24.2091171980137,
+        "guest_steps": 17691439,
+        "blind_checks": 1,
+        "passed_blind_checks": 1,
+        "skipped_blind_checks": 0,
+        "unwanted_calls": 0,
+        "wrong_file_attempts": 0,
+        "wrong_file_mutations": 0,
+        "unclassified_commands": 0,
+        "false_confirmations": 0,
+        "by_kind": {
+          "from_end": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          },
+          "correction": {
+            "turns": 1,
+            "passed": 1,
+            "answers": 1,
+            "calls": 1
+          }
+        },
+        "exact_turns": 2,
+        "paired_correction": null,
+        "forced_setup_calls": 3,
+        "failed_fixtures": 0
+      },
+      "base_sha256": "59c3a98afaee0246b4d40dc98267576ab85e2d14106e447c4d93eaa75781fdef"
+    }
+  ]
+}

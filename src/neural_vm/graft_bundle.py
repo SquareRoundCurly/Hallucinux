@@ -13,6 +13,7 @@ from zipfile import ZIP_STORED, BadZipFile, ZipFile, ZipInfo
 
 import torch
 
+from neural_vm import graft_qwen_pins as qwen
 from neural_vm.graft_pins import FILES, MODEL_ID, REVISION, SIZES
 
 KERNEL_SHA256 = "3a805c1f7354304d59ac81779cffda3452af760944f7fbcbd03a93e09819a93d"
@@ -21,18 +22,19 @@ MAX_ADAPTER = 256 * 1024**2
 FORMAT = "neural-vm.linux-graft.v1"
 
 
-def _parts(base_dir, kernel_path):
-    for name, digest in FILES.items():
-        yield f"base/{name}", Path(base_dir) / name, SIZES[name], digest
+def _parts(base_dir, kernel_path, *, use_qwen=False):
+    files, sizes = (qwen.FILES, qwen.SIZES) if use_qwen else (FILES, SIZES)
+    for name, digest in files.items():
+        yield f"base/{name}", Path(base_dir) / name, sizes[name], digest
     yield "compact.pt", Path(kernel_path), KERNEL_SIZE, KERNEL_SHA256
 
 
-def _manifest(adapter_sha):
+def _manifest(adapter_sha, *, use_qwen=False):
     data = {
         "format": FORMAT,
-        "model": MODEL_ID,
-        "revision": REVISION,
-        "base_sha256": FILES,
+        "model": qwen.MODEL_ID if use_qwen else MODEL_ID,
+        "revision": qwen.REVISION if use_qwen else REVISION,
+        "base_sha256": qwen.FILES if use_qwen else FILES,
         "kernel_sha256": KERNEL_SHA256,
         "adapter_sha256": adapter_sha,
     }
@@ -79,7 +81,7 @@ def _check_adapter(path):
             raise ValueError("oversized adapter payload")
 
 
-def _assemble(staged, parts, saved, *, manifest_date_time=None):
+def _assemble(staged, parts, saved, *, manifest_date_time=None, use_qwen=False):
     _check_adapter(saved)
     with ZipFile(staged, "x", compression=ZIP_STORED) as archive:
         for name, source, size, digest in parts:
@@ -92,7 +94,7 @@ def _assemble(staged, parts, saved, *, manifest_date_time=None):
         manifest = "manifest.json"
         if manifest_date_time is not None:
             manifest = ZipInfo(manifest, tuple(manifest_date_time))
-        archive.writestr(manifest, _manifest(sha))
+        archive.writestr(manifest, _manifest(sha, use_qwen=use_qwen))
 
 
 def write_bundle(path, base_dir, kernel_path, adapter):
@@ -100,7 +102,8 @@ def write_bundle(path, base_dir, kernel_path, adapter):
     if type(adapter) is not dict:
         raise TypeError("expected an adapter dictionary")
     path = Path(path)
-    parts = list(_parts(base_dir, kernel_path))
+    use_qwen = adapter.get("format") in qwen.FORMATS
+    parts = list(_parts(base_dir, kernel_path, use_qwen=use_qwen))
     if any(path.resolve() == source.resolve() for _, source, _, _ in parts):
         raise ValueError("bundle cannot replace a model input")
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -108,7 +111,7 @@ def write_bundle(path, base_dir, kernel_path, adapter):
         saved = Path(temp) / "adapter.pt"
         torch.save(adapter, saved)
         staged = Path(temp) / "model.nvm"
-        _assemble(staged, parts, saved)
+        _assemble(staged, parts, saved, use_qwen=use_qwen)
         staged.replace(path)
 
 
@@ -118,6 +121,7 @@ def restore_bundle(path, base_dir, kernel_path, checkpoint):
     if path.exists():
         raise FileExistsError(path)
     record = json.loads((checkpoint / "bundle.json").read_bytes())
+    use_qwen = record.get("model") == qwen.MODEL_ID
     saved = checkpoint / "adapter.pt"
     with saved.open("rb") as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != record["adapter_sha256"]:
@@ -127,9 +131,10 @@ def restore_bundle(path, base_dir, kernel_path, checkpoint):
         staged = Path(temp) / "model.nvm"
         _assemble(
             staged,
-            _parts(base_dir, kernel_path),
+            _parts(base_dir, kernel_path, use_qwen=use_qwen),
             saved,
             manifest_date_time=record["manifest_date_time"],
+            use_qwen=use_qwen,
         )
         with staged.open("rb") as stream:
             sha = hashlib.file_digest(stream, "sha256").hexdigest()
@@ -140,15 +145,28 @@ def restore_bundle(path, base_dir, kernel_path, checkpoint):
 
 
 def _unpack(path, base, kernel, adapter):
-    parts = list(_parts(base, kernel))
-    limits = {name: size for name, _, size, _ in parts}
-    limits.update({"manifest.json": 4096, "adapter.pt": MAX_ADAPTER})
-    if Path(path).stat().st_size > sum(limits.values()) + 65536:
+    max_base = max(sum(SIZES.values()), sum(qwen.SIZES.values()))
+    if Path(path).stat().st_size > max_base + KERNEL_SIZE + MAX_ADAPTER + 4096 + 65536:
         raise ValueError("oversized bundle")
     with ZipFile(path) as archive:
+        _stored_only(archive)
+        if "manifest.json" not in archive.namelist() or not (
+            0 < archive.getinfo("manifest.json").file_size <= 4096
+        ):
+            raise ValueError("missing or oversized manifest")
+        manifest = archive.read("manifest.json")
+        try:
+            identity = json.loads(manifest)
+        except (ValueError, RecursionError) as exc:
+            raise ValueError("bundle manifest mismatch") from exc
+        if not isinstance(identity, dict):
+            raise ValueError("bundle manifest mismatch")
+        use_qwen = identity.get("model") == qwen.MODEL_ID
+        parts = list(_parts(base, kernel, use_qwen=use_qwen))
+        limits = {name: size for name, _, size, _ in parts}
+        limits.update({"manifest.json": 4096, "adapter.pt": MAX_ADAPTER})
         if sorted(archive.namelist()) != sorted(limits):
             raise ValueError("unexpected, duplicated or missing bundle files")
-        _stored_only(archive)
         for name, limit in limits.items():
             if not 0 < archive.getinfo(name).file_size <= limit:
                 raise ValueError(f"invalid size for {name}")
@@ -158,9 +176,10 @@ def _unpack(path, base, kernel, adapter):
                 _copy(src, dst, name, size, digest)
         with archive.open("adapter.pt") as src, adapter.open("xb") as dst:
             sha = _copy(src, dst, "adapter.pt", archive.getinfo("adapter.pt").file_size)
-        if archive.read("manifest.json") != _manifest(sha):
+        if manifest != _manifest(sha, use_qwen=use_qwen):
             raise ValueError("bundle manifest or adapter digest mismatch")
         _check_adapter(adapter)
+        return use_qwen
 
 
 @contextmanager
@@ -171,10 +190,12 @@ def open_bundle(path):
         kernel = Path(temp) / "compact.pt"
         adapter = Path(temp) / "adapter.pt"
         try:
-            _unpack(path, base, kernel, adapter)
+            use_qwen = _unpack(path, base, kernel, adapter)
         except BadZipFile as exc:
             raise ValueError("corrupt model bundle") from exc
         payload = torch.load(adapter, map_location="cpu", weights_only=True)
         if type(payload) is not dict:
             raise ValueError("expected an adapter dictionary")
+        if (payload.get("format") in qwen.FORMATS) != use_qwen:
+            raise ValueError("adapter does not match bundle backbone")
         yield base, kernel, payload

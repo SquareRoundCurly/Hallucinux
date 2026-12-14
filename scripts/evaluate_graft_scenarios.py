@@ -17,7 +17,7 @@ from zipfile import ZipFile
 
 import torch
 
-from neural_vm.graft import GraftedLinux, load_decoder
+from neural_vm.graft import GraftedLinux, load_decoder, uses_qwen
 from neural_vm.graft_language import CALL, END, SYSTEM, digest
 from neural_vm.graft_pins import MODEL_ID, REVISION
 from neural_vm.graft_scenarios import NAMES, scenarios
@@ -81,7 +81,7 @@ def teacher_scores(language, case):
         elif mismatch is None:
             mismatch = dict(index=length, expected_id=target, predicted_id=guess)
         length += 1
-        if target == END:
+        if target == getattr(language.codec, "end", END):
             result.append(
                 dict(
                     tokens=length,
@@ -420,6 +420,8 @@ def run(args, cases, mode, report):
             del model
     else:
         language = load_decoder(args.adapter, args.base, args.device)
+    if uses_qwen(language):
+        raise ValueError("use evaluate_graft_reasoning.py for the Goal 012 Qwen model")
     if args.base_only:
         if hasattr(language, "route"):
             language = language.base

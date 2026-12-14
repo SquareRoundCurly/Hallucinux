@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 import torch
 from torch import nn
 
+from neural_vm import graft_qwen_pins as qwen
 from neural_vm.graft_bundle import KERNEL_SHA256, open_bundle
 from neural_vm.graft_language import CALL, Language, digest
 from neural_vm.graft_pins import REVISION
@@ -50,8 +51,13 @@ def parse_call(text):
 def check_identity(adapter):
     if (
         not isinstance(adapter, dict)
-        or adapter.get("format") not in (FORMAT, SPACED, ROUTED)
-        or adapter.get("revision") != REVISION
+        or adapter.get("format") not in (FORMAT, SPACED, ROUTED, *qwen.FORMATS)
+        or adapter.get("revision")
+        != (qwen.REVISION if adapter.get("format") in qwen.FORMATS else REVISION)
+        or (
+            adapter.get("format") == qwen.ROUTED
+            and (adapter.get("mode") != "gated" or adapter.get("separate_spaces", False))
+        )
         or adapter.get("kernel") != VM
     ):
         raise ValueError("adapter identity mismatch")
@@ -59,7 +65,7 @@ def check_identity(adapter):
 
 def restore_language(language, adapter):
     language.restore(adapter["weights"])
-    if adapter["format"] == ROUTED:
+    if adapter["format"] in (ROUTED, qwen.ROUTED):
         return RoutedLanguage(language, adapter)
     if adapter["format"] == SPACED:
         language.codec = language.codec.spaced()
@@ -71,7 +77,13 @@ def load_decoder(path, base, device):
     """Decoder-only evaluation. No guest or mutable session."""
     adapter = torch.load(path, weights_only=True, map_location="cpu")
     check_identity(adapter)
-    model = Language(base, device=device, rank=adapter["rank"], layers=adapter["layers"])
+    model = Language(
+        base,
+        device=device,
+        rank=adapter["rank"],
+        layers=adapter["layers"],
+        use_qwen=adapter["format"] in qwen.FORMATS,
+    )
     return restore_language(model, adapter).eval()
 
 
@@ -79,17 +91,24 @@ def expert_weights(language):
     return dict(rank=language.rank, layers=language.layers, weights=language.adapter())
 
 
+def uses_qwen(language):
+    """Resolve the decoder family even behind a learned gate."""
+    return getattr(getattr(language, "workspace", language), "use_qwen", False)
+
+
 class GraftedLinux(nn.Module):
     """Exact CPU guest plus a separately placed, trainable causal decoder."""
 
-    def __init__(self, base, kernel_path, ready_path, *, device="cpu", rank=16, layers=16):
+    def __init__(
+        self, base, kernel_path, ready_path, *, device="cpu", rank=16, layers=16, use_qwen=False
+    ):
         super().__init__()
         if digest(kernel_path) != KERNEL_SHA256:
             raise ValueError("expected the pinned Goal 008 checkpoint")
         self.kernel = load_kernel_model(kernel_path)
         self.engine = WorkspaceEngine(self.kernel, ready_path)
         self.check_vm()
-        self.language = Language(base, device=device, rank=rank, layers=layers)
+        self.language = Language(base, device=device, rank=rank, layers=layers, use_qwen=use_qwen)
 
     def check_vm(self):
         if model_fingerprint(self.kernel) != VM or any(
@@ -115,6 +134,10 @@ class GraftedLinux(nn.Module):
             data["separate_spaces"] = getattr(language, "separate_spaces", False)
         elif getattr(language, "separate_spaces", False):
             data["format"] = SPACED
+        if getattr(language, "use_qwen", False):
+            data.update(
+                format=qwen.ROUTED if "router" in data else qwen.FORMAT, revision=qwen.REVISION
+            )
         return dict(**data, **expert_weights(language))
 
     @classmethod
@@ -128,6 +151,7 @@ class GraftedLinux(nn.Module):
                 device=device,
                 rank=adapter["rank"],
                 layers=adapter["layers"],
+                use_qwen=adapter["format"] in qwen.FORMATS,
             )
             model.language = restore_language(model.language, adapter)
         return model.eval()
@@ -153,10 +177,12 @@ class GraftedLinux(nn.Module):
         return Invocation(command, result)
 
     @torch.no_grad()
-    def turn(self, session, prompt, *, max_steps=30_000_000, max_calls=2, observe=None):
+    def turn(self, session, prompt, *, max_steps=30_000_000, max_calls=None, observe=None):
         """Generate, possibly run the embedded guest, condition on its bytes, repeat."""
         if not isinstance(prompt, str) or not prompt.strip():
             raise ValueError("empty user request")
+        if max_calls is None:
+            max_calls = 4 if uses_qwen(self.language) else 2
         if type(max_calls) is not int or not 0 <= max_calls <= 8:
             raise ValueError("invalid invocation limit")
         if session.workspace._engine is not self.engine:

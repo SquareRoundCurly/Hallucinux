@@ -30,6 +30,19 @@ def observation(text, status="console"):
     return WorkspaceResult(b"raw console", text, status, 321, 0.1, 23)
 
 
+@pytest.mark.parametrize("routed", [False, True])
+def test_qwen_has_room_to_verify_an_edit_by_default(routed):
+    read = "linux\ncat /tmp/notes"
+    model, _ = graft(read, "linux\necho a b > /tmp/notes", read, "Saved.")
+    if routed:
+        model.language.workspace = SimpleNamespace(use_qwen=True)
+    else:
+        model.language.use_qwen = True
+    model.engine.execute.side_effect = [observation("a\nb"), observation(""), observation("a b")]
+    turn = model.turn(model.open(), "Join the lines.")
+    assert turn.answer == "Saved." and len(turn.calls) == 3
+
+
 @pytest.mark.parametrize("line", ["", " ", "\n", "pwd\n", "pwd\rls", "a\0b", "é" * 81])
 def test_command_is_one_printable_line_with_a_byte_limit(line):
     with pytest.raises(ValueError, match="malformed"):

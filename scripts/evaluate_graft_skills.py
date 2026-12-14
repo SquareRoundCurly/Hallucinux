@@ -16,11 +16,13 @@ from zipfile import ZipFile
 
 import torch
 
-from neural_vm.graft import GraftedLinux, parse_call
+from neural_vm.graft import GraftedLinux, parse_call, uses_qwen
 from neural_vm.graft import load_decoder as decoder
-from neural_vm.graft_language import CALL, SYSTEM, digest
+from neural_vm.graft_language import CALL, QWEN_SYSTEM, SYSTEM, digest
 from neural_vm.graft_pins import MODEL_ID, REVISION
 from neural_vm.graft_probes import PATHS, Trial, live_trials, probes
+from neural_vm.graft_qwen_pins import MODEL_ID as QWEN_MODEL
+from neural_vm.graft_qwen_pins import REVISION as QWEN_REVISION
 
 MAX_TOKENS = 48
 GOAL_009 = "7188abe8a7f1ff7c46007eae605ebf0de9118bbe595af9f1df2e855e37304b50"
@@ -125,6 +127,8 @@ def offline(args, report, save):
     ).hexdigest()
 
     def measure(label, model):
+        if uses_qwen(model) != getattr(args, "qwen", False):
+            raise ValueError("adapter family and evaluation settings differ")
         report[label] = evaluate(model, cases)
         print(label, json.dumps(report[label]["summary"]), flush=True)
         save()
@@ -254,6 +258,8 @@ def live(args, report, save):
     )
     start = perf_counter()
     model = GraftedLinux.load(args.bundle, args.ready, device=args.device)
+    if uses_qwen(model.language) != getattr(args, "qwen", False):
+        raise ValueError("bundle family and evaluation settings differ")
     report["load_seconds"] = perf_counter() - start
     # GraftedLinux.load checked the manifest against the packaged adapter.
     # Expose its digest so the offline selection and live run can be linked.
@@ -281,7 +287,8 @@ def main():
     parser.add_argument("--split", choices=tuple(PATHS), default="dev")
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--output", type=Path, required=True, help="new report file")
-    parser.add_argument("--base", type=Path, default=Path("artifacts/graft/base"))
+    parser.add_argument("--base", type=Path)
+    parser.add_argument("--qwen", action="store_true", help="evaluate the Goal 012 Qwen candidate")
     parser.add_argument("--adapter", type=Path, help="candidate adapter for offline decoding")
     parser.add_argument("--reference", type=Path, default=Path("artifacts/graft/adapter.pt"))
     parser.add_argument("--candidate-only", action="store_true", help="skip offline baselines")
@@ -293,6 +300,9 @@ def main():
     parser.add_argument("--dialogue", action="store_true", help="extra long-session live check")
     parser.add_argument("--ready", type=Path, default=Path("artifacts/unkernel/driver/ready.pt"))
     args = parser.parse_args()
+    args.base = args.base or Path("artifacts/goal012/base" if args.qwen else "artifacts/graft/base")
+    if args.qwen and not (args.live or args.candidate_only):
+        parser.error("use --candidate-only for offline Qwen probes")
     if args.dialogue and not args.live:
         parser.error("--dialogue requires --live")
     if args.live:
@@ -308,9 +318,9 @@ def main():
         split=args.split,
         device=args.device,
         torch=str(torch.__version__),
-        model=MODEL_ID,
-        revision=REVISION,
-        system=SYSTEM,
+        model=QWEN_MODEL if args.qwen else MODEL_ID,
+        revision=QWEN_REVISION if args.qwen else REVISION,
+        system=QWEN_SYSTEM if args.qwen else SYSTEM,
         max_tokens=MAX_TOKENS,
     )
     args.output.parent.mkdir(exist_ok=True, parents=True)

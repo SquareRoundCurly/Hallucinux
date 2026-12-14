@@ -14,9 +14,10 @@ import torch
 from evaluate_graft_retention import likelihood, passage
 from evaluate_graft_skills import MAX_TOKENS, predict
 
-from neural_vm.graft import GraftedLinux
+from neural_vm import graft_qwen_pins as qwen
+from neural_vm.graft import GraftedLinux, uses_qwen
 from neural_vm.graft_chat_probes import SPLITS, passages, probes
-from neural_vm.graft_language import SYSTEM, Language, digest
+from neural_vm.graft_language import QWEN_SYSTEM, SYSTEM, Language, digest
 from neural_vm.graft_pins import FILES, MODEL_ID, REVISION
 
 
@@ -196,11 +197,13 @@ def main():
     parser.add_argument("--baseline", type=Path, help="reuse a completed --base-only report")
     parser.add_argument("--split", choices=SPLITS, default="dev")
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
-    parser.add_argument("--base", type=Path, default=Path("artifacts/graft/base"))
+    parser.add_argument("--base", type=Path)
+    parser.add_argument("--qwen", action="store_true", help="use the Goal 012 Qwen control")
     parser.add_argument("--ready", type=Path, default=Path("artifacts/unkernel/driver/ready.pt"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--blind", type=Path, help="export anonymous free responses for grading")
     args = parser.parse_args()
+    args.base = args.base or Path("artifacts/goal012/base" if args.qwen else "artifacts/graft/base")
     if args.baseline and args.base_only:
         parser.error("--baseline requires --bundle")
     if args.blind and args.blind.resolve() == args.output.resolve():
@@ -221,11 +224,11 @@ def main():
         inputs_sha256=checksum(inputs),
         device=args.device,
         torch=str(torch.__version__),
-        model=MODEL_ID,
-        revision=REVISION,
-        files=FILES,
+        model=qwen.MODEL_ID if args.qwen else MODEL_ID,
+        revision=qwen.REVISION if args.qwen else REVISION,
+        files=qwen.FILES if args.qwen else FILES,
         max_tokens=MAX_TOKENS,
-        system=SYSTEM,
+        system=QWEN_SYSTEM if args.qwen else SYSTEM,
     )
     cached = baseline(args.baseline, config) if args.baseline else None
     results = {}
@@ -250,7 +253,7 @@ def main():
 
         save()
         if cached is None:
-            language = Language(args.base, device=args.device).eval()
+            language = Language(args.base, device=args.device, use_qwen=args.qwen).eval()
             language.toggle(False)
             record("base", evaluate(language, cases, texts, "base"))
             del language
@@ -260,6 +263,8 @@ def main():
         for i, path in enumerate(args.bundle or [], start=1):
             sha256 = digest(path)
             model = GraftedLinux.load(path, args.ready, device=args.device)
+            if uses_qwen(model.language) != args.qwen:
+                raise ValueError("model family and selected chat baseline differ")
             result = evaluate(model.language, cases, texts)
             del model
             result.update(bundle=str(path), bundle_sha256=sha256)

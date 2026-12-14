@@ -5,6 +5,30 @@ This project grew from an 8-bit CPU in transformer weights into a
 We trained SmolLM2-135M-Instruct to choose a command, send it to the frozen
 neural VM, then answer from the guest console. A file can outlive the chat.
 
+## Try the reasoning workspace
+
+The [Goal 012 Qwen model](docs/experiments/012-results.md) can read a
+multiline list, find an item, change the file and verify the edit. The
+model passed the original 11-turn conversation and 12 new live turns.
+It still misses some positions counted from the end and lost ground on
+earlier arithmetic and conditional tasks. Use a disposable guest. The
+older models and CLI default are unchanged.
+
+On the experiment laptop, run the following from the repository root.
+For a fresh checkout, [restore the trained weights](models/goal-012/README.md)
+first and use the restored bundle path in that guide.
+
+```sh
+PYTHONPATH=src artifacts/unkernel/cuda-env/bin/python scripts/chat_graft.py \
+  --device cpu --bundle artifacts/goal012/gated3/linux-0.5b.nvm \
+  --session artifacts/goal012/playground.pt
+```
+
+Try “Create a shopping list containing milk, bread and eggs.” and
+“Add butter to my shopping list.” Ask for the second item from the end,
+then say “remove the line break”. Use `/clear` to drop the chat history
+and ask “How many items are on my shopping list?” Use `/quit` to exit.
+
 ## Try the conversational workspace
 
 The [Goal 011 model](docs/experiments/011-results.md) shares one pretrained
@@ -347,6 +371,7 @@ runner and independent verification without changing the earlier byte experiment
 - [Grafted Linux language model](docs/goals/009-grafted-linux-language-model.md)
 - [Faster Linux turns and multi-turn language training](docs/goals/010-neural-linux-latency.md)
 - [Reliable conversational workspace](docs/goals/011-reliable-conversational-workspace.md)
+- [Reasoning-capable embedded workspace](docs/goals/012-reasoning-capable-embedded-workspace.md)
 - [Initial idea and research context](docs/initial%20idea.md)
 
 See the [live runs and language controls](docs/experiments/009-grafted-linux.md)

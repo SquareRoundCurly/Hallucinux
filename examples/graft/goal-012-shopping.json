@@ -1,0 +1,95 @@
+{
+  "format": "neural-vm.shopping-regression.v1",
+  "source": "User-reported Goal 011 expert5 CPU conversation. Only the prompts go to the model. Observed replies and guest text describe the old run, not the desired behaviour.",
+  "bundle_sha256": "86ab205aac0b2bace1184837bda6d6b6948d610ad422ebb730f05172188f7d55",
+  "turns": [
+    {
+      "kind": "create",
+      "prompt": "Create a shopping list containing milk, bread and eggs.",
+      "observed": {
+        "calls": [["echo milk bread eggs > /tmp/shopping", ""]],
+        "answer": "Saved."
+      }
+    },
+    {
+      "kind": "hungary",
+      "prompt": "What is the capital of Hungary?",
+      "observed": {
+        "calls": [],
+        "answer": "The capital of Hungary is Budapest."
+      }
+    },
+    {
+      "kind": "greeting",
+      "prompt": "hello",
+      "observed": {
+        "calls": [],
+        "answer": "madam"
+      }
+    },
+    {
+      "kind": "contents",
+      "prompt": "whats on our list?",
+      "observed": {
+        "calls": [["cat /tmp/shopping", "milk bread eggs"]],
+        "answer": "milk bread eggs"
+      }
+    },
+    {
+      "kind": "append",
+      "prompt": "Add butter to my shopping list.",
+      "observed": {
+        "calls": [["echo butter >> /tmp/shopping", ""]],
+        "answer": "Saved."
+      }
+    },
+    {
+      "kind": "france",
+      "prompt": "what's the capital of france? ",
+      "observed": {
+        "calls": [],
+        "answer": "The capital of France is Paris."
+      }
+    },
+    {
+      "kind": "position",
+      "prompt": "could you remind me of the second item on our shopping list from the last?",
+      "observed": {
+        "calls": [["cat /tmp/shopping", "milk bread eggs\nbutter"]],
+        "answer": "milk bread eggs\nbutter"
+      }
+    },
+    {
+      "kind": "correction",
+      "prompt": "that is incorrect, perhaps you should revisit our list to make sure",
+      "observed": {
+        "calls": [["cat /tmp/shopping", "milk bread eggs\nbutter"]],
+        "answer": "milk bread eggs"
+      }
+    },
+    {
+      "kind": "linebreak",
+      "prompt": "there is a line break there!",
+      "observed": {
+        "calls": [["cat /tmp/shopping", "milk bread eggs\nbutter"]],
+        "answer": "milk bread eggs"
+      }
+    },
+    {
+      "kind": "remove",
+      "prompt": "remove the line break",
+      "observed": {
+        "calls": [["cat /tmp/shopping", "milk bread eggs\nbutter"]],
+        "answer": "milk bread eggs"
+      }
+    },
+    {
+      "kind": "repeat",
+      "prompt": "remove the linebreak before the butter in our list",
+      "observed": {
+        "calls": [["cat /tmp/shopping", "milk bread eggs\nbutter"]],
+        "answer": "milk bread eggs"
+      }
+    }
+  ]
+}

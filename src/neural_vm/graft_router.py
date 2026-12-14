@@ -1,4 +1,4 @@
-"""Learned routing over a single shared SmolLM2 backbone and private LoRA heads."""
+"""Learned routing over a shared pretrained backbone and private LoRA heads."""
 
 from copy import deepcopy
 
@@ -26,9 +26,9 @@ def question(chat):
 class Router(nn.Module):
     """A small temporal convolution over frozen pretrained subword embeddings."""
 
-    def __init__(self):
+    def __init__(self, input_width=576):
         super().__init__()
-        self.project = nn.Linear(576, 96)
+        self.project = nn.Linear(input_width, 96)
         self.conv = nn.Conv1d(96, 96, 3, padding=1)
         self.classifier = nn.Sequential(
             nn.Linear(96 * 3 + 2, 128),
@@ -39,7 +39,7 @@ class Router(nn.Module):
 
     def forward(self, embedding, ids, mask, flags):
         x = F.embedding(ids, embedding).float()
-        x = F.rms_norm(x, (576,), eps=1e-5)
+        x = F.rms_norm(x, (self.project.in_features,), eps=1e-5)
         x = F.gelu(self.project(x)).masked_fill(~mask[:, :, None], 0)
         local = F.gelu(self.conv(x.transpose(1, 2))).transpose(1, 2)
         peak = local.masked_fill(~mask[:, :, None], -torch.inf).amax(1)
@@ -100,6 +100,7 @@ def branch(language, spec=None):
             original = getattr(block, name)
             new = Projection(original.weight, rank if i >= len(view.blocks) - layers else 0)
             new.weight = original.weight
+            new.bias = original.bias
             setattr(block, name, new)
     view.rank, view.layers = rank, layers
     if spec is not None:
@@ -133,7 +134,7 @@ class RoutedLanguage(nn.Module):
         if adapter.get("separate_spaces"):
             self.workspace.codec = self.workspace.codec.spaced()
             self.workspace.separate_spaces = True
-        self.router = Router()
+        self.router = Router(input_width=language.embedding.shape[1])
         self.router.restore(adapter.get("router"))
         self.router.to(language.embedding.device)
         self.eval()
