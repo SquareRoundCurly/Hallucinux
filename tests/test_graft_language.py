@@ -117,3 +117,59 @@ def test_generate_uses_greedy_tokens_until_end_and_rejects_truncation():
         model.generate(prompt, max_tokens=2)
     with pytest.raises(ValueError, match="context"):
         model.generate(prompt, max_tokens=CONTEXT)
+
+
+def test_last_reply_masks_prior_assistants_and_keeps_all_input_tokens():
+    c = codec()
+    chat = [("user", "ask"), ("assistant", "x"), ("tool", "data"), ("assistant", "ab")]
+    rows = [dict(chat=chat, family="ordinary_context")]
+    report = {}
+    samples, validation, flags = training.corpus_examples(
+        c, (rows, rows, report), 1, 42, 1, 0, last_reply=True
+    )
+    assert flags == [True]
+    assert report["sampled_tokens"] == 3
+    for ids, labels in (samples[0], validation[0][1]):
+        assert ids.tolist() == c.encode(chat)[0]
+        assert labels[labels != -100].tolist() == [ord("a"), ord("b"), END]
+
+
+def test_continue_only_from_verified_matching_parent(tmp_path):
+    import json
+
+    from neural_vm.graft import FORMAT, VM
+    from neural_vm.graft_language import digest
+    from neural_vm.graft_pins import REVISION
+
+    path = tmp_path / "adapter.pt"
+    payload = dict(
+        format=FORMAT,
+        revision=REVISION,
+        kernel=VM,
+        rank=2,
+        layers=3,
+        weights={"x": torch.tensor(7)},
+    )
+    torch.save(payload, path)
+    meta = dict(
+        adapter_sha256=digest(path),
+        revision=REVISION,
+        base_before="b",
+        base_after="b",
+        vm_before=VM,
+        vm_after=VM,
+    )
+    (tmp_path / "training.json").write_text(json.dumps(meta))
+    restored = {}
+    language = SimpleNamespace(rank=2, layers=3, restore=restored.update)
+    with pytest.raises(ValueError, match="identity"):
+        training.initialize_head(language, tmp_path, "different")
+    language.separate_spaces = True
+    with pytest.raises(ValueError, match="architecture"):
+        training.initialize_head(language, tmp_path, "b")
+    assert not restored
+    language.separate_spaces = False
+    record = training.initialize_head(language, tmp_path, "b")
+    assert record["adapter_sha256"] == digest(path)
+    assert record["optimizer"] == "fresh"
+    assert restored["x"].item() == 7

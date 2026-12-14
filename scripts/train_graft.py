@@ -12,7 +12,7 @@ import torch
 from torch.nn import functional as F
 from torch.nn.utils.rnn import pad_sequence
 
-from neural_vm.graft import GraftedLinux
+from neural_vm.graft import FORMAT, SPACED, VM, GraftedLinux, check_identity
 from neural_vm.graft_bundle import write_bundle
 from neural_vm.graft_curriculum import training_chats
 from neural_vm.graft_language import END, digest
@@ -30,6 +30,33 @@ def batch(samples, device):
 
 def examples(codec, seed, n):
     return [tuple(torch.tensor(x) for x in codec.encode(chat)) for chat in training_chats(seed, n)]
+
+
+def initialize_head(language, trial, base_sha):
+    """Continue a verified single adapter, starting a fresh optimizer schedule."""
+    meta = json.loads((trial / "training.json").read_bytes())
+    path = trial / "adapter.pt"
+    sha = digest(path)
+    if (
+        meta["adapter_sha256"] != sha
+        or meta["revision"] != REVISION
+        or not meta["base_before"] == base_sha == meta["base_after"]
+        or not meta["vm_before"] == VM == meta["vm_after"]
+    ):
+        raise ValueError("parent training identity mismatch")
+    adapter = torch.load(path, weights_only=True, map_location="cpu")
+    check_identity(adapter)
+    expected = SPACED if getattr(language, "separate_spaces", False) else FORMAT
+    if (adapter["format"], adapter["rank"], adapter["layers"]) != (
+        expected,
+        language.rank,
+        language.layers,
+    ):
+        raise ValueError("parent architecture mismatch")
+    language.restore(adapter["weights"])
+    return dict(
+        adapter_sha256=sha, training_sha256=digest(trial / "training.json"), optimizer="fresh"
+    )
 
 
 def load_corpus(directory):
@@ -105,12 +132,19 @@ def bucket_order(order, lengths, seed, batch_size, batches):
     return result
 
 
-def corpus_examples(codec, corpus, count, seed, batch_size, bucket_batches):
+def corpus_examples(codec, corpus, count, seed, batch_size, bucket_batches, *, last_reply=False):
     training, validation, report = corpus
     order = sample_indices(len(training), count, seed)
 
     def encode(row):
-        return tuple(torch.tensor(x) for x in codec.encode(row["chat"]))
+        ids, labels = codec.encode(row["chat"])
+        if last_reply:
+            if row["chat"][-1][0] != "assistant":
+                raise ValueError("final reply supervision requires an assistant answer")
+            # Keep all earlier exchanges visible, including commands and tool output.
+            start = len(codec.prompt(row["chat"][:-1]))
+            labels[:start] = [-100] * start
+        return torch.tensor(ids), torch.tensor(labels)
 
     # Encode repeated rows once. Each pass still has an independent permutation.
     encoded = {i: encode(training[i]) for i in dict.fromkeys(order)}
@@ -274,6 +308,17 @@ def main():
     parser.add_argument("--anchor-weight", type=float, default=0.0)
     parser.add_argument("--anchor-batch", type=int, default=4)
     parser.add_argument("--adapter-only", action="store_true", help="skip bundle creation")
+    parser.add_argument(
+        "--init-from", type=Path, help="load a parent trial before a fresh schedule"
+    )
+    parser.add_argument(
+        "--separate-spaces",
+        action="store_true",
+        help="isolate whitespace uniformly before BPE for a copying trial",
+    )
+    parser.add_argument(
+        "--last-reply", action="store_true", help="supervise only the final answer and END"
+    )
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
     parser.add_argument("--steps", type=int, default=300)
     parser.add_argument("--batch-size", type=int, default=16)
@@ -294,6 +339,8 @@ def main():
         or (args.anchors and not args.data)
     ):
         parser.error("use --anchors with --data, a positive --anchor-weight and --anchor-batch")
+    if (args.last_reply or args.separate_spaces or args.init_from) and not args.data:
+        parser.error("--last-reply, --init-from and --separate-spaces require a corpus")
     if not 1 <= args.layers <= 30 or not 1 <= args.rank <= 64:
         parser.error("layers must be in [1, 30] and rank in [1, 64]")
     trial = (
@@ -315,6 +362,9 @@ def main():
         args.base, args.kernel, args.ready, device=args.device, layers=args.layers, rank=args.rank
     )
     language = model.language
+    if args.separate_spaces:
+        language.codec = language.codec.spaced()
+        language.separate_spaces = True
     parameters = [p for p in model.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(
         parameters, lr=args.lr, weight_decay=0.01, fused=args.device == "cuda"
@@ -324,7 +374,13 @@ def main():
     if corpus:
         # Mix short direct answers and longer workspace exchanges in each batch.
         samples, check, flags = corpus_examples(
-            language.codec, corpus, count, args.seed, args.batch_size, args.bucket_batches
+            language.codec,
+            corpus,
+            count,
+            args.seed,
+            args.batch_size,
+            args.bucket_batches,
+            last_reply=args.last_reply,
         )
         probe = [sample for _, sample in check[: min(args.batch_size, 16)]]
     else:
@@ -366,6 +422,11 @@ def main():
     )
     if trial:
         report.update(loss=args.loss, adapter_only=args.adapter_only, validation_probe=len(probe))
+    if args.init_from:
+        report["parent"] = initialize_head(language, args.init_from, base_sha)
+        report["base_validation_loss"] = baseline
+        with torch.no_grad():
+            report["validation_loss_before"] = F.cross_entropy(model(x, pos), y).item()
     if args.anchors:
         anchors, metadata = anchor_examples(
             args.anchors, language.codec, base_sha, args.steps * args.anchor_batch, args.seed + 1
@@ -375,8 +436,12 @@ def main():
         report["corpus"] = corpus[2]
         report["preserve"] = args.preserve
         report["bucket_batches"] = args.bucket_batches
+        if args.separate_spaces:
+            report["separate_spaces"] = True
         if corpus[2]["sampled_live_chats"]:
             report["supervision"] = "synthetic and forced guest examples, assistant and END only"
+        if args.last_reply:
+            report["supervision"] = "final assistant reply and END only"
     print(json.dumps(report), flush=True)
     history = []
     warm = min(15, args.steps)

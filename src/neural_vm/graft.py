@@ -9,11 +9,13 @@ from torch import nn
 from neural_vm.graft_bundle import KERNEL_SHA256, open_bundle
 from neural_vm.graft_language import CALL, Language, digest
 from neural_vm.graft_pins import REVISION
+from neural_vm.graft_router import ROUTED, ROUTES, RoutedLanguage
 from neural_vm.graft_workspace import Workspace, WorkspaceEngine, WorkspaceResult
 from neural_vm.kernel_checkpoint import load_kernel_model, model_fingerprint
 
 VM = "78b96a029f81f6eb64a85ad4d91ca5f0aeae1223e698b1e8d18d1c60c86e0f5b"
 FORMAT = "neural-vm.linux-lora.v1"
+SPACED = "neural-vm.linux-lora-spaced.v1"
 
 
 @dataclass
@@ -45,6 +47,38 @@ def parse_call(text):
     return line
 
 
+def check_identity(adapter):
+    if (
+        not isinstance(adapter, dict)
+        or adapter.get("format") not in (FORMAT, SPACED, ROUTED)
+        or adapter.get("revision") != REVISION
+        or adapter.get("kernel") != VM
+    ):
+        raise ValueError("adapter identity mismatch")
+
+
+def restore_language(language, adapter):
+    language.restore(adapter["weights"])
+    if adapter["format"] == ROUTED:
+        return RoutedLanguage(language, adapter)
+    if adapter["format"] == SPACED:
+        language.codec = language.codec.spaced()
+        language.separate_spaces = True
+    return language
+
+
+def load_decoder(path, base, device):
+    """Decoder-only evaluation. No guest or mutable session."""
+    adapter = torch.load(path, weights_only=True, map_location="cpu")
+    check_identity(adapter)
+    model = Language(base, device=device, rank=adapter["rank"], layers=adapter["layers"])
+    return restore_language(model, adapter).eval()
+
+
+def expert_weights(language):
+    return dict(rank=language.rank, layers=language.layers, weights=language.adapter())
+
+
 class GraftedLinux(nn.Module):
     """Exact CPU guest plus a separately placed, trainable causal decoder."""
 
@@ -65,24 +99,28 @@ class GraftedLinux(nn.Module):
         return VM
 
     def export_adapter(self):
-        return dict(
-            format=FORMAT,
-            revision=REVISION,
-            kernel=self.check_vm(),
-            rank=self.language.rank,
-            layers=self.language.layers,
-            weights=self.language.adapter(),
-        )
+        language = self.language
+        data = dict(format=FORMAT, revision=REVISION, kernel=self.check_vm())
+        if isinstance(language, RoutedLanguage):
+            data.update(
+                format=ROUTED,
+                mode=language.mode,
+                routes=ROUTES,
+                router={
+                    k: v.detach().cpu().clone() for k, v in language.router.state_dict().items()
+                },
+                context=expert_weights(language.context) if language.mode == "experts" else None,
+            )
+            language = language.workspace
+            data["separate_spaces"] = getattr(language, "separate_spaces", False)
+        elif getattr(language, "separate_spaces", False):
+            data["format"] = SPACED
+        return dict(**data, **expert_weights(language))
 
     @classmethod
     def load(cls, path, ready_path, *, device="cpu"):
         with open_bundle(path) as (base, kernel, adapter):
-            if (adapter.get("format"), adapter.get("revision"), adapter.get("kernel")) != (
-                FORMAT,
-                REVISION,
-                VM,
-            ):
-                raise ValueError("adapter identity mismatch")
+            check_identity(adapter)
             model = cls(
                 base,
                 kernel,
@@ -91,7 +129,7 @@ class GraftedLinux(nn.Module):
                 rank=adapter["rank"],
                 layers=adapter["layers"],
             )
-            model.language.restore(adapter["weights"])
+            model.language = restore_language(model.language, adapter)
         return model.eval()
 
     def open(self, path=None):

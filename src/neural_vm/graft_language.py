@@ -39,6 +39,24 @@ class ChatCodec:
         }
         self.newline = self.tokens("\n")
 
+    def spaced(self):
+        """A private variant with the same vocabulary and reversible space boundaries.
+
+        Byte-level BPE can represent a word after a space very differently from the
+        same word after punctuation. Isolate whitespace uniformly across every role
+        so a decoder learning to copy unfamiliar words can reuse their token IDs.
+        """
+        from copy import deepcopy
+
+        from tokenizers import Regex
+        from tokenizers.pre_tokenizers import Sequence, Split
+
+        other = deepcopy(self)
+        other.bpe.pre_tokenizer = Sequence(
+            [Split(Regex(r"\s+"), behavior="isolated"), other.bpe.pre_tokenizer]
+        )
+        return other
+
     def tokens(self, text):
         ids = self.bpe.encode(text, add_special_tokens=False).ids
         if self.special.intersection(ids):

@@ -49,3 +49,8 @@ Goal 009 bundle against commit `2d690a9` on identical prompts and complete
 workspace states. Keep performance measurements separate from language
 training. Choose adapters on development results before opening the test
 split. Preserve the original bundle, snapshots and independent Linux checks.
+
+[Goal 011](docs/goals/011-reliable-conversational-workspace.md) measures
+ordinary conversation and persistent guest use together. Keep routing
+learned, compare full histories with fresh restores, verify the files
+independently and report wrong-file writes and false success claims.

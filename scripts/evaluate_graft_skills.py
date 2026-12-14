@@ -16,8 +16,9 @@ from zipfile import ZipFile
 
 import torch
 
-from neural_vm.graft import FORMAT, VM, GraftedLinux, parse_call
-from neural_vm.graft_language import CALL, SYSTEM, Language, digest
+from neural_vm.graft import GraftedLinux, parse_call
+from neural_vm.graft import load_decoder as decoder
+from neural_vm.graft_language import CALL, SYSTEM, digest
 from neural_vm.graft_pins import MODEL_ID, REVISION
 from neural_vm.graft_probes import PATHS, Trial, live_trials, probes
 
@@ -103,19 +104,6 @@ def evaluate(model, cases):
         },
         "rows": rows,
     }
-
-
-def decoder(path, base, device):
-    adapter = torch.load(path, weights_only=True, map_location="cpu")
-    if (adapter.get("format"), adapter.get("revision"), adapter.get("kernel")) != (
-        FORMAT,
-        REVISION,
-        VM,
-    ):
-        raise ValueError("adapter identity mismatch")
-    model = Language(base, device=device, rank=adapter["rank"], layers=adapter["layers"])
-    model.restore(adapter["weights"])
-    return model.eval()
 
 
 def offline(args, report, save):

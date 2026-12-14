@@ -9,7 +9,7 @@ import json
 from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from zipfile import ZIP_STORED, BadZipFile, ZipFile
+from zipfile import ZIP_STORED, BadZipFile, ZipFile, ZipInfo
 
 import torch
 
@@ -79,6 +79,22 @@ def _check_adapter(path):
             raise ValueError("oversized adapter payload")
 
 
+def _assemble(staged, parts, saved, *, manifest_date_time=None):
+    _check_adapter(saved)
+    with ZipFile(staged, "x", compression=ZIP_STORED) as archive:
+        for name, source, size, digest in parts:
+            with source.open("rb") as src, archive.open(name, "w") as dst:
+                _copy(src, dst, name, size, digest)
+        with saved.open("rb") as src, archive.open("adapter.pt", "w") as dst:
+            sha = _copy(src, dst, "adapter.pt", saved.stat().st_size)
+        # Only writestr uses the wall clock. Preserve this ZIP entry's original
+        # timestamp when restoring a published bundle byte for byte.
+        manifest = "manifest.json"
+        if manifest_date_time is not None:
+            manifest = ZipInfo(manifest, tuple(manifest_date_time))
+        archive.writestr(manifest, _manifest(sha))
+
+
 def write_bundle(path, base_dir, kernel_path, adapter):
     """Atomically publish a single model file after validating all frozen inputs."""
     if type(adapter) is not dict:
@@ -91,16 +107,36 @@ def write_bundle(path, base_dir, kernel_path, adapter):
     with TemporaryDirectory(dir=path.parent) as temp:
         saved = Path(temp) / "adapter.pt"
         torch.save(adapter, saved)
-        _check_adapter(saved)
         staged = Path(temp) / "model.nvm"
-        with ZipFile(staged, "x", compression=ZIP_STORED) as archive:
-            for name, source, size, digest in parts:
-                with source.open("rb") as src, archive.open(name, "w") as dst:
-                    _copy(src, dst, name, size, digest)
-            with saved.open("rb") as src, archive.open("adapter.pt", "w") as dst:
-                sha = _copy(src, dst, "adapter.pt", saved.stat().st_size)
-            archive.writestr("manifest.json", _manifest(sha))
+        _assemble(staged, parts, saved)
         staged.replace(path)
+
+
+def restore_bundle(path, base_dir, kernel_path, checkpoint):
+    """Rebuild a recorded bundle without deserializing weights or replacing files."""
+    path, checkpoint = Path(path), Path(checkpoint)
+    if path.exists():
+        raise FileExistsError(path)
+    record = json.loads((checkpoint / "bundle.json").read_bytes())
+    saved = checkpoint / "adapter.pt"
+    with saved.open("rb") as stream:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != record["adapter_sha256"]:
+            raise ValueError("adapter SHA-256 mismatch")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=path.parent) as temp:
+        staged = Path(temp) / "model.nvm"
+        _assemble(
+            staged,
+            _parts(base_dir, kernel_path),
+            saved,
+            manifest_date_time=record["manifest_date_time"],
+        )
+        with staged.open("rb") as stream:
+            sha = hashlib.file_digest(stream, "sha256").hexdigest()
+        if sha != record["bundle_sha256"]:
+            raise ValueError("bundle SHA-256 mismatch")
+        path.hardlink_to(staged)
+    return sha
 
 
 def _unpack(path, base, kernel, adapter):

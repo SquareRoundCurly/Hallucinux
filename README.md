@@ -5,6 +5,44 @@ This project grew from an 8-bit CPU in transformer weights into a
 We trained SmolLM2-135M-Instruct to choose a command, send it to the frozen
 neural VM, then answer from the guest console. A file can outlive the chat.
 
+## Try the conversational workspace
+
+The [Goal 011 model](docs/experiments/011-results.md) shares one pretrained
+backbone across ordinary conversation, recall and a workspace adapter.
+The CPU version passed all 85 live turns in the original ten workflows.
+Keep this experiment in a disposable guest. The same model dropped a
+directory from a destination during offline GPU decoding. The small
+pretrained model also gives unreliable factual answers.
+
+In a new checkout, [restore either trained model](models/goal-011/README.md)
+without retraining. Git contains the learned weights for both versions.
+The full bundles and private Linux sessions stay local. For the original
+experiment, see [training and packaging](docs/experiments/011-routing.md).
+
+On the experiment laptop, run from the repository root.
+
+```sh
+export PYTHONPATH=src
+py=artifacts/unkernel/cuda-env/bin/python
+model=artifacts/goal011/candidates/expert4/linux-135m.nvm
+session=artifacts/goal011/my-list.pt
+"$py" scripts/chat_graft.py --device cpu --bundle "$model" --session "$session" \
+  --ask 'Create a shopping list containing milk, bread and eggs.' \
+  --ask 'What is the capital of Hungary?' \
+  --ask 'Add butter to my shopping list.' \
+  --ask "What's on the list now?"
+"$py" scripts/chat_graft.py --device cpu --bundle "$model" --session "$session" \
+  --ask 'Read the shopping list.'
+```
+
+The second process restores the Linux guest with an empty chat. Both
+reads in the [verified demonstration](docs/experiments/011-shopping-list.md)
+returned `milk bread eggs` and `butter` on separate lines. Omit the
+`--ask` arguments for interactive chat. For the separate path-copying follow-up, use
+`artifacts/goal011/candidates/expert5/linux-135m.nvm` with a separate
+session file. It passed the missed GPU rename and ten new live workflows.
+The original CLI default stays available below.
+
 ## Try the trained model
 
 With the [local model and clean shell snapshot](docs/experiments/009-grafted-linux.md#reproduce-the-experiment)
@@ -308,6 +346,7 @@ runner and independent verification without changing the earlier byte experiment
 - [Complete minimal unkernel compilation into model weights](docs/goals/008-unkernel-model-weights.md)
 - [Grafted Linux language model](docs/goals/009-grafted-linux-language-model.md)
 - [Faster Linux turns and multi-turn language training](docs/goals/010-neural-linux-latency.md)
+- [Reliable conversational workspace](docs/goals/011-reliable-conversational-workspace.md)
 - [Initial idea and research context](docs/initial%20idea.md)
 
 See the [live runs and language controls](docs/experiments/009-grafted-linux.md)

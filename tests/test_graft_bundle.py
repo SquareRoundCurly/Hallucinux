@@ -2,6 +2,7 @@
 
 import hashlib
 import io
+import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
@@ -9,6 +10,18 @@ import pytest
 import torch
 
 from neural_vm import graft_bundle as bundle
+
+
+@pytest.mark.parametrize("trial", ["primary", "followup"])
+def test_published_weights_match_recorded_experiment(trial):
+    root = Path(__file__).resolve().parents[1]
+    evidence = json.loads((root / "examples/graft/goal-011.json").read_bytes())[trial]
+    checkpoint = root / "models/goal-011" / evidence["name"]
+    record = json.loads((checkpoint / "bundle.json").read_bytes())
+    assert len(record.pop("manifest_date_time")) == 6
+    assert record == evidence["bundle"]
+    with (checkpoint / "adapter.pt").open("rb") as stream:
+        assert hashlib.file_digest(stream, "sha256").hexdigest() == record["adapter_sha256"]
 
 
 @pytest.fixture
@@ -64,6 +77,42 @@ def test_bad_input_preserves_original_and_prior_bundle(model):
         bundle.write_bundle(*model)
     assert path.read_bytes() == previous
     assert list(path.parent.iterdir()) == [path]
+
+
+def test_restore_exact_bundle_without_loading_weights(model, monkeypatch):
+    bundle.write_bundle(*model)
+    original, source, kernel, _ = model
+    with ZipFile(original) as archive:
+        weights = archive.read("adapter.pt")
+        timestamp = archive.getinfo("manifest.json").date_time
+    checkpoint = original.parent / "published"
+    checkpoint.mkdir()
+    (checkpoint / "adapter.pt").write_bytes(weights)
+    expected = hashlib.sha256(original.read_bytes()).hexdigest()
+    record = {
+        "bundle_sha256": expected,
+        "adapter_sha256": hashlib.sha256(weights).hexdigest(),
+        "manifest_date_time": timestamp,
+    }
+    manifest = checkpoint / "bundle.json"
+    manifest.write_text(json.dumps(record))
+    monkeypatch.setattr(torch, "load", lambda *a, **kw: pytest.fail("unexpected load"))
+    restored = original.with_name("restored.nvm")
+    assert bundle.restore_bundle(restored, source, kernel, checkpoint) == expected
+    assert restored.read_bytes() == original.read_bytes()
+    with pytest.raises(FileExistsError):
+        bundle.restore_bundle(original, source, kernel, checkpoint)
+
+    other = original.with_name("other.nvm")
+    record["manifest_date_time"] = [1999, 1, 1, 0, 0, 0]
+    manifest.write_text(json.dumps(record))
+    with pytest.raises(ValueError, match="bundle SHA-256"):
+        bundle.restore_bundle(other, source, kernel, checkpoint)
+    assert not other.exists()
+    (checkpoint / "adapter.pt").write_bytes(b"corrupt")
+    with pytest.raises(ValueError, match="adapter SHA-256"):
+        bundle.restore_bundle(other, source, kernel, checkpoint)
+    assert not other.exists()
 
 
 def edit(path, change, *, compression=ZIP_STORED):
