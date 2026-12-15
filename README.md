@@ -12,26 +12,27 @@ Reading [this paper](https://arxiv.org/pdf/2609.11999) and
 
 Hallucinux is an experiment in giving a small language model its own
 persistent Linux workspace. The fun part is that Qwen and the computer
-it talks to are both part of the same PyTorch model.
+it talks to are both part of the same PyTorch model, meaning the computer is implemented in it's own weights.
 
 Getting there took a few detours.
 
 1. **Add two numbers.** I worked out the weights of a tiny neural network
    by hand so it could [add two bytes](docs/experiments/001-adder.md).
-   I tested all 65,536 possible pairs. So far, a very elaborate calculator.
+   So far, a very elaborate calculator.
 
 2. **Build a CPU.** I combined circuits like that into a small
-   [instruction set](docs/experiments/002-neural-cpu.md). Attention fetches
-   the next instruction. The weights define what `PUSH`, `ADD`, `JMP`
+   [instruction set](docs/experiments/002-neural-cpu.md).
+   [Attention fetches the next instruction](docs/instruction-fetch.md).
+   The weights define what `PUSH`, `ADD`, `JMP`
    and friends do to the machine.
 
 3. **Give it memory.** I stored the stack, program counter and RAM in
    tensors. Each step takes the previous step's output as its input.
-   Like Qwen's context, this gives the model information it can use later.
+   [Like Qwen's context, this gives the model information it can use later](docs/memory.md).
    The CPU can also overwrite an exact address and read back the same bits.
 
 4. **Run WebAssembly.** Writing my own bytecode was fun until I wanted to
-   run someone else's code. I built a compiler for a
+   run someone else's code. [I built a compiler](docs/wasm-compiler.md) for a
    [subset of WebAssembly](docs/experiments/004-wasm-functions-stdout.md)
    and added instructions as I needed them.
 
@@ -59,9 +60,7 @@ Getting there took a few detours.
    and came back with `333833500`. It took about 86 seconds.
 
 I wanted to see whether the model could use a shell, make decisions based
-on the output and check its own work. When I asked it to remove a line break
-from my shopping list, it read the file, rewrote it and read it again before
-replying `Saved.` The whole edit took [42.6 seconds](docs/experiments/012-results.md).
+on the output and check its own work.
 
 ## How to run it
 
@@ -147,6 +146,79 @@ The [full results](docs/experiments/012-results.md) cover the live tests
 and remaining limitations, including mistakes when counting backwards and
 regressions on earlier arithmetic tasks. The [boot comparison](docs/experiments/008-linux-workspace.md)
 shows how I checked the neural VM against an independent WebAssembly runtime.
+
+## Interesting notes and further research
+
+### How many computers does it take to multiply 6 by 7?
+
+Here's how I did it on my laptop's CPU.
+
+```text
+My x86-64 laptop running Linux
+└── Python
+    └── PyTorch
+        └── Hallucinux
+            ├── Qwen, who usually types the commands
+            └── A WebAssembly CPU built out of frozen weights
+                └── Linux, again
+                    └── An emulated ARM64 CPU for user programs
+                        └── BusyBox sh
+                            └── MicroPython
+                                └── print(6 * 7)
+```
+
+For this test I sent `micropython -c 'print(6*7)'` straight to the guest
+shell. [15,608,276 transitions and 21.8 seconds later](examples/graft/goal-014.json#L475-L484),
+I got `42`.
+
+I could have stopped at the second line.
+
+I also [turned my GPU into a CPU](docs/gpu-as-cpu.md). A remarkably slow
+one. I started both versions of the VM at the same saved Linux prompt.
+After 100 steps they agreed down to the last bit of guest RAM. The last
+90 steps took about 4 milliseconds on the CPU and 1.6 seconds on the GPU.
+
+I have a confession to make. This experiment is **completely useless**.
+I also find it immensely amusing.
+
+### Things I'd love to see someone try
+
+- **Can a language model think without tokens?** Qwen and its computer
+  are both made of tensors, yet they talk to each other in shell commands.
+  I'd love to train Qwen to use the neural VM in latent space. Could it
+  send a request straight from its hidden state and feed the result back
+  into that state without turning either into text?
+
+- **Can a filesystem replace part of the context window?** Let Qwen
+  decide what to write down during a long conversation. Clear the chat,
+  leave the files alone and see if it can pick up where it left off.
+  What did it think was worth remembering?
+
+- **Can you compile a new skill into a model?** I [compiled a Wasm
+  program into neural network weights](docs/wasm-compiler.md). Perhaps there might be a usecase for compiling traditional programs into neural networks.
+
+- **Can a neural network discover its own CPU?** I worked out the
+  [adder](docs/experiments/001-adder.md) weights by hand. Could a network
+  learn them from examples? Replace one circuit at a time, then see how
+  long the resulting CPU can run a program before it gets a bit wrong.
+
+- **Can the GPU win if it runs a hundred Linux machines at once?**
+  Share the frozen weights, give each guest its own RAM and measure how
+  many shell commands finish per second as the batch grows.
+
+## Looking at the horizon
+
+Today, we build elaborate harnesses to give AI models access to computers,
+virtual machines and the software that runs on them.
+
+I keep wondering what happens if the model *is* the computer. Maybe one
+day we'll compile programs to run inside a model as casually as we
+compile them for a particular CPU today.
+
+It's a hard sell when it takes 22 seconds to get Python to print `42`.
+But if enough of our software ends up running inside models, a breakthrough
+in inference speed could make all that software faster too. I wonder what would
+a chip designed for that world look like?
 
 ## References
 
