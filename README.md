@@ -4,7 +4,10 @@ Linux runs PyTorch. PyTorch runs a small language
 model. **The language model runs Linux.**
 
 Reading [this paper](https://arxiv.org/pdf/2609.11999) and
-[this one](https://arxiv.org/pdf/2607.26637) got me thinking. Test time compute has been key to improving model's capabilities, what if we give the minimal tools to the model... inside the model? In this experiment I outline how I thought Qwen to run Linux inside it's own weights.
+[this one](https://arxiv.org/pdf/2607.26637) got me thinking. Test-time
+compute has been key to improving models' capabilities. What if we gave
+a model a few basic tools... inside the model itself? In this experiment,
+I outline how I taught Qwen to run Linux inside its own weights.
 
 ![everything is computer](docs/assets/everything-is-computer.webp)
 
@@ -12,7 +15,8 @@ Reading [this paper](https://arxiv.org/pdf/2609.11999) and
 
 Hallucinux is an experiment in giving a small language model its own
 persistent Linux workspace. The fun part is that Qwen and the computer
-it talks to are both part of the same PyTorch model, meaning the computer is implemented in it's own weights.
+it talks to are both part of the same PyTorch model, with the computer
+encoded in the model's weights.
 
 Getting there took a few detours.
 
@@ -167,7 +171,7 @@ My x86-64 laptop running Linux
                                 └── print(6 * 7)
 ```
 
-For this test I sent `micropython -c 'print(6*7)'` straight to the guest
+For this test, I sent `micropython -c 'print(6*7)'` straight to the guest
 shell. [15,608,276 transitions and 21.8 seconds later](examples/graft/goal-014.json#L475-L484),
 I got `42`.
 
@@ -175,7 +179,7 @@ I could have stopped at the second line.
 
 I also [turned my GPU into a CPU](docs/gpu-as-cpu.md). A remarkably slow
 one. I started both versions of the VM at the same saved Linux prompt.
-After 100 steps they agreed down to the last bit of guest RAM. The last
+After 100 steps, they agreed down to the last bit of guest RAM. The last
 90 steps took about 4 milliseconds on the CPU and 1.6 seconds on the GPU.
 
 I have a confession to make. This experiment is **completely useless**.
@@ -195,7 +199,8 @@ I also find it immensely amusing.
   What did it think was worth remembering?
 
 - **Can you compile a new skill into a model?** I [compiled a Wasm
-  program into neural network weights](docs/wasm-compiler.md). Perhaps there might be a usecase for compiling traditional programs into neural networks.
+  program into neural network weights](docs/wasm-compiler.md). Maybe
+  there's a use case for compiling traditional programs into neural networks.
 
 - **Can a neural network discover its own CPU?** I worked out the
   [adder](docs/experiments/001-adder.md) weights by hand. Could a network
@@ -217,8 +222,8 @@ compile them for a particular CPU today.
 
 It's a hard sell when it takes 22 seconds to get Python to print `42`.
 But if enough of our software ends up running inside models, a breakthrough
-in inference speed could make all that software faster too. I wonder what would
-a chip designed for that world look like?
+in inference speed could make all that software faster too. I wonder
+what a chip designed for that world would look like.
 
 ## References
 
